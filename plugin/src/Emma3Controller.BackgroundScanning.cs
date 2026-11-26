@@ -24,13 +24,14 @@ namespace EMMA3.Client
                 var entities = new List<MyEntity>();
                 MyGamePruningStructure.GetAllEntitiesInSphere(ref sphere, entities);
                 var seen = new HashSet<long>();
-                if (entities != null)
+                BoundingSphereD scanSphere;
+                if (entities != null && blocks.TryGetScanSphere(out scanSphere))
                     foreach (MyEntity entity in entities)
                     {
                         var voxel = entity as MyVoxelBase;
                         if (voxel == null || voxel is MyPlanet || voxel.Closed || voxel.MarkedForClose || !seen.Add(voxel.EntityId))
                             continue;
-                        if (blocks.CanScan(voxel)) backgroundCandidates.Add(voxel);
+                        if (BlockContext.WithinScanSphere(voxel, scanSphere)) backgroundCandidates.Add(voxel);
                     }
 
                 backgroundCandidates.Sort((a, b) => DistanceToBox(current, a.PositionComp.WorldAABB).CompareTo(DistanceToBox(current, b.PositionComp.WorldAABB)));

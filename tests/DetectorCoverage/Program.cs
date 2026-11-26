@@ -1,66 +1,92 @@
 using System;
 using System.Collections.Generic;
+using Sandbox.Game.World;
 using Sandbox.ModAPI;
 using EMMA3.Client;
 using VRageMath;
+using ScannerSession = AsteroidScanner.Data.Scripts.AsteroidScanner.Session;
+
 class Program
 {
-    static void Check(bool pass, string name) { if (!pass) throw new Exception(name); }
+    private static int assertions;
+    static void Check(bool pass, string name)
+    {
+        assertions++;
+        if (!pass) throw new Exception(name);
+    }
+
     static void Main()
     {
-        var box = new BoundingBoxD(new Vector3D(1000,1000,1000), new Vector3D(7000,7000,7000));
-        Check(DetectorScanPolicy.Overlaps(new Vector3D(850.05,1100,1100),150,box), "5 cm overlap must admit the whole asteroid");
-        Check(!DetectorScanPolicy.Overlaps(new Vector3D(849.95,1100,1100),150,box), "5 cm gap");
-        Check(DetectorScanPolicy.Overlaps(new Vector3D(850,1100,1100),150,box), "tangent");
-        Check(!DetectorScanPolicy.Overlaps(new Vector3D(890,890,1100),150,box), "outside a spherical corner");
-        Check(!DetectorScanPolicy.Overlaps(box.Center,0,box), "absent detector");
-        Check(!DetectorScanPolicy.Overlaps(box.Center,double.NaN,box), "invalid range");
-        Check(DetectorScanPolicy.Range(250,150)==150, "definition cap");
-        Check(DetectorScanPolicy.Range(1800,24000)==1800, "lowered lidar slider");
-        Check(DetectorScanPolicy.Range(-1,24000)==24000, "WeaponCore default sentinel");
-        Check(DetectorScanPolicy.Range(-2,150)==0, "invalid lidar range");
-        Check(DetectorScanPolicy.Range(100,0)==0, "no usable hardware range");
-        Check(DetectorScanPolicy.Range(double.PositiveInfinity,150)==0, "nonfinite reading");
-        Check(DetectorScanPolicy.IsSdxLidar("sdx_detectorTargeted_lidar"), "Typhon's installed SDX2 block");
-        Check(!DetectorScanPolicy.IsSdxLidar("My Custom Lidar"), "unrelated block");
-        var lidar = new CarrierLidar();
-        var commander = new TestBlock("LargeProgrammableBlock", 1);
-        var vanilla = new TestBlock("LargeOreDetector", 1);
-        var otherSorter = new TestSorter("My Custom Lidar", 1);
-        var docked = new TestSorter("sdx_detectorTargeted_lidar", 2);
-        var blocks = new List<IMyTerminalBlock> { vanilla, otherSorter, docked };
-        lidar.Bind(commander, blocks);
-        Check(!lidar.Available(7, 1) && !lidar.Available(7, 1, box), "vanilla, arbitrary sorters and a docked lidar cannot activate the plugin");
-        foreach (string subtype in new[] { "sdx_detectorTargeted_lidar", "sdx_detectorTargeted_lidarMes" })
+        var box = new BoundingBoxD(new Vector3D(5000,0,0), new Vector3D(11000,1000,1000));
+        var origin = new Vector3D(0.05, 50, 50);
+        Check(DetectorScanPolicy.Overlaps(origin,5000,box), "5 cm overlap admits an entire asteroid");
+        Check(!DetectorScanPolicy.Overlaps(new Vector3D(-0.05,50,50),5000,box), "5 cm gap");
+        Check(DetectorScanPolicy.Overlaps(new Vector3D(0,50,50),5000,box), "tangent");
+        Check(!DetectorScanPolicy.Overlaps(new Vector3D(1000,-4000,50),5000,box), "closest corner outside sphere");
+        foreach (var bad in new[] { 0.0, -1.0, double.NaN, double.PositiveInfinity })
+            Check(!DetectorScanPolicy.Overlaps(box.Center,bad,box), "invalid range");
+        Check(!DetectorScanPolicy.Overlaps(new Vector3D(double.NaN),5000,box), "invalid center");
+        Check(!DetectorScanPolicy.Overlaps(origin,5000,new BoundingBoxD(box.Max,box.Min)), "invalid box");
+
+        var hardware = new CarrierOreScanner();
+        BoundingSphereD sphere;
+        var commander = new TestBlock(1);
+        var own = new TestDetector(1);
+        var other = new TestDetector(2);
+        var blocks = new List<IMyTerminalBlock>{new TestBlock(1), other, own};
+        hardware.Bind(commander, blocks);
+        Check(!hardware.TryGetSphere(7,1,origin,out sphere), "no game session");
+
+        var session = MySession.Static = new MySession();
+        Check(!hardware.HasWorkingDetector(7,1), "vanilla detector cannot grant without SDX2 mod");
+        var mod = new ScannerSession();
+        session.Component = mod;
+        mod.ModContext.ModItem.PublishedFileId = 123;
+        Check(!hardware.HasWorkingDetector(7,1), "different mod using same component name");
+        mod.ModContext.ModItem.PublishedFileId = 3580646786;
+        mod.ModContext.ModServiceName = "mod.io";
+        Check(!hardware.HasWorkingDetector(7,1), "wrong workshop service");
+        mod.ModContext.ModServiceName = "Steam";
+
+        Check(hardware.HasWorkingDetector(7,0), "ordinary out-of-seat services recognize own working hardware");
+        Check(!hardware.HasWorkingDetector(7,2), "wrong occupied carrier");
+        Check(!hardware.TryGetSphere(7,1,origin,out sphere), "scanner mode off");
+        mod.ActiveDetector = other;
+        Check(!hardware.TryGetSphere(7,1,origin,out sphere), "scanner active on docked grid");
+        mod.ActiveDetector = own;
+        Check(hardware.TryGetSphere(7,1,origin,out sphere) && sphere.Center == origin && sphere.Radius == 5000, "working active scanner tracks the seated player");
+        Check(!hardware.TryGetSphere(7,0,origin,out sphere) && !hardware.TryGetSphere(7,2,origin,out sphere), "leaving the seat or occupying another carrier revokes scanning");
+        Check(!hardware.TryGetSphere(8,1,origin,out sphere) && !hardware.TryGetSphere(0,1,origin,out sphere), "access denied");
+        Check(!hardware.TryGetSphere(7,1,new Vector3D(double.PositiveInfinity),out sphere), "bad player position");
+        mod.DetailedScanRange = 2080;
+        Check(hardware.TryGetSphere(7,1,origin,out sphere) && sphere.Radius == 2080, "changed live detailed range");
+        foreach (var bad in new[] { 0f, -2f, float.PositiveInfinity, float.NaN })
         {
-            var sensor = new TestSorter(subtype, 1);
-            blocks.Add(sensor);
-            lidar.Bind(commander, blocks);
-            Check(lidar.Available(7, 1) && lidar.Available(7, 1, box), "powered SDX lidar qualifies");
-            sensor.Slider.Value -= 0.10f;
-            Check(!lidar.Available(7, 1, box), "re-read the live range even for an existing candidate");
-            sensor.Slider.Value = -1;
-            Check(lidar.Available(7, 1, box), "default WeaponCore range");
-            sensor.Enabled = false;
-            Check(!lidar.Available(7, 1) && !lidar.Available(7, 1, box), "switching off immediately revokes an existing scan");
-            sensor.Enabled = true;
-            sensor.IsWorking = false;
-            Check(!lidar.Available(7, 1), "no power or damaged");
-            sensor.IsWorking = true;
-            Check(!lidar.Available(8, 1) && !lidar.Available(7, 2), "access or carrier changed");
-            Check(lidar.Available(7, 0) && !lidar.Available(7, 0, box), "out-of-seat services cannot scan");
-            commander.CubeGrid.EntityId = 3;
-            Check(!lidar.Available(7, 0), "out-of-seat services also require the lidar on the carrier after a grid split");
-            commander.CubeGrid.EntityId = 1;
-            sensor.Slider = null;
-            Check(!lidar.Available(7, 1, box), "absent range control gives no scan");
-            sensor.CubeGrid.EntityId = 2;
-            Check(!lidar.Available(7, 1), "detached block immediately stops qualifying");
-            sensor.CubeGrid.EntityId = 1;
-            sensor.MarkedForClose = true;
-            Check(!lidar.Available(7, 1), "removed block");
-            blocks.Remove(sensor);
+            mod.DetailedScanRange = bad;
+            Check(!hardware.TryGetSphere(7,1,origin,out sphere), "invalid live range fails closed");
         }
-        Console.WriteLine("PASS lidar-only activation, live power, ownership and sphere-to-box range checks");
+        mod.DetailedScanRange = 5000;
+        own.IsWorking = false;
+        Check(!hardware.TryGetSphere(7,1,origin,out sphere) && !hardware.HasWorkingDetector(7,0), "power loss");
+        own.IsWorking = true;
+        own.Enabled = false;
+        Check(!hardware.TryGetSphere(7,1,origin,out sphere), "detector off");
+        own.Enabled = true;
+        own.MarkedForClose = true;
+        Check(!hardware.TryGetSphere(7,1,origin,out sphere), "closing detector");
+        own.MarkedForClose = false;
+        own.CubeGrid.EntityId = 3;
+        Check(!hardware.TryGetSphere(7,1,origin,out sphere), "detached or moved block");
+        own.CubeGrid.EntityId = 1;
+        mod.ActiveDetector = null;
+        Check(!hardware.TryGetSphere(7,1,origin,out sphere), "scanner toggle off while cached");
+        mod.ActiveDetector = own;
+        session.Component = null;
+        Check(!hardware.TryGetSphere(7,1,origin,out sphere), "session unload invalidates previous binding");
+        session.Component = new ScannerSession { ActiveDetector=own, DetailedScanRange=1500 };
+        Check(hardware.TryGetSphere(7,1,origin,out sphere) && sphere.Radius == 1500, "new mod session supplies its own range");
+        hardware.Clear();
+        Check(!hardware.TryGetSphere(7,1,origin,out sphere), "unbound carrier");
+        Console.WriteLine("PASS " + assertions + " SDX2 scanner hardware, mode, session, range and whole-box checks");
     }
 }

@@ -168,7 +168,7 @@ namespace EMMA3.Client
             {
                 planningActive = false;
                 nextOreSearchFrame = frame + 3600;
-                UpdateStatus("waiting_ore", candidates.Count == 0 ? "No asteroid box within SDX lidar range."
+                UpdateStatus("waiting_ore", candidates.Count == 0 ? "No asteroid box within active ore scanner range."
                     : "Waiting for " + DescribeTargetOres(ores) + " in range (" + candidates.Count + " loaded)");
                 return;
             }

@@ -129,7 +129,7 @@ namespace EMMA3.Client
             var occupiedBlock = controlled?.Entity as IMyCubeBlock;
             OccupiedController = controlled?.Entity as IMyShipController;
             ControlledGrid = occupiedBlock?.CubeGrid;
-            if (ControlledGrid != null) lidar.Clear();
+            if (ControlledGrid != null) oreScanner.Clear();
             if (ControlledGrid == null || OccupiedController == null)
             {
                 Problem = "sit in a Carrier cockpit";
@@ -206,7 +206,7 @@ namespace EMMA3.Client
             if (fleet.GetInt("fleetCount") > 0 && MinerPb != null)
                 RestoreDetachedMiner(MinerPb);
             IsCarrierPilot = CarrierRemote != null && CarrierRemote.CubeGrid != null && CarrierRemote.CubeGrid.EntityId == ControlledGrid.EntityId;
-            if (IsCarrierPilot) lidar.Bind((IMyTerminalBlock)CarrierPb, blocks);
+            if (IsCarrierPilot) oreScanner.Bind((IMyTerminalBlock)CarrierPb, blocks);
             if (!IsCarrierPilot)
                 Problem = "planning requires the Carrier cockpit";
             else if (BridgeTimer == null)
@@ -331,22 +331,43 @@ namespace EMMA3.Client
             return nearest;
         }
 
-        private readonly CarrierLidar lidar = new CarrierLidar();
+        private readonly CarrierOreScanner oreScanner = new CarrierOreScanner();
 
-        private bool LidarAvailable(BoundingBoxD? asteroid)
+        private static long OccupiedGridId()
         {
-            var session = MyAPIGateway.Session;
-            var controlled = session?.ControlledObject as IMyControllableEntity;
+            var controlled = MyAPIGateway.Session?.ControlledObject as IMyControllableEntity;
             var occupied = controlled?.Entity as IMyCubeBlock;
-            return lidar.Available(session?.Player?.IdentityId ?? 0, occupied?.CubeGrid?.EntityId ?? 0, asteroid);
+            return occupied?.CubeGrid?.EntityId ?? 0;
         }
 
-        public bool HasWorkingLidar => LidarAvailable(null);
+        public bool ScannerAvailableForServices()
+        {
+            var player = MyAPIGateway.Session?.Player;
+            if (player == null) return false;
+            long grid = OccupiedGridId();
+            if (grid == 0) return oreScanner.HasWorkingDetector(player.IdentityId, grid);
+            BoundingSphereD sphere;
+            return oreScanner.TryGetSphere(player.IdentityId, grid, player.GetPosition(), out sphere);
+        }
+
+        public bool TryGetScanSphere(out BoundingSphereD sphere)
+        {
+            sphere = default(BoundingSphereD);
+            var player = MyAPIGateway.Session?.Player;
+            return IsCarrierPilot && player != null &&
+                oreScanner.TryGetSphere(player.IdentityId, OccupiedGridId(), player.GetPosition(), out sphere);
+        }
 
         public bool CanScan(Sandbox.Game.Entities.MyVoxelBase voxel)
         {
-            return IsCarrierPilot && voxel != null && !voxel.Closed && !voxel.MarkedForClose
-                && LidarAvailable(voxel.PositionComp.WorldAABB);
+            BoundingSphereD sphere;
+            return TryGetScanSphere(out sphere) && WithinScanSphere(voxel, sphere);
+        }
+
+        public static bool WithinScanSphere(Sandbox.Game.Entities.MyVoxelBase voxel, BoundingSphereD sphere)
+        {
+            return voxel != null && !voxel.Closed && !voxel.MarkedForClose &&
+                DetectorScanPolicy.Overlaps(sphere.Center, sphere.Radius, voxel.PositionComp.WorldAABB);
         }
 
         public void GetCarrierBlocks(List<IMyTerminalBlock> result)

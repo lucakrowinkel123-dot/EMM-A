@@ -67,7 +67,7 @@ namespace EMMA3.Client
         private string lastVisualizationDiagnostic = "";
         private string lastVisualizationRestoreKey = "";
         private string lastBlockProblem = "";
-        private bool lidarWasWorking;
+        private bool scannerWasAvailable;
         private sealed class PlanningJob
         {
             public PlanRequestIdentity Request;
@@ -100,13 +100,13 @@ namespace EMMA3.Client
                 RebindRequested = true;
                 return;
             }
-            if (!blocks.HasWorkingLidar)
+            if (!blocks.ScannerAvailableForServices())
             {
-                WaitForCarrierLidar(refresh);
+                WaitForCarrierScanner(refresh);
                 return;
             }
-            if (!lidarWasWorking && !refresh) return; // Bind the bridge before serving the first powered tick.
-            lidarWasWorking = true;
+            if (!scannerWasAvailable && !refresh) return; // Bind the bridge before serving the first powered tick.
+            scannerWasAvailable = true;
             UpdatePluginServices();
             UpdateDockHardware();
             if (settings.ScriptLogging && frame % 30 == 0) DrainFleetLogs();
@@ -265,14 +265,14 @@ namespace EMMA3.Client
             }
         }
 
-        private void WaitForCarrierLidar(bool refresh)
+        private void WaitForCarrierScanner(bool refresh)
         {
-            if (lidarWasWorking)
+            if (scannerWasAvailable)
             {
-                lidarWasWorking = false;
+                scannerWasAvailable = false;
                 if (scanner.Active) { scanner.Cancel(); discardScanResult = true; }
                 CancelDeparturePreparation();
-                CancelPlanningJob("carrier lidar unavailable");
+                CancelPlanningJob("SDX2 ore scanner unavailable");
                 // Re-read the bridge on power-up. Its latest request may now be a reset or abort.
                 if (planningActive) bridgeCountersInitialized = false;
                 planningActive = false;
@@ -288,7 +288,7 @@ namespace EMMA3.Client
             bridge.Set("pluginLcdReady", 0);
             string state = bridge.Get("state");
             if (state == "requested" || state == "scanning" || state == "planning" || state == "waiting_ore")
-                bridge.Set("message", "Switch on a working SDX lidar on this carrier.");
+                bridge.Set("message", "Enable asteroid scanner mode on this carrier’s working ore detector.");
             if (bridge.Dirty) blocks.BridgeTimer.CustomData = bridge.Serialize();
         }
 

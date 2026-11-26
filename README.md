@@ -1,10 +1,12 @@
 # EMM-A client plugin
 
-EMM-A 0.9.47B automates asteroid mining for one carrier and one registered miner in Space Engineers 1. This plugin update works with the five 0.9.46B programmable-block scripts.
+EMM-A 0.9.48B automates asteroid mining for one carrier and one registered miner in Space Engineers 1. This plugin update works with the five 0.9.46B programmable-block scripts.
 
-Install an **SDX2 targeted lidar** on the carrier's own grid and switch it on. EMM-A requires a powered, working lidar that the player can access. Turning off the last qualifying lidar suspends plugin services and cancels scans in progress. A vanilla ore detector or a lidar on a docked ship cannot activate the plugin.
+From the carrier seat, use **Toggle asteroid scanner** on a working ore detector on the carrier's grid. The toolbar action shows **Scan On** when this detector is the active scanner. SDX2's Asteroid Scanner adds that action to ore detectors. Its detailed scan range in the examined Workshop version is 5,000 m. The longer basic scan provides a different level of information. [Asteroid Scanner on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3580646786)
 
-Each qualifying lidar uses its current WeaponCore range setting. When its range sphere touches an asteroid's bounding box, EMM-A scans the whole asteroid, including ore beyond the sphere. Even 5 cm of overlap qualifies. The SDX2 block description documents ship-identification pings. The ore map described here comes from EMM-A's own voxel scan.
+EMM-A reads the scanner's current detailed range in metres. Missing hardware, an unreadable range, or leaving the carrier seat prevents new ore scans. While you are out of the seat, ordinary ship services can continue with an accessible, powered detector.
+
+**What the range covers.** SDX2's native detailed scan measures from the player to the asteroid's center. EMM-A measures from the seated player to the nearest point on the asteroid's bounding box. Contact with the box, including a 5 cm overlap, admits the entire asteroid. EMM-A then reads its own ore map, including ore outside the sphere. The [Pulsar review](https://github.com/StarCpt/PluginHub/pull/366) requests a limit on each ore sample. That finding remains open for this version.
 
 ## 0.9.46B scripts
 

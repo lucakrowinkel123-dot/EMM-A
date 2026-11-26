@@ -112,6 +112,8 @@ namespace EMMA3.Client
             var entities = new List<MyEntity>();
             MyGamePruningStructure.GetAllEntitiesInSphere(ref sphere, entities);
             var seen = new HashSet<long>();
+            BoundingSphereD scanSphere;
+            bool scannerReady = blocks.TryGetScanSphere(out scanSphere);
             if (entities != null)
                 foreach (MyEntity entity in entities)
                 {
@@ -119,7 +121,7 @@ namespace EMMA3.Client
                     if (voxel == null || voxel is MyPlanet || voxel.Closed || voxel.MarkedForClose || !seen.Add(voxel.EntityId))
                         continue;
                     obstacleVoxels.Add(voxel);
-                    if (blocks.CanScan(voxel)) candidates.Add(voxel);
+                    if (scannerReady && BlockContext.WithinScanSphere(voxel, scanSphere)) candidates.Add(voxel);
                 }
 
             candidates.Sort((a, b) => DistanceToBox(current, a.PositionComp.WorldAABB).CompareTo(DistanceToBox(current, b.PositionComp.WorldAABB)));
