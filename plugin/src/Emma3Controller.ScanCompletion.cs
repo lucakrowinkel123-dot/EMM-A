@@ -25,6 +25,13 @@ namespace EMMA3.Client
                 backgroundScanActive = false;
                 return;
             }
+            if (!blocks.CanPublishMap(map))
+            {
+                backgroundScanActive = false;
+                nextBackgroundRefresh = frame;
+                if (planningActive) BuildCandidateList();
+                return;
+            }
             RecordCompletedScan(map);
             if (departurePreparation != null && !departurePreparation.Complete)
             {

@@ -10,7 +10,8 @@ namespace EMMA3.Client
 {
     internal sealed class VisualizationSnapshotStore
     {
-        private const string Header = "EMMA3-VISUALIZATION-1";
+        // Older editions could derive lane positions from ore beyond the detector's range.
+        private const string Header = "EMMA3-B-SCOPED-VISUALIZATION-1";
         private readonly string path;
         public VisualizationSnapshotStore(string userDataPath) : this(userDataPath, BuildIdentity())
         {

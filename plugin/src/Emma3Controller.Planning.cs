@@ -136,13 +136,15 @@ namespace EMMA3.Client
             while (candidateIndex < candidates.Count)
             {
                 MyVoxelBase voxel = candidates[candidateIndex++];
-                if (voxel == null || voxel.Closed || voxel.MarkedForClose || completed.Contains(voxel.EntityId) || rejectedCandidates.Contains(voxel.EntityId))
+                if (voxel == null || voxel.Closed || voxel.MarkedForClose || completed.Contains(voxel.EntityId))
                     continue;
-                if (!blocks.CanScan(voxel) || !MatchesRequestedAsteroid(voxel.EntityId))
+                BoundingSphereD current;
+                if (!blocks.TryGetScanSphere(out current) || !BlockContext.WithinScanSphere(voxel, current) || !MatchesRequestedAsteroid(voxel.EntityId))
                     continue;
-                if (failedRoutesThisPass.Contains(voxel.EntityId)) continue;
+                if (PreviouslyRejected(voxel, current) || failedRoutesThisPass.Contains(voxel.EntityId)) continue;
                 AsteroidMap map;
-                if (cache.TryGetValue(voxel.EntityId, out map) && map.Complete)
+                if (cache.TryGetValue(voxel.EntityId, out map) && map.Complete && map.Voxel == voxel &&
+                    DetectorScanPolicy.SameCoverage(map.ScanSphere, current, map.EntityBox))
                 {
                     if (Qualifies(map, completed.Remaining(map.EntityId, ores)))
                     {
@@ -154,7 +156,7 @@ namespace EMMA3.Client
                 }
 
                 backgroundScanActive = false;
-                scanner.Begin(voxel);
+                scanner.Begin(voxel, current);
                 UpdateStatus("scanning", "Map " + voxel.EntityId + " " + candidateIndex + "/" + candidates.Count + ": 0.0%");
                 return;
             }
@@ -188,9 +190,16 @@ namespace EMMA3.Client
         private bool HasCachedTarget(OreSelection ores)
         {
             foreach (AsteroidMap map in cache.Values)
-                if (map.Complete && blocks.CanScan(map.Voxel) && !rejectedCandidates.Contains(map.EntityId) && Qualifies(map, completed.Remaining(map.EntityId, ores)))
+                if (map.Complete && blocks.CanPublishMap(map) && Qualifies(map, completed.Remaining(map.EntityId, ores)))
                     return true;
             return false;
+        }
+
+        private bool PreviouslyRejected(MyVoxelBase voxel, BoundingSphereD current)
+        {
+            BoundingSphereD rejected;
+            return rejectedCandidates.TryGetValue(voxel.EntityId, out rejected)
+                && DetectorScanPolicy.SameCoverage(rejected, current, voxel.PositionComp.WorldAABB);
         }
 
         private void HandleScanFailure(AsteroidMap map, Exception ex)
@@ -200,7 +209,7 @@ namespace EMMA3.Client
             string reason = asteroid + " scan failed: " + root.GetType().Name + ": " + root.Message;
             if (map != null)
             {
-                rejectedCandidates.Add(map.EntityId);
+                rejectedCandidates[map.EntityId] = map.ScanSphere;
                 cache.Remove(map.EntityId);
             }
 
@@ -399,6 +408,12 @@ namespace EMMA3.Client
                 return;
             if (!job.Finished)
             {
+                if (!blocks.CanPublishMap(job.Map))
+                {
+                    CancelPlanningJob("ore scanner coverage changed");
+                    BuildCandidateList();
+                    return;
+                }
                 if (frame % 30 == 0)
                     UpdateStatus("planning", job.Progress.Message);
                 return;
@@ -410,7 +425,7 @@ namespace EMMA3.Client
             planningJob = null;
             if (job.Cancellation.IsCancellationRequested)
                 return;
-            if (!blocks.CanScan(job.Map.Voxel)) { ContinuePlanning(); return; }
+            if (!blocks.CanPublishMap(job.Map)) { BuildCandidateList(); ContinuePlanning(); return; }
             if (job.Error != null)
             {
                 HandlePlanningFailure(job.Map, job.Error);

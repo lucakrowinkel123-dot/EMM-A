@@ -59,7 +59,7 @@ namespace EMMA3.Client
                 for (int i = 0; i < scanning.Samples.Count; i += stride)
                 {
                     MaterialSample sample = scanning.Samples[i];
-                    if (!sample.IsStone)
+                    if (sample.IsMineableOre)
                         DrawCross(sample.Position, Color.Yellow, 0.45);
                 }
             }

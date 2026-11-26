@@ -45,6 +45,13 @@ static class Program
         c = new Emma3Controller(null) { departurePreparation = new DeparturePreparation { Complete = false }, requestedAsteroidEntityId = a.EntityId };
         c.Finish(b);
         Check(c.cache[b.EntityId] == b && c.published == 0 && c.continued == 0, "unrelated scan during departure stays cached");
+        c = new Emma3Controller(null) { backgroundScanActive = true };
+        c.blocks.Covered = false;
+        c.Finish(a);
+        Check(c.cache.Count == 0 && c.SurveyCount == 0 && c.published == 0 && c.publishedOre == 0,
+            "a late result outside the live scope cannot reach the ore timer, cache or route");
+        Check(!c.backgroundScanActive && c.rebuilt == 1 && c.nextBackgroundRefresh == c.frame,
+            "planning refreshes candidate coverage after a rejected result");
     }
     static void Logging(string root)
     {

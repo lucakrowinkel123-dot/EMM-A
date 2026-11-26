@@ -55,9 +55,11 @@ namespace EMMA3.Client
                     job.Scanner.Step();
                     if (job.Scanner.Active) return;
                     AsteroidMap map = job.Scanner.Current;
-                    if (map == null || !map.Complete || !blocks.CanScan(map.Voxel)) throw new InvalidOperationException("departure asteroid is outside the active ore scanner range");
-                    job.Maps.Add(map.EntityId, map);
-                    RecordCompletedScan(map);
+                    if (map != null && map.Complete && blocks.CanPublishMap(map))
+                    {
+                        job.Maps.Add(map.EntityId, map);
+                        RecordCompletedScan(map);
+                    }
                     job.Scanner.ClearCurrent();
                 }
                 if (job.Index == job.Queue.Count)
@@ -68,12 +70,13 @@ namespace EMMA3.Client
                 MyVoxelBase voxel = job.Queue[job.Index++];
                 if (voxel == null || voxel.Closed || voxel.MarkedForClose)
                     throw new InvalidOperationException("asteroid disappeared");
-                if (!blocks.CanScan(voxel))
+                BoundingSphereD current;
+                if (!blocks.TryGetScanSphere(out current) || !BlockContext.WithinScanSphere(voxel, current))
                 {
                     // Keep unscanned obstacles as solid AABBs in the planning snapshot.
                     return;
                 }
-                job.Scanner.Begin(voxel);
+                job.Scanner.Begin(voxel, current);
                 UpdateStatus("scanning", "checking fresh departure voxels " + job.Index + "/" + job.Queue.Count);
             }
             catch (Exception ex)

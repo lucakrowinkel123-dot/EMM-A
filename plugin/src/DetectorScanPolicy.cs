@@ -22,5 +22,21 @@ namespace EMMA3.Client
             var nearest = Vector3D.Clamp(position, box.Min, box.Max);
             return Vector3D.DistanceSquared(position, nearest) <= radius * radius;
         }
+
+        // Old ore may be published only if every location that could have supplied it
+        // is still covered. Cache reuse additionally requires no newly visible area.
+        internal static bool CoversPrevious(BoundingSphereD previous, BoundingSphereD current, BoundingBoxD box)
+        {
+            if (!Overlaps(previous.Center, previous.Radius, box) || !Overlaps(current.Center, current.Radius, box))
+                return false;
+            if (current.Contains(box) == ContainmentType.Contains) return true;
+            double margin = current.Radius - previous.Radius;
+            return margin >= 0 && Vector3D.DistanceSquared(previous.Center, current.Center) <= margin * margin;
+        }
+
+        internal static bool SameCoverage(BoundingSphereD previous, BoundingSphereD current, BoundingBoxD box)
+        {
+            return CoversPrevious(previous, current, box) && CoversPrevious(current, previous, box);
+        }
     }
 }

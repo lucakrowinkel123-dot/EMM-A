@@ -42,19 +42,22 @@ namespace EMMA3.Client
             while (backgroundIndex < backgroundCandidates.Count)
             {
                 MyVoxelBase voxel = backgroundCandidates[backgroundIndex++];
-                if (!blocks.CanScan(voxel))
+                BoundingSphereD current;
+                if (!blocks.TryGetScanSphere(out current) || !BlockContext.WithinScanSphere(voxel, current))
                     continue;
                 if (completed == null)
                     completed = new CompletedAsteroids(userDataPath);
                 long entityId = voxel.EntityId;
                 if (completed.Contains(entityId))
                     continue;
-                if (rejectedCandidates.Contains(entityId))
+                if (PreviouslyRejected(voxel, current))
                     continue;
-                if (cache.ContainsKey(entityId))
+                AsteroidMap cached;
+                if (cache.TryGetValue(entityId, out cached) && cached.Voxel == voxel &&
+                    DetectorScanPolicy.SameCoverage(cached.ScanSphere, current, cached.EntityBox))
                     continue;
                 backgroundScanActive = true;
-                scanner.Begin(voxel);
+                scanner.Begin(voxel, current);
                 Emma3Log.Diagnostic("Background pre-scan started for asteroid " + entityId + ".");
                 return;
             }

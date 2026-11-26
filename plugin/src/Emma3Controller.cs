@@ -34,7 +34,7 @@ namespace EMMA3.Client
         private int nextProductionPlanCheck;
         private int nextOreSearchFrame;
         private readonly Dictionary<long, AsteroidMap> cache = new Dictionary<long, AsteroidMap>();
-        private readonly HashSet<long> rejectedCandidates = new HashSet<long>();
+        private readonly Dictionary<long, BoundingSphereD> rejectedCandidates = new Dictionary<long, BoundingSphereD>();
         private readonly List<MyVoxelBase> candidates = new List<MyVoxelBase>();
         private readonly List<MyVoxelBase> backgroundCandidates = new List<MyVoxelBase>();
         private CompletedAsteroids completed;
@@ -251,6 +251,7 @@ namespace EMMA3.Client
             try
             {
                 AsteroidMap planningOre = planningActive && activePlan == null && !scanner.Active ? scanner.Current : null;
+                if (planningOre != null && !blocks.CanPublishMap(planningOre)) planningOre = null;
                 visualizer.Draw(planningOre, activePlan ?? restoredVisualizationPlan, settings, settings.Visualization, completedCarrierRouteMission);
                 PublishVisualizationDiagnostic();
             }

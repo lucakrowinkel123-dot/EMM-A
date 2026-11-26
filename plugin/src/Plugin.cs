@@ -8,7 +8,7 @@ namespace EMMA3.Client
 {
     public sealed class Plugin : IPlugin
     {
-        internal const string ProductName = "EMM-A 0.9.48B";
+        internal const string ProductName = "EMM-A 0.9.49B";
         private Emma3Controller controller;
         private bool failed;
         private int initializationRetryTicks;

@@ -19,6 +19,7 @@ namespace EMMA3.Client
         public MyVoxelBase Voxel;
         public long EntityId;
         public BoundingBoxD EntityBox;
+        public BoundingSphereD ScanSphere;
         public BoundingBoxD OccupiedBox = BoundingBoxD.CreateInvalid();
         public readonly List<MaterialSample> Samples = new List<MaterialSample>();
         public readonly Dictionary<string, List<MaterialSample>> OreSamples = new Dictionary<string, List<MaterialSample>>(StringComparer.OrdinalIgnoreCase);

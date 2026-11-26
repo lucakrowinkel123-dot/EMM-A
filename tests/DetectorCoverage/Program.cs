@@ -27,6 +27,18 @@ class Program
             Check(!DetectorScanPolicy.Overlaps(box.Center,bad,box), "invalid range");
         Check(!DetectorScanPolicy.Overlaps(new Vector3D(double.NaN),5000,box), "invalid center");
         Check(!DetectorScanPolicy.Overlaps(origin,5000,new BoundingBoxD(box.Max,box.Min)), "invalid box");
+        var scan = new BoundingSphereD(Vector3D.Zero, 5000);
+        var core = new BoundingBoxD(new Vector3D(-10), new Vector3D(10));
+        var sliver = new BoundingBoxD(new Vector3D(4999.95,0,0), new Vector3D(5100,1,1));
+        var expanded = new BoundingSphereD(Vector3D.Zero, 5010);
+        var shifted = new BoundingSphereD(new Vector3D(-0.1,0,0), 5000);
+        Check(DetectorScanPolicy.SameCoverage(scan, shifted, core), "fully covered box survives changing origin");
+        Check(!DetectorScanPolicy.SameCoverage(scan, shifted, sliver), "movement invalidates a clipped cached map");
+        Check(!DetectorScanPolicy.SameCoverage(scan, expanded, sliver), "range expansion revisits a clipped negative scan");
+        Check(DetectorScanPolicy.CoversPrevious(scan, expanded, sliver), "existing observations are safe after radius grows");
+        Check(!DetectorScanPolicy.CoversPrevious(expanded, scan, sliver), "late scan result is rejected after radius shrinks");
+        Check(!DetectorScanPolicy.CoversPrevious(scan, shifted, sliver), "old surface overlap cannot authorize an old ore result");
+        Check(!DetectorScanPolicy.CoversPrevious(default(BoundingSphereD), scan, core), "legacy map without scope is rejected");
 
         var hardware = new CarrierOreScanner();
         BoundingSphereD sphere;

@@ -10,6 +10,7 @@ namespace EMMA3.Client
         private void RecordCompletedScan(AsteroidMap map)
         {
             cache[map.EntityId] = map;
+            rejectedCandidates.Remove(map.EntityId);
             scannedAsteroids.Add(map.EntityId);
             AddDetectedOresToTimer(map);
         }

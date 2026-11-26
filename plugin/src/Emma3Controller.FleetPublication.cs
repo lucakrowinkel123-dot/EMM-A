@@ -12,7 +12,7 @@ namespace EMMA3.Client
         private readonly List<string> fleetPublicationPaths = new List<string>();
         private string FleetPublicationFile
         {
-            get { return Path.Combine(userDataPath, "Storage", "EMMA3", "fleet-routes-" + blocks.CarrierPb.EntityId.ToString(CultureInfo.InvariantCulture) + ".txt"); }
+            get { return Path.Combine(userDataPath, "Storage", "EMMA3", "fleet-routes-scoped-" + blocks.CarrierPb.EntityId.ToString(CultureInfo.InvariantCulture) + ".txt"); }
         }
         private static uint FleetRouteHash(string text)
         {

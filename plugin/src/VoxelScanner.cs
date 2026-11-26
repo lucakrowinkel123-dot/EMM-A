@@ -41,6 +41,141 @@ namespace EMMA3.Client
             public Vector3I Max;
         }
 
+        // Content can describe the whole hull. Material reads must fit wholly within the
+        // scanner sphere, even at the coarse resolution or in a refinement halo.
+        private sealed class ScopedMaterialReader
+        {
+            private const int TileSize = 32;
+            private readonly MyVoxelBase voxel;
+            private readonly int lod;
+            private readonly int stride;
+            private readonly Vector3I min;
+            private readonly Vector3I max;
+            private readonly BoundingSphereD sphere;
+            private readonly double radiusSquared;
+            private readonly MatrixD voxelWorld;
+            private readonly Vector3D storageHalf;
+            private readonly bool allInside;
+            private readonly Dictionary<Vector3I, Tile> tiles = new Dictionary<Vector3I, Tile>();
+            private int currentSlab = -1;
+            private Tile whole;
+
+            private sealed class Tile
+            {
+                public bool Inside;
+                public Vector3I End;
+                public Vector3I ReadMin;
+                public Vector3I ReadMax;
+                public MyStorageData Material;
+            }
+
+            public ScopedMaterialReader(MyVoxelBase voxel, int lod, Vector3I min, Vector3I max, BoundingSphereD sphere, MatrixD world, Vector3D half)
+            {
+                this.voxel = voxel;
+                this.lod = lod;
+                stride = 1 << lod;
+                this.min = min;
+                this.max = max;
+                this.sphere = sphere;
+                radiusSquared = sphere.Radius * sphere.Radius;
+                voxelWorld = world;
+                storageHalf = half;
+                allInside = FullyInside(min, max);
+            }
+
+            public Vector3D WorldCenter(Vector3I cell)
+            {
+                Vector3D local = (Vector3D)cell * stride + new Vector3D(stride * 0.5) - storageHalf;
+                return Vector3D.Transform(local, voxelWorld);
+            }
+
+            private bool Contains(Vector3D position)
+            {
+                return Vector3D.DistanceSquared(position, sphere.Center) <= radiusSquared;
+            }
+
+            private bool FullyInside(Vector3I start, Vector3I end)
+            {
+                // A sphere is convex. The transformed sample centers all lie within the
+                // parallelepiped bounded by these eight extreme sample centers.
+                for (int i = 0; i < 8; i++)
+                {
+                    var corner = new Vector3I((i & 1) == 0 ? start.X : end.X,
+                        (i & 2) == 0 ? start.Y : end.Y, (i & 4) == 0 ? start.Z : end.Z);
+                    if (!Contains(WorldCenter(corner))) return false;
+                }
+                return true;
+            }
+
+            public MaterialSample ReadSample(Vector3I cell, Vector3D position, bool keepSurface)
+            {
+                if (!Contains(position)) return null;
+                Tile tile = GetTile(cell);
+                Vector3I offset = cell - tile.ReadMin;
+                byte material = tile.Material.Get(MyStorageDataTypeEnum.Material, ref offset);
+                MyVoxelMaterialDefinition definition = MyDefinitionManager.Static.GetVoxelMaterialDefinition(material);
+                string name = definition?.MaterialTypeName ?? "Unknown";
+                string mined = string.IsNullOrWhiteSpace(definition?.MinedOre) ? name : definition.MinedOre;
+                bool stone = IsStone(name, mined);
+                bool ore = definition != null && definition.CanBeHarvested && definition.IsRare && !stone && !string.IsNullOrWhiteSpace(definition.MinedOre);
+                if (!ore && !keepSurface) return null;
+                return CreateSample(position, name, mined, stone, ore);
+            }
+
+            private Tile GetTile(Vector3I cell)
+            {
+                if (allInside)
+                {
+                    if (whole == null)
+                    {
+                        whole = new Tile();
+                        Fetch(whole, min, max);
+                    }
+                    return whole;
+                }
+
+                Vector3I key = (cell - min) / TileSize;
+                if (key.Z != currentSlab)
+                {
+                    tiles.Clear();
+                    currentSlab = key.Z;
+                }
+                if (!tiles.TryGetValue(key, out var tile))
+                {
+                    Vector3I start = min + key * TileSize;
+                    Vector3I end = Vector3I.Min(max, start + (TileSize - 1));
+                    tile = new Tile { End = end, Inside = FullyInside(start, end) };
+                    if (tile.Inside) Fetch(tile, start, end);
+                    tiles.Add(key, tile);
+                }
+                if (tile.Inside) return tile;
+                if (tile.Material != null && tile.ReadMin.Y == cell.Y && tile.ReadMin.Z == cell.Z &&
+                    cell.X >= tile.ReadMin.X && cell.X <= tile.ReadMax.X) return tile;
+
+                // Only a boundary tile needs row reads. X increases within a row and its
+                // intersection with a sphere is one continuous interval.
+                int last = cell.X;
+                int high = tile.End.X;
+                while (last < high)
+                {
+                    int mid = last + (high - last + 1) / 2;
+                    if (Contains(WorldCenter(new Vector3I(mid, cell.Y, cell.Z)))) last = mid;
+                    else high = mid - 1;
+                }
+                Fetch(tile, cell, new Vector3I(last, cell.Y, cell.Z));
+                return tile;
+            }
+
+            private void Fetch(Tile tile, Vector3I start, Vector3I end)
+            {
+                tile.ReadMin = start;
+                tile.ReadMax = end;
+                if (tile.Material == null) tile.Material = new MyStorageData(MyStorageDataTypeFlags.Material);
+                tile.Material.Resize(start, end);
+                voxel.Storage.ReadRange(tile.Material, MyStorageDataTypeFlags.Material, lod, start, end);
+            }
+        }
+
         public AsteroidMap Current => map;
         public bool Active => started;
         public string Phase => phase;
@@ -68,15 +203,18 @@ namespace EMMA3.Client
             }
         }
 
-        public void Begin(MyVoxelBase voxel)
+        public void Begin(MyVoxelBase voxel, BoundingSphereD sphere)
         {
             if (started)
                 throw new InvalidOperationException("A voxel scan is already active.");
+            if (!DetectorScanPolicy.IsFinite(sphere.Center) || !DetectorScanPolicy.ValidRange(sphere.Radius))
+                throw new ArgumentOutOfRangeException(nameof(sphere), "A live scanner sphere is required.");
             map = new AsteroidMap
             {
                 Voxel = voxel,
                 EntityId = voxel.EntityId,
-                EntityBox = voxel.PositionComp.WorldAABB
+                EntityBox = voxel.PositionComp.WorldAABB,
+                ScanSphere = sphere
             };
             Vector3I min = voxel.StorageMin >> QueryLod;
             Vector3I max = (voxel.StorageMax >> QueryLod) - 1;
@@ -106,7 +244,9 @@ namespace EMMA3.Client
                 + "m range=" + min
                 + ".." + max
                 + ".");
-            MyAPIGateway.Parallel.StartBackground(() => ScanInternal(voxel, min, max));
+            MatrixD voxelWorld = voxel.PositionComp.WorldMatrixRef;
+            Vector3D storageHalf = voxel.SizeInMetresHalf;
+            MyAPIGateway.Parallel.StartBackground(() => ScanInternal(voxel, min, max, sphere, voxelWorld, storageHalf));
         }
 
         // Completion is consumed on the game thread so the controller never reads
@@ -134,7 +274,7 @@ namespace EMMA3.Client
                 map = null;
         }
 
-        private void ScanInternal(MyVoxelBase voxel, Vector3I min, Vector3I max)
+        private void ScanInternal(MyVoxelBase voxel, Vector3I min, Vector3I max, BoundingSphereD sphere, MatrixD voxelWorld, Vector3D storageHalf)
         {
             try
             {
@@ -142,21 +282,18 @@ namespace EMMA3.Client
                     throw new InvalidOperationException("Asteroid voxel storage has an empty LOD2 range.");
                 if (cancelRequested) throw new OperationCanceledException();
                 phase = "allocating storage";
-                var storage = new MyStorageData();
+                var storage = new MyStorageData(MyStorageDataTypeFlags.Content);
                 storage.Resize(min, max);
                 if (cancelRequested) throw new OperationCanceledException();
-                phase = "reading content and material";
-                voxel.Storage.ReadRange(storage, MyStorageDataTypeFlags.ContentAndMaterial, QueryLod, min, max);
+                phase = "reading asteroid shape";
+                voxel.Storage.ReadRange(storage, MyStorageDataTypeFlags.Content, QueryLod, min, max);
                 phase = "processing raw arrays";
                 byte[] content = storage[MyStorageDataTypeEnum.Content];
-                byte[] material = storage[MyStorageDataTypeEnum.Material];
                 Vector3I size = storage.Size3D;
                 long occupied = 0;
                 long surface = 0;
-                long ore = 0;
                 int plane = size.X * size.Y;
-                MatrixD voxelWorld = voxel.PositionComp.WorldMatrixRef;
-                Vector3D storageHalf = voxel.SizeInMetresHalf;
+                var coarse = new ScopedMaterialReader(voxel, QueryLod, min, max, sphere, voxelWorld, storageHalf);
                 var coarseOreCells = new List<Vector3I>();
                 for (int index = 0; index < content.Length; index++)
                 {
@@ -174,28 +311,21 @@ namespace EMMA3.Client
                     int x = index % size.X;
                     int y = (index / size.X) % size.Y;
                     int z = index / plane;
-                    Vector3D storagePosition = (Vector3D)((min + new Vector3I(x, y, z)) * SampleMeters) + new Vector3D(SampleMeters * 0.5);
-                    Vector3D worldPosition = Vector3D.Transform(storagePosition - storageHalf, voxelWorld);
+                    Vector3I cell = min + new Vector3I(x, y, z);
+                    Vector3D worldPosition = coarse.WorldCenter(cell);
                     map.IncludeOccupied(worldPosition);
-                    MyVoxelMaterialDefinition definition = MyDefinitionManager.Static.GetVoxelMaterialDefinition(material[index]);
-                    string materialName = definition == null ? "Unknown" : definition.MaterialTypeName;
-                    string minedOre = definition == null ? "" : definition.MinedOre;
-                    if (string.IsNullOrWhiteSpace(minedOre))
-                        minedOre = materialName;
-                    bool stone = IsStone(materialName, minedOre);
-                    bool mineableOre = definition != null && definition.CanBeHarvested && definition.IsRare && !stone && !string.IsNullOrWhiteSpace(definition.MinedOre);
-                    MaterialSample sample = null;
-                    if (mineableOre)
+                    bool isSurface = IsSurface(content, size, plane, index, x, y, z);
+                    MaterialSample sample = coarse.ReadSample(cell, worldPosition, isSurface);
+                    if (sample != null && sample.IsMineableOre)
                     {
-                        sample = CreateSample(worldPosition, materialName, minedOre, stone, true);
                         map.AddOre(sample);
-                        coarseOreCells.Add(min + new Vector3I(x, y, z));
-                        ore++;
+                        coarseOreCells.Add(cell);
                     }
 
-                    if (IsSurface(content, size, plane, index, x, y, z))
+                    if (isSurface)
                     {
-                        map.AddSurface(sample ?? CreateSample(worldPosition, materialName, minedOre, stone, false));
+                        // Out-of-range surfaces supply only collision geometry.
+                        map.AddSurface(sample ?? CreateSample(worldPosition, "", "", false, false));
                         surface++;
                     }
                 }
@@ -206,7 +336,6 @@ namespace EMMA3.Client
                 long coarseTested = content.LongLength;
                 long fineTested = 0;
                 long fineOccupied = 0;
-                long refinedOre = 0;
                 List<RefinementRegion> regions = BuildRefinementRegions(voxel, coarseOreCells);
                 long fineTotal = 0;
                 for (int i = 0; i < regions.Count; i++)
@@ -222,13 +351,13 @@ namespace EMMA3.Client
                         if (cancelRequested)
                             throw new OperationCanceledException("Voxel scan cancelled.");
                         RefinementRegion region = regions[regionIndex];
-                        var fineStorage = new MyStorageData();
+                        var fineStorage = new MyStorageData(MyStorageDataTypeFlags.Content);
                         fineStorage.Resize(region.Min, region.Max);
-                        voxel.Storage.ReadRange(fineStorage, MyStorageDataTypeFlags.ContentAndMaterial, OreQueryLod, region.Min, region.Max);
+                        voxel.Storage.ReadRange(fineStorage, MyStorageDataTypeFlags.Content, OreQueryLod, region.Min, region.Max);
                         byte[] fineContent = fineStorage[MyStorageDataTypeEnum.Content];
-                        byte[] fineMaterial = fineStorage[MyStorageDataTypeEnum.Material];
                         Vector3I fineSize = fineStorage.Size3D;
                         int finePlane = fineSize.X * fineSize.Y;
+                        var fine = new ScopedMaterialReader(voxel, OreQueryLod, region.Min, region.Max, sphere, voxelWorld, storageHalf);
                         for (int index = 0; index < fineContent.Length; index++)
                         {
                             if ((index & ProgressIntervalMask) == 0)
@@ -243,22 +372,12 @@ namespace EMMA3.Client
                             if (fineContent[index] <= IsoLevel)
                                 continue;
                             fineOccupied++;
-                            MyVoxelMaterialDefinition definition = MyDefinitionManager.Static.GetVoxelMaterialDefinition(fineMaterial[index]);
-                            string materialName = definition == null ? "Unknown" : definition.MaterialTypeName;
-                            string minedOre = definition == null ? "" : definition.MinedOre;
-                            if (string.IsNullOrWhiteSpace(minedOre))
-                                minedOre = materialName;
-                            bool stone = IsStone(materialName, minedOre);
-                            bool mineableOre = definition != null && definition.CanBeHarvested && definition.IsRare && !stone && !string.IsNullOrWhiteSpace(definition.MinedOre);
-                            if (!mineableOre)
-                                continue;
                             int x = index % fineSize.X;
                             int y = (index / fineSize.X) % fineSize.Y;
                             int z = index / finePlane;
-                            Vector3D storagePosition = (Vector3D)((region.Min + new Vector3I(x, y, z)) * OreSampleMeters) + new Vector3D(OreSampleMeters * 0.5);
-                            Vector3D worldPosition = Vector3D.Transform(storagePosition - storageHalf, voxelWorld);
-                            refinedSamples.Add(CreateSample(worldPosition, materialName, minedOre, stone, true));
-                            refinedOre++;
+                            Vector3I cell = region.Min + new Vector3I(x, y, z);
+                            var sample = fine.ReadSample(cell, fine.WorldCenter(cell), false);
+                            if (sample != null) refinedSamples.Add(sample);
                         }
 
                         fineTested += fineContent.LongLength;
@@ -287,17 +406,10 @@ namespace EMMA3.Client
                 map.Complete = true;
                 Interlocked.Exchange(ref processedSamples, coarseTested + fineTested);
                 phase = "complete";
-                Emma3Log.Diagnostic("Scan complete asteroid=" + map.EntityId
-                    + " coarseSamples=" + coarseTested
-                    + " refineRegions=" + regions.Count
-                    + " fineSamples=" + fineTested
-                    + " empty=" + map.SkippedEmptySamples
+                Emma3Log.Diagnostic("Scan worker complete asteroid=" + map.EntityId
+                    + " shapeSamples=" + coarseTested
                     + " occupied=" + occupied
-                    + "+" + fineOccupied
                     + " surface=" + surface
-                    + " coarseOre=" + ore
-                    + " refinedOre=" + refinedOre
-                    + " detected=" + FormatOreCounts(map)
                     + " elapsed=" + FormatDuration(Elapsed)
                     + " topY=" + map.HighestOccupiedY.ToString("0.0")
                     + ".");
@@ -463,15 +575,5 @@ namespace EMMA3.Client
             return bytes + " B";
         }
 
-        private static string FormatOreCounts(AsteroidMap asteroid)
-        {
-            if (asteroid == null || asteroid.OreSamples.Count == 0)
-                return "none";
-            var values = new System.Collections.Generic.List<string>();
-            foreach (var pair in asteroid.OreSamples)
-                values.Add(pair.Key + "=" + pair.Value.Count);
-            values.Sort(StringComparer.OrdinalIgnoreCase);
-            return string.Join(",", values);
-        }
     }
 }

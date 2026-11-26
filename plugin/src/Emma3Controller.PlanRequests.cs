@@ -9,7 +9,7 @@ namespace EMMA3.Client
         private PlannerResponseJournal plannerReplies;
         private PlannerResponseJournal PlannerReplies
         {
-            get { return plannerReplies ?? (plannerReplies = new PlannerResponseJournal(Path.Combine(userDataPath, "Storage", "EMMA3", "planner-replies"))); }
+            get { return plannerReplies ?? (plannerReplies = new PlannerResponseJournal(Path.Combine(userDataPath, "Storage", "EMMA3", "planner-replies-scoped"))); }
         }
         private bool CurrentPlanningRequest(BridgeDocument bridge)
         { return acceptedPlanRequest == null || acceptedPlanRequest.Matches(bridge); }

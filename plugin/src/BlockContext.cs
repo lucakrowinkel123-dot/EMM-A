@@ -364,6 +364,13 @@ namespace EMMA3.Client
             return TryGetScanSphere(out sphere) && WithinScanSphere(voxel, sphere);
         }
 
+        public bool CanPublishMap(AsteroidMap map)
+        {
+            BoundingSphereD current;
+            return map != null && TryGetScanSphere(out current) && WithinScanSphere(map.Voxel, current)
+                && DetectorScanPolicy.CoversPrevious(map.ScanSphere, current, map.EntityBox);
+        }
+
         public static bool WithinScanSphere(Sandbox.Game.Entities.MyVoxelBase voxel, BoundingSphereD sphere)
         {
             return voxel != null && !voxel.Closed && !voxel.MarkedForClose &&

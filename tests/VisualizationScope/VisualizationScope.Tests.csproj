@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <NuGetAudit>false</NuGetAudit>
+    <!-- Many fields of the full in-game models are unused by this isolated renderer. -->
+    <NoWarn>$(NoWarn);CS0649</NoWarn>
+  </PropertyGroup>
+  <Import Project="../../plugin/Directory.Build.props" />
+  <ItemGroup>
+    <Compile Include="../../plugin/src/Models.cs;../../plugin/src/PathCodec.cs;../../plugin/src/PlanVisualizer.cs;../../plugin/src/VisualizationSnapshotStore.cs" />
+    <Reference Include="VRage.Math"><HintPath>$(SpaceEngineersBin64)/VRage.Math.dll</HintPath></Reference>
+    <Reference Include="VRage.Library"><HintPath>$(SpaceEngineersBin64)/VRage.Library.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

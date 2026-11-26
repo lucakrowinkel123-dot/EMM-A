@@ -17,6 +17,11 @@ namespace EMMA3.Client
     class OreSelection { public OreSelection Remaining(long id, OreSelection selection) => selection; }
     class DeparturePreparation { public bool Complete; }
     class Scanner { public bool Active; public AsteroidMap Current; }
+    class ScanAccess
+    {
+        public bool Covered = true;
+        public bool CanPublishMap(AsteroidMap map) => Covered;
+    }
 
     internal sealed partial class Emma3Controller
     {
@@ -32,10 +37,14 @@ namespace EMMA3.Client
         internal int continued;
         internal DeparturePreparation departurePreparation;
         internal readonly Scanner scanner = new Scanner();
+        internal readonly ScanAccess blocks = new ScanAccess();
+        internal readonly HashSet<long> rejectedCandidates = new HashSet<long>();
+        internal int frame = 3, nextBackgroundRefresh, rebuilt, publishedOre;
+        void BuildCandidateList() { rebuilt++; }
         internal readonly Dictionary<long, AsteroidMap> cache = new Dictionary<long, AsteroidMap>();
         readonly OreSelection completed = new OreSelection(), planningSelection = new OreSelection();
         string DescribeMapOres(AsteroidMap map) => "ore";
-        void AddDetectedOresToTimer(AsteroidMap map) {}
+        void AddDetectedOresToTimer(AsteroidMap map) { publishedOre++; }
         void ContinuePlanning() { continued++; }
         bool Qualifies(AsteroidMap map, OreSelection selection) => true;
         void BuildAndPublish(AsteroidMap map) { published = map.EntityId; }
