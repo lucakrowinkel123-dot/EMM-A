@@ -10,6 +10,7 @@ namespace EMMA3.Client
         private readonly Dictionary<long, HashSet<string>> ores = new Dictionary<long, HashSet<string>>();
         public int Count { get { var all = new HashSet<long>(legacy); all.UnionWith(ores.Keys); return all.Count; } }
         public bool Contains(long id) { return legacy.Contains(id); }
+        public bool HasRecordedVisit(long id) { return legacy.Contains(id) || ores.ContainsKey(id); }
         public void Clear() { legacy.Clear(); ores.Clear(); }
         public void Add(long id, string minedOres)
         {
@@ -44,6 +45,8 @@ namespace EMMA3.Client
                 return remaining;
             HashSet<string> mined;
             ores.TryGetValue(id, out mined);
+            foreach (string ore in selection.Priorities)
+                if (mined == null || !mined.Contains(ore)) remaining.Priorities.Add(ore);
             foreach (string ore in selection.Targets)
                 if (mined == null || !mined.Contains(ore))
                     remaining.Targets.Add(ore);

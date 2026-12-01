@@ -1,0 +1,51 @@
+[
+  {
+    "role": "CarrierCommander",
+    "version": "0.10.30B",
+    "file": "EMM-A Carrier.txt",
+    "block": "EMM-A Ca Prog. Block (Commander)",
+    "characters": 73062,
+    "sha256": "73AF3552BD6CFBE7F85DE62046A3F49ACEB5A8953E4D546C8494F469F695D712"
+  },
+  {
+    "role": "CarrierPilot",
+    "version": "0.10.30B",
+    "file": "EMM-A Carrier Pilot.txt",
+    "block": "EMM-A Ca Prog. Block (Pilot)",
+    "characters": 74139,
+    "sha256": "66246B8647EC9E103F1BC38D01AE54B9D6CA5874988C648ADA339F46CE2456E1"
+  },
+  {
+    "role": "CarrierFleet",
+    "version": "0.10.30B",
+    "file": "EMM-A Carrier Fleet.txt",
+    "block": "EMM-A Ca Prog. Block (Fleet)",
+    "characters": 95576,
+    "sha256": "4FB61152242E066E8ED2F7434DC3438D1AF672C7B6C9CDC388A07702A8D36647",
+    "displayName": "Operations"
+  },
+  {
+    "role": "CarrierLcd",
+    "version": "0.10.30B",
+    "file": "EMM-A Carrier LCD.txt",
+    "block": "EMM-A Ca Prog. Block (LCD)",
+    "characters": 57439,
+    "sha256": "099E03F74BB07A0FFBFF75B7CA242B0B3BC1EE39BDE1DA4DA041A3DDCCACAB86"
+  },
+  {
+    "role": "MinerCommander",
+    "version": "0.10.30B",
+    "file": "EMM-A Miner.txt",
+    "block": "EMM-A Mi Prog. Block (Commander)",
+    "characters": 75066,
+    "sha256": "58C5AA82B34F8BE97F78FAB54DA417A76DE258A548D9CA20CE0F42A963546EB8"
+  },
+  {
+    "role": "MinerPilot",
+    "version": "0.10.30B",
+    "file": "EMM-A Miner Pilot.txt",
+    "block": "EMM-A Mi Prog. Block (Pilot)",
+    "characters": 97197,
+    "sha256": "D0CC7BC3674B079C3A642FDC64E9E3EB96D02EA3B3D7B4B6FEBCE538FE8C980F"
+  }
+]

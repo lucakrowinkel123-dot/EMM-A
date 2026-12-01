@@ -354,6 +354,15 @@ namespace EMMA3.Client
             return changed == 1;
         }
 
+        // The Pilot recenters the geometric grid center after turning about the loaded mass center.
+        internal static double CarrierTurnRadius(BoundingSphereD hull, Vector3D remote, Vector3D massCenter)
+        {
+            double remoteOffset = Vector3D.Distance(hull.Center, remote);
+            double pivotOffset = Vector3D.Distance(hull.Center, massCenter);
+            // Pilot sweep: 2 * max(offsets) + 10. The last five metres cover arrival tolerance.
+            return hull.Radius + remoteOffset + 2 * Math.Max(remoteOffset, pivotOffset) + 15;
+        }
+
         internal static bool SegmentIntersectsBox(Vector3D a, Vector3D b, BoundingBoxD box)
         {
             Vector3D d = b - a;

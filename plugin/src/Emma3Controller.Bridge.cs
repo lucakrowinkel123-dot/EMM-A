@@ -12,24 +12,53 @@ namespace EMMA3.Client
 {
     internal sealed partial class Emma3Controller
     {
+        private long lastCompletedEntity;
+
         private void ProcessBridge()
         {
             BridgeDocument bridge = BridgeDocument.Parse(blocks.BridgeTimer.CustomData);
             minerPbReference.Publish(bridge);
             EnsureDefaults(bridge);
             ReadSettings(bridge);
+            if (!VerifyReconnectFleet(bridge))
+            {
+                if (bridge.Dirty) blocks.BridgeTimer.CustomData = bridge.Serialize();
+                return;
+            }
+            if (PumpFleetRename(bridge)) return;
+            PumpStoredFleetUpgrade(bridge);
+            PublishFullResetProof(bridge);
+            PublishSetupPreflight(bridge);
+            PumpInitialSetup(bridge);
+            PumpSetupRegistration(bridge);
+            PumpDockedStationTransfer(bridge);
+            PublishFieldRoute(bridge);
+            PublishHomeLegClearance(bridge);
+            string gyroLeg = bridge.Get("homeLegRequest");
+            long pilotIdentity = MyAPIGateway.Session?.Player?.IdentityId ?? 0;
+            CarrierGyroCompatibility.Admit(blocks.ControlledGrid, pilotIdentity!=0 && blocks.ControlledGrid?.EntityId==carrierGridId
+                && blocks.CarrierPilotPb?.CubeGrid==blocks.ControlledGrid && blocks.CarrierRemote?.CubeGrid==blocks.ControlledGrid
+                && blocks.CarrierPilotPb.HasPlayerAccess(pilotIdentity) && blocks.CarrierRemote.HasPlayerAccess(pilotIdentity)
+                && bridge.GetBool("homeRunActive") && bridge.Get("homeRunState") != "Holding"
+                && bridge.Get("homeRouteMode") == "hops-v1" && gyroLeg.Length>0 && bridge.Get("homeLegClear")==gyroLeg);
+            PublishStationMinerClearance(bridge);
+            PublishTrafficGeometry(bridge);
+            string retainedClaim = bridge.Get("destinationClaim");
+            if (retainedClaim.Length > 0) destinationClaims.Publish(carrierName, retainedClaim);
             CaptureRegisteredMinerDimensions(bridge);
             InitializeBridgeCounters(bridge);
             InitializeFuelConnectionWarning(bridge);
             ApplyPluginFeatureSettings(bridge);
             ApplyPluginLcdSettings(bridge);
             resources.Publish(blocks, bridge.GetBool("iceReserveEnabled") || bridge.Get("selectionMode").Equals("Items", StringComparison.OrdinalIgnoreCase));
+            PublishCarrierHaulLoad(bridge);
             UpdateProduction(bridge);
             UpdateRefinerySorters(bridge);
             TryRestoreVisualization(bridge);
             int reset = bridge.GetInt("resetSequence");
             if (reset > handledReset)
             {
+                ReleaseDestination(bridge);
                 acceptedPlanRequest = null;
                 restartPlanningAfterCockpitLoss = false;
                 CancelDeparturePreparation();
@@ -45,11 +74,17 @@ namespace EMMA3.Client
                 restoredVisualizationPlan = null;
                 lastVisualizationRestoreKey = "";
                 visualizationSnapshots.Clear();
-                completed.Clear();
-                blocks.CompletedAsteroidsTimer.CustomData = completed.Serialize();
+                bool fullFleetReset = bridge.GetInt("fleetFullReset") == reset;
+                bool preserveHistory = bridge.GetInt("fleetCleanReset") == reset && !fullFleetReset;
+                if (!preserveHistory)
+                {
+                    completed.Clear();
+                    blocks.CompletedAsteroidsTimer.CustomData = completed.Serialize();
+                }
                 cache.Clear();
+                scanOrder.Clear();
                 scannedAsteroids.Clear();
-                rejectedCandidates.Clear();
+                scanFootprints.Clear();
                 candidates.Clear();
                 backgroundCandidates.Clear();
                 candidateIndex = 0;
@@ -65,8 +100,11 @@ namespace EMMA3.Client
                 fleetPublicationPaths.Clear();
                 fleetPublicationMission = "";
                 if (blocks.FleetPathTimer != null) blocks.FleetPathTimer.CustomData = "";
-                if (blocks.CarrierPb != null && System.IO.File.Exists(FleetPublicationFile)) System.IO.File.Delete(FleetPublicationFile);
-                if (bridge.GetInt("fleetCleanReset") != reset)
+                if (blocks.CarrierPb != null)
+                    foreach (string path in new[] { FleetPublicationFile, FleetPublicationFile + ".previous" })
+                        if (System.IO.File.Exists(path)) System.IO.File.Delete(path);
+                if (fullFleetReset) ClearFullResetClientState(bridge);
+                else if (!preserveHistory)
                 {
                     TryRun(blocks.CarrierPb, "PluginAbort");
                     TryRun(blocks.MinerPb, "stop");
@@ -79,30 +117,37 @@ namespace EMMA3.Client
                 bridge.Set("resetAck", reset);
                 bridge.Set("completionAck", handledCompletion);
                 bridge.Set("state", "idle");
-                bridge.Set("message", "Reset complete; paths, scans, caches, IDs cleared");
-                Emma3Log.Info("Clean reset completed from Carrier menu: completed IDs, active mission, scan/cache state, rejected candidates, Miner path, and Carrier route cleared.");
+                bridge.Set("message", preserveHistory ? "Soft reset complete; totals kept" : "Reset complete; paths, scans, caches, IDs cleared");
+                Emma3Log.Info((preserveHistory ? "Soft reset retained completed IDs. " : "Reset cleared completed IDs. ")
+                    + "Active mission, scan results, and generated routes cleared.");
             }
 
             PumpFleetPublication(bridge);
             CheckFleetPublicationFuel(bridge);
 
             int completion = bridge.GetInt("completionSequence");
-            if (completion > handledCompletion)
+            long id;
+            if (completion > handledCompletion && long.TryParse(bridge.Get("completedEntityId"), out id) && id != 0)
             {
+                completed.Add(id, bridge.Get("missionMinedOres"));
+                blocks.CompletedAsteroidsTimer.CustomData = completed.Serialize();
+                cache.Remove(id);
                 handledCompletion = completion;
-                long id;
-                if (long.TryParse(bridge.Get("completedEntityId"), out id) && id != 0)
-                {
-                    completed.Add(id, bridge.Get("missionMinedOres"));
-                    blocks.CompletedAsteroidsTimer.CustomData = completed.Serialize();
-                    cache.Remove(id);
-                    Emma3Log.Info("Marked asteroid entity " + id + " complete in EMM-A Ca Asteroid IDs.");
-                }
+                if (bridge.Get("destinationEntityId") == id.ToString(CultureInfo.InvariantCulture)) ReleaseDestination(bridge);
+                lastCompletedEntity = id;
+                Emma3Log.Info("Marked asteroid entity " + id + " complete in EMM-A Ca Asteroid IDs.");
 
                 activePlan = null;
                 restoredVisualizationPlan = null;
                 lastVisualizationRestoreKey = "";
                 visualizationSnapshots.Clear();
+            }
+            // A PB can republish its older timer snapshot before receiving our receipt.
+            // Re-acknowledge the same committed visit without touching the next plan.
+            if (completion > 0 && completion == handledCompletion && bridge.GetInt("completionAck") < completion
+                && long.TryParse(bridge.Get("completedEntityId"), out long completedId)
+                && completedId == lastCompletedEntity && completed.HasRecordedVisit(completedId))
+            {
                 bridge.Set("completionAck", completion);
             }
 
@@ -116,6 +161,7 @@ namespace EMMA3.Client
             else if (request > handledRequest && command.Equals("abort", StringComparison.OrdinalIgnoreCase))
             {
                 handledRequest = request;
+                ReleaseDestination(bridge);
                 Abort("Carrier requested abort");
                 bridge.Set("state", "aborted");
                 bridge.Set("message", "planner aborted");
@@ -137,8 +183,20 @@ namespace EMMA3.Client
 
             if (activePlan != null && bridge.Get("state") == "ready_dryrun" && settings.AllowMovement)
             {
-                bridge.Set("state", "ready");
-                bridge.Set("message", "validated plan released for movement");
+                var reservation = planningCarrierOnly ? ReserveDestination(bridge, activePlan.Asteroid) : DestinationReservation.Granted;
+                if (reservation == DestinationReservation.Conflict)
+                {
+                    activePlan = null;
+                    nextOreSearchFrame = frame + 300;
+                    bridge.Set("state", "waiting_ore");
+                    bridge.Set("message", "Destination already claimed");
+                }
+                else
+                {
+                    bridge.Set("state", "ready");
+                    bridge.Set("message", "validated plan released for movement");
+                }
+                RememberPlanningResponse(bridge);
             }
             else if (activePlan != null && bridge.Get("state") == "ready" && !settings.AllowMovement)
             {
@@ -150,7 +208,8 @@ namespace EMMA3.Client
             bridge.Set("asteroidsScanned", scannedAsteroids.Count);
             // Idle discovery also runs between background sweeps. A parked or
             // disconnected client must not leave a perpetual searching label.
-            bool surveying = blocks.IsCarrierPilot && !cockpitSuspended && !planningActive && activePlan == null;
+            bool surveying = blocks.IsCarrierPilot && !cockpitSuspended && !planningActive && activePlan == null
+                && blocks.TryGetScanSphere(out _);
             bridge.Set("surveyPulse", surveying ? 1 + frame / 300 : 0);
             bridge.Set("continueAvailable", cockpitSuspended && blocks.IsCarrierPilot ? 1 : 0);
             bridge.Set("pluginLcdReady", pluginLcdOutput && blocks.IsCarrierPilot && blocks.CarrierLcdMain != null ? 1 : 0);
@@ -158,6 +217,15 @@ namespace EMMA3.Client
             completedCarrierRouteMission = bridge.Get("carrierRouteCompletedMission");
             if (bridge.Dirty)
                 blocks.BridgeTimer.CustomData = bridge.Serialize();
+        }
+
+        private void ReleaseDestination(BridgeDocument bridge)
+        {
+            string claim = bridge.Get("destinationClaim");
+            if (claim.Length == 0) return;
+            destinationClaims.Release(carrierName, claim);
+            bridge.Remove("destinationClaim");
+            bridge.Remove("destinationEntityId");
         }
 
         private void PublishUnavailableBridgeStatus()
@@ -218,6 +286,7 @@ namespace EMMA3.Client
         private static void ClearPublishedMission(BridgeDocument bridge)
         {
             bridge.Set("command", "");
+            bridge.Remove("lossMission"); bridge.RemovePrefix("lossRows");
             bridge.Remove("missionId");
             bridge.Remove("asteroidEntityId");
             bridge.Remove("targetPosition");
@@ -229,6 +298,7 @@ namespace EMMA3.Client
             bridge.Remove("pathRecords");
             bridge.Remove("planeCount");
             bridge.Remove("completedEntityId");
+            bridge.Remove("asteroidOres");
             bridge.Remove("missionMinedOres");
             bridge.Remove("missionPurpose");
             bridge.Remove("planType");
@@ -275,6 +345,8 @@ namespace EMMA3.Client
             }
 
             handledCompletion = bridge.GetInt("completionAck");
+            if (handledCompletion > 0 && handledCompletion == bridge.GetInt("completionSequence"))
+                long.TryParse(bridge.Get("completedEntityId"), out lastCompletedEntity);
             bridgeCountersInitialized = true;
             Emma3Log.Diagnostic("Initialized bridge command counters: request=" + handledRequest + " reset=" + handledReset + " completionAck=" + handledCompletion + ".");
         }

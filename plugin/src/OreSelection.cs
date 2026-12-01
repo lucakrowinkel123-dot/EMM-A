@@ -6,6 +6,7 @@ namespace EMMA3.Client
 {
     internal sealed class OreSelection
     {
+        public readonly HashSet<string> Priorities = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         public readonly HashSet<string> Targets = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         public readonly HashSet<string> Mineable = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         public readonly List<string> Ordered = new List<string>();
@@ -26,7 +27,8 @@ namespace EMMA3.Client
                 if (!result.Ordered.Exists(x => string.Equals(x, ore, StringComparison.OrdinalIgnoreCase)))
                     result.Ordered.Add(ore);
                 char mode = ParseMode(parts.Length < 2 ? "Y" : parts[1]);
-                if (mode == 'Y')
+                if (mode == 'P') result.Priorities.Add(ore);
+                if (mode == 'Y' || mode == 'P')
                     result.Targets.Add(ore);
                 if (mode != 'X')
                     result.Mineable.Add(ore);
@@ -35,6 +37,11 @@ namespace EMMA3.Client
             return result;
         }
 
+        public bool PriorityMatches(IEnumerable<string> ores)
+        {
+            foreach (string ore in ores) if (Priorities.Contains(Normalize(ore))) return true;
+            return false;
+        }
         public bool Matches(string ore) => Targets.Contains(Normalize(ore));
         public bool ShouldMine(string ore) => Mineable.Contains(Normalize(ore));
         public static string AddMissingOpportunistic(string text, IEnumerable<string> detectedOres, out List<string> added)
@@ -79,6 +86,7 @@ namespace EMMA3.Client
         private static char ParseMode(string value)
         {
             string mode = (value ?? "").Trim();
+            if (mode.Equals("P", StringComparison.OrdinalIgnoreCase) || mode.Equals("priority", StringComparison.OrdinalIgnoreCase)) return 'P';
             if (mode.Equals("Y", StringComparison.OrdinalIgnoreCase) || mode.Equals("on", StringComparison.OrdinalIgnoreCase) || mode.Equals("true", StringComparison.OrdinalIgnoreCase) || mode == "1" || mode.Equals("target", StringComparison.OrdinalIgnoreCase))
                 return 'Y';
             if (mode.Equals("X", StringComparison.OrdinalIgnoreCase) || mode.Equals("exclude", StringComparison.OrdinalIgnoreCase) || mode.Equals("excluded", StringComparison.OrdinalIgnoreCase) || mode.Equals("never", StringComparison.OrdinalIgnoreCase))

@@ -12,7 +12,7 @@ namespace EMMA3.Client
         private static readonly Color NormalLaneColor = new Color(255, 150, 20);
         private static readonly Color DestructionLaneColor = Color.Red;
         private static readonly Color ApproachColor = Color.Yellow;
-        private static readonly Color[] MinerRouteColors = { Color.Orange, new Color(190, 80, 255), Color.Cyan };
+        private static readonly Color[] MinerRouteColors = { Color.Orange, new Color(190, 80, 255), Color.Cyan, Color.LimeGreen };
         public int LastLineCount
         {
             get; private set;
@@ -103,7 +103,7 @@ namespace EMMA3.Client
             }
             if (plan.FleetRoutes.Count > 0)
                 for (int miner = 0; miner < plan.FleetRoutes.Count; miner++)
-                    DrawRoute(plan.FleetRoutes[miner], MinerRouteColors[miner % MinerRouteColors.Length], 0.225f);
+                    DrawRoute(plan.FleetRoutes[miner], miner < MinerRouteColors.Length ? MinerRouteColors[miner] : Color.Gray, 0.225f);
             else DrawRoute(plan.MinerRoute, MinerRouteColors[0], 0.225f);
             LastLineCount = lineCount;
         }

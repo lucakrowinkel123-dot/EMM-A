@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
+using System.Security.Cryptography;
 using System.Text;
 using Sandbox.Definitions;
 using Sandbox.Game.Entities;
@@ -13,6 +15,10 @@ namespace EMMA3.Client
     internal sealed partial class Emma3Controller
     {
         private readonly string userDataPath;
+        private readonly long carrierGridId;
+        private readonly string carrierName;
+        private readonly string carrierStorage;
+        private readonly DestinationClaims destinationClaims;
         private readonly ShipContext shipContext = new ShipContext();
         public bool RebindRequested { get; private set; }
         private readonly BlockContext blocks = new BlockContext();
@@ -34,7 +40,6 @@ namespace EMMA3.Client
         private int nextProductionPlanCheck;
         private int nextOreSearchFrame;
         private readonly Dictionary<long, AsteroidMap> cache = new Dictionary<long, AsteroidMap>();
-        private readonly Dictionary<long, BoundingSphereD> rejectedCandidates = new Dictionary<long, BoundingSphereD>();
         private readonly List<MyVoxelBase> candidates = new List<MyVoxelBase>();
         private readonly List<MyVoxelBase> backgroundCandidates = new List<MyVoxelBase>();
         private CompletedAsteroids completed;
@@ -67,7 +72,6 @@ namespace EMMA3.Client
         private string lastVisualizationDiagnostic = "";
         private string lastVisualizationRestoreKey = "";
         private string lastBlockProblem = "";
-        private bool scannerWasAvailable;
         private sealed class PlanningJob
         {
             public PlanRequestIdentity Request;
@@ -80,42 +84,55 @@ namespace EMMA3.Client
             public volatile bool Finished;
         }
 
-        public Emma3Controller(string path)
+        public Emma3Controller(string path, long gridId, string name, DestinationClaims claims)
         {
             userDataPath = path;
+            carrierGridId = gridId;
+            carrierName = name;
+            destinationClaims = claims;
+            using (var digest = SHA256.Create())
+            {
+                string key = MyAPIGateway.Session.Player.SteamUserId + "\n" + Plugin.LogWorld + "\n" + name.ToUpperInvariant();
+                string scope = BitConverter.ToString(digest.ComputeHash(Encoding.UTF8.GetBytes(key))).Replace("-", "");
+                carrierStorage = Path.Combine(userDataPath, "Storage", "EMMA3", "carriers", scope);
+            }
             minerPbReference = new RememberedEntityReference<Sandbox.ModAPI.Ingame.IMyProgrammableBlock>(
                 "minerPbEntityId", ResolveMinerPbEntity, IsAccessibleMinerPb);
-            completed = new CompletedAsteroids(userDataPath);
+            completed = new CompletedAsteroids(userDataPath, name == "EMM-A Ca");
             visualizationSnapshots = new VisualizationSnapshotStore(userDataPath);
+        }
+
+        public void ObserveReconnect(CarrierReconnect reconnect, ulong endpoint)
+        {
+            if (!blocks.IsCarrierOccupied || blocks.BridgeTimer == null || blocks.OccupiedController == null) return;
+            var bridge = BridgeDocument.Parse(blocks.BridgeTimer.CustomData);
+            reconnect.Remember(endpoint, carrierName, blocks.OccupiedController.CustomName, bridge.GetBool("autonomousMining"));
         }
 
         public void Update()
         {
             frame++;
-            bool refresh = frame % 60 == 1;
-            bool ready = refresh && blocks.Refresh();
-            if (refresh && blocks.IsCarrierPilot && blocks.BridgeTimer != null
-                && shipContext.Changed(blocks.CarrierPb.EntityId, blocks.BridgeTimer.EntityId, blocks.Names.Pair))
-            {
-                RebindRequested = true;
-                return;
-            }
-            if (!blocks.ScannerAvailableForServices())
-            {
-                WaitForCarrierScanner(refresh);
-                return;
-            }
-            if (!scannerWasAvailable && !refresh) return; // Bind the bridge before serving the first powered tick.
-            scannerWasAvailable = true;
+            PumpFieldWork();
+            PumpFieldLegScan();
             UpdatePluginServices();
             UpdateDockHardware();
-            if (settings.ScriptLogging && frame % 30 == 0) DrainFleetLogs();
-            if (refresh)
+            if (scanner.Active && !discardScanResult && !blocks.CanPublishMap(scanner.Current))
             {
-                if (scanner.Active && !blocks.CanScan(scanner.Current?.Voxel)) { scanner.Cancel(); discardScanResult = true; }
-                if (departurePreparation != null && departurePreparation.Scanner.Active && !blocks.CanScan(departurePreparation.Scanner.Current?.Voxel))
-                    departurePreparation.Scanner.Cancel();
+                discardScanResult = true;
+                scanner.Cancel();
+                if (planningActive && !backgroundScanActive) candidateIndex = 0;
+            }
+            if (settings.ScriptLogging && frame % 30 == 0) DrainFleetLogs();
+            if (frame % 60 == 1)
+            {
+                bool ready = blocks.Refresh(carrierGridId, carrierName);
                 bool registeredFleet = BridgeDocument.Parse(blocks.BridgeTimer?.CustomData).GetInt("fleetCount") > 0;
+                if (ready && shipContext.Changed(blocks.CarrierPb.EntityId, blocks.BridgeTimer.EntityId, blocks.Names.Pair))
+                {
+                    RebindRequested = true;
+                    return;
+                }
+                if (ready) visualizationSnapshots.BindCarrier(blocks.CarrierPb.EntityId);
                 if(blocks.CarrierPilotPb!=null)lastCarrierPilotPb=blocks.CarrierPilotPb;
                 if(blocks.MinerPilotPb!=null)lastMinerPilotPb=blocks.MinerPilotPb;
                 // Logging must not depend on every planner prerequisite being valid.
@@ -191,7 +208,7 @@ namespace EMMA3.Client
                 // blocks disappearing from the Carrier terminal system is the
                 // expected mission state, not a reason to abort the active plan.
                 if (completed == null)
-                    completed = new CompletedAsteroids(userDataPath);
+                    completed = new CompletedAsteroids(userDataPath, carrierName == "EMM-A Ca");
                 if (completed.SynchronizeFromTimer(blocks.CompletedAsteroidsTimer.CustomData))
                 {
                     blocks.CompletedAsteroidsTimer.CustomData = completed.Serialize();
@@ -204,17 +221,12 @@ namespace EMMA3.Client
             UpdateCarrierLcdOutput();
             UpdateRuntimeLcd();
 
-            if (!blocks.IsCarrierPilot || cockpitSuspended)
+            if (!blocks.IsCarrierPilot || cockpitSuspended || reconnectRecovery != null)
                 return;
             if (scanner.Active)
             {
                 try
                 {
-                    if (!discardScanResult && !blocks.CanScan(scanner.Current?.Voxel))
-                    {
-                        scanner.Cancel();
-                        discardScanResult = true;
-                    }
                     scanner.Step();
                 }
                 catch (Exception ex)
@@ -230,7 +242,7 @@ namespace EMMA3.Client
                         discardScanResult = false;
                         scanner.ClearCurrent();
                         backgroundScanActive = false;
-                        Emma3Log.Diagnostic("Discarded the cancelled asteroid scan.");
+                        Emma3Log.Diagnostic("Discarded the invalidated in-flight ore scan.");
                     }
                     else
                         OnScanComplete(scanner.Current);
@@ -252,7 +264,8 @@ namespace EMMA3.Client
             {
                 AsteroidMap planningOre = planningActive && activePlan == null && !scanner.Active ? scanner.Current : null;
                 if (planningOre != null && !blocks.CanPublishMap(planningOre)) planningOre = null;
-                visualizer.Draw(planningOre, activePlan ?? restoredVisualizationPlan, settings, settings.Visualization, completedCarrierRouteMission);
+                visualizer.Draw(planningOre, activePlan ?? restoredVisualizationPlan, settings,
+                    settings.Visualization && blocks.IsCarrierOccupied, completedCarrierRouteMission);
                 PublishVisualizationDiagnostic();
             }
             catch (Exception ex)
@@ -264,33 +277,6 @@ namespace EMMA3.Client
                     Emma3Log.Error("Visualization draw failed but planning will continue: " + root.GetType().Name + ": " + root.Message);
                 }
             }
-        }
-
-        private void WaitForCarrierScanner(bool refresh)
-        {
-            if (scannerWasAvailable)
-            {
-                scannerWasAvailable = false;
-                if (scanner.Active) { scanner.Cancel(); discardScanResult = true; }
-                CancelDeparturePreparation();
-                CancelPlanningJob("SDX2 ore scanner unavailable");
-                // Re-read the bridge on power-up. Its latest request may now be a reset or abort.
-                if (planningActive) bridgeCountersInitialized = false;
-                planningActive = false;
-                backgroundScanActive = false;
-                backgroundCandidates.Clear();
-                backgroundIndex = 0;
-                nextOreSearchFrame = nextBackgroundRefresh = frame;
-                lastPluginServiceTick = null;
-            }
-            if (!refresh || !blocks.IsCarrierPilot || blocks.BridgeTimer == null) return;
-            var bridge = BridgeDocument.Parse(blocks.BridgeTimer.CustomData);
-            bridge.Set("surveyPulse", 0);
-            bridge.Set("pluginLcdReady", 0);
-            string state = bridge.Get("state");
-            if (state == "requested" || state == "scanning" || state == "planning" || state == "waiting_ore")
-                bridge.Set("message", "Enable asteroid scanner mode on this carrier’s working ore detector.");
-            if (bridge.Dirty) blocks.BridgeTimer.CustomData = bridge.Serialize();
         }
 
         private static Sandbox.ModAPI.Ingame.IMyProgrammableBlock ResolveMinerPbEntity(long entityId)

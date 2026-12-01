@@ -1,0 +1,772 @@
+// EMM-A 0.10.30B MinerPilot
+string C=>A(B(0));double D=19,E=2.5,G=F,I=H,J=2.0,K=80,L,M,N=5;UpdateFrequency O=UpdateFrequency.Update1;string P=>A(
+"Path");int Q=3;double R=30.0;string U=>S(B(1));string V=>A("Connector");string g=>S(W);string k=>A(W);string q=>l.o(B(2));
+string µ=>ª(B(3));string º=>ª(B(4));string À=>S(B(5));string Á=>A("Plugin Info");string Â=>A(B(6));string Ã=>A(B(7));string Å=
+Ä;double Ç=Æ,Ê=È.É,Ì=È.Ë,Í,Î=14.25,Ï=14.25,Ñ=È.Ð,Ò=F,Ó=5.0,Ô=F,Ö=È.Õ,Ø=90.0,Ù=20.0,Ú=H;bool Û,Ý=Ü,Þ,ß,à,á,â,ã;const
+double ä=99.0;IMyRemoteControl å;æ ç;è é;ê ë;List<IMyShipDrill>í=ì<IMyShipDrill>();bool?î;Vector3D ð=ï,ñ=ï,ò=ï,ó=ï,ô=ï,õ=ï,ö=ï
+;enum ü{ø,ù,ú,û}struct ā{public double ý,þ;public ā(double ÿ,double Ā){ý=ÿ;þ=Ā;}}ü Ă;bool ă,Ą,ą,Ć,ć,Ĉ,ĉ,Ċ,ċ,Č,č,Ď,ď,Đ,đ,Ē
+;Vector3D ē=ï,Ĕ=ï,ĕ=ï,Ė=ï,ė=ï,Ę=ï,ę=ï,Ě=ï,ě=ï,Ĝ=ï,ĝ=ï,Ğ=ï,ğ=ï;double Ġ,ġ=0.67,Ģ=2.38,ģ,Ĥ=12.5,ĥ=17.5,Ħ,ħ,Ĩ,ĩ;const double
+Ī=2.0;List<Vector3D>ī=ì<Vector3D>();int Ĭ,ĭ,Į,į,İ,ı,Ĳ,ĳ,ĵ=Ĵ,Ķ;const string ķ="00;";List<int>ĸ=ì<int>(),Ĺ=ì<int>();List<
+double>ĺ=ì<double>();List<List<ā>>Ļ=ì<List<ā>>();List<string>ļ=ì<string>();const int ľ=Ľ;enum Ń{Ŀ,ŀ,Ł,ł}Ń ń;bool Ņ,ņ,Ň,ň,ŉ,Ŋ;
+int ŋ,Ō,ō,Ŏ;Vector3D ŏ=ï,Ő=ï,ő=ï;double Œ,œ;const int Ŕ=2;List<string>ŕ=ì<string>();List<int>Ŗ=ì<int>();enum ś{Ŀ,ŗ,Ř,ř,Ś}ś
+Ŝ;string ŝ=Ä;bool Ş,ş,Š;int š=Ĵ,Ţ,ţ,Ť,ť=Ĵ;Vector3D Ŧ=ï,ŧ=ï,Ũ=ï;const int Ū=ũ;List<string>ū=ì<string>();enum Ŵ{Ŀ=0,Ŭ=1,ŭ=2
+,Ů=3,ů=4,Ű=5,ű=7,Ų=8,ų=9}Ŵ ŵ;Vector3D Ŷ=ï,ŷ=ï,Ÿ=ï,Ź=ï,ź=ï,Ż=ï,ż=ï,Ž=ï,ž=ï;const double ſ=0,ƀ=5.0,Ɓ=F;bool Ƃ,ƃ,Ƅ,ƅ;int Ɔ,Ƈ
+,ƈ,Ɖ,Ɗ;const int ƌ=Ƌ;double ƍ,Ǝ,Ə=H/60.0,Ƒ=Ɛ;IMyShipConnector ƒ,Ɠ;IMyShipMergeBlock Ɣ,ƕ;IMyLightingBlock Ɩ;
+IMyGravityGenerator Ɨ;bool?Ƙ;IMyTimerBlock ƙ,ƚ;IMyBroadcastListener ƛ;MatrixD Ɯ=MatrixD.Identity;List<IMyGyro>Ɲ=ì<IMyGyro>();List<IMyThrust
+>ƞ=ì<IMyThrust>();List<IMyRadioAntenna>Ɵ=ì<IMyRadioAntenna>();List<IMyGasTank>Ơ=ì<IMyGasTank>();enum ƪ{Ŀ,ơ,Ƣ,ƣ,Ƥ,ƥ,Ʀ,Ƨ,ƨ,
+Ʃ}ƪ ƫ;enum ƴ{Ŀ,Ƭ,ƭ,Ʈ,Ư,ư,Ʊ,Ʋ,Ƴ}ƴ Ƶ;int ƶ,Ʒ,Ƹ,ƹ,ƺ,ƻ,Ƽ,ƽ,ƾ,ƿ;const int ǀ=ũ,ǂ=ǁ,ǃ=2160,ǅ=Ǆ,ǆ=Ǆ,Ǉ=900,ǈ=3600,ǉ=10800,Ǌ=ǉ+1,ǋ=
+3;long ǌ;string Ǎ=Ä;bool ǎ,Ǐ,ǐ,Ǒ,ǒ,Ǔ;readonly int Ǖ=ǔ;bool Ǘ(){if(ǒ||Ǔ)return ǖ;ǒ=Ü;return Ü;}void ǘ()=>Ǔ=Ü;double Ǚ,ǚ,Ǜ,
+ǜ,ǝ,Ǟ,ǟ;StringBuilder Ǡ=new StringBuilder(256),ǡ=new StringBuilder(512);string[]Ǣ=new string[5];bool ǣ=Ü,Ǥ,ǥ,Ǧ=Ü,ǧ,Ǩ,ǩ,Ǫ,
+ǫ,Ǭ,ǭ,Ǯ,ǯ,ǰ;const int ǲ=Ǳ,ǳ=ũ,Ǵ=128,ǵ=16,Ƕ=Ƌ,Ƿ=Ǳ,Ǹ=Ľ,ǹ=ǁ,Ǻ=ǁ,ǻ=Ǆ;int Ǽ=7,ǽ,Ǿ,ǿ,Ȁ,ȁ,Ȃ,ȃ,Ȅ,ȅ,Ȇ=11;Vector3D ȇ=ï;List<string>
+Ȉ=ì<string>();long ȉ,Ȋ=long.MinValue;string ȋ=Ä,Ȍ=Ä;List<IMyTimerBlock>ȍ=ì<IMyTimerBlock>();IMyTimerBlock Ȏ,ȏ,Ȑ;const
+string Ȓ=ȑ,Ȕ=ȓ;MyIni Ȗ=ȕ();enum ș{Ŀ,ȗ,Ș}ș Ț;readonly Color ț=new Color(0,200,255),Ȝ=new Color(255,128,0),ȝ=Color.White;Color?Ȟ
+;bool?ȟ;void ȡ(Color Ƞ){if(Ȟ.HasValue&&Ȟ.Value==Ƞ)return;Ɩ.Color=Ƞ;Ȟ=Ƞ;}void ȣ(bool Ȣ){if(ȟ.HasValue&&ȟ.Value==Ȣ)return;Ɩ
+.Enabled=Ȣ;ȟ=Ȣ;}void ȥ(){if(Ɩ==Ȥ)return;Ț=ș.Ŀ;ȅ=0;Ɩ.Enabled=ǖ;Ɩ.Color=ȝ;ȟ=ǖ;Ȟ=ȝ;}void Ȩ(){if(Ɨ==Ȥ)return;var Ȧ=Ą;if(Ƙ.
+HasValue&&Ƙ.Value==Ȧ)return;Ɨ.Enabled=Ȧ;Ƙ=Ȧ;ȧ(B(8)+(Ȧ?B(9):B(10)));}void Ȭ(){if(!Ǧ||ȩ(Ȉ)==0||ƿ<ǽ)return;if(Ȫ())return;ȫ();ǽ=ƿ+(ȩ
+(Ȉ)>0?Ƿ:Ƕ);}bool ȭ;void ȯ(){ȭ=ǖ;ã=ǖ;if(â)return;ë.Ȯ();é.Ȯ();â=Ü;}sealed class ɉ{public string Ȱ="EMM-A Ca",ȱ="EMM-A Mi",Ȳ
+=Ä;string ȳ=Ä;public string ȶ=>ȴ(Ȳ)==0?ȱ:Ȱ+ȵ+Ȳ;public string ȸ=>ȴ(ȳ)==0?ȴ(Ȱ)+ȷ+Ȱ+ȴ(ȱ)+ȷ+ȱ:ȳ;public string S(string ȹ)=>Ȱ+
+Ⱥ+ȹ;public string A(string ȹ)=>ȶ+Ⱥ+ȹ;public bool ȿ(string Ȼ,string ȹ){if(Ȼ==ȱ+Ⱥ+ȹ)return Ü;var ȼ=Ȱ+ȵ;return Ȼ!=Ȥ&&ȴ(Ȼ)==ȴ
+(ȼ)+2+ȴ(ȹ)&&Ƚ(Ȼ,ȼ,Ⱦ)&&Ȼ[ȴ(ȼ)]>='A'&&Ȼ[ȴ(ȼ)]<='D'&&Ȼ[ȴ(ȼ)+1]==' '&&Ȼ.EndsWith(ȹ,Ⱦ);}static bool Ɂ(string ɀ)=>ȴ(ɀ)==1&&ɀ[0]
+>='A'&&ɀ[0]<='D';public string o(string ɂ)=>ȸ==B(12)?ɂ:ɂ+Ƀ+ȸ;public static bool Ɉ(string Ȼ,string Ʉ,string Ʌ){if(Ɇ(Ȼ)||Ȼ.
+IndexOf(Ʉ,ɇ)<0)return ǖ;return Ȼ.IndexOf(Ʌ,ɇ)<0||(ȴ(Ʉ)>ȴ(Ʌ)&&Ʉ.IndexOf(Ʌ,ɇ)>=0);}public static ɉ ɢ(string Ɋ,bool ɋ){var Ɍ=new ɉ
+();bool ɍ=ǖ,Ɏ=ǖ,ɏ=ǖ,ɐ=ǖ;foreach(string ɓ in(Ɋ??Ä).Split(ɑ)){var ɔ=ɒ(ɓ);if(Ƚ(ɔ,"[",Ⱦ)){ɍ=ɕ(ɔ,ɖ,ɇ);if(ɍ&&Ɏ)throw ɗ(B(13));Ɏ
+|=ɍ;continue;}if(!ɍ)continue;int ɘ=ɔ.IndexOf('=');if(ɘ<0)continue;string ɚ=ɒ(ə(ɔ,0,ɘ)),ɀ=ɒ(ɛ(ɔ,ɘ+1));if(ɕ(ɚ,ɜ,ɇ)){if(ɋ||!Ɂ
+(ɀ)||ȴ(Ɍ.Ȳ)!=0)throw ɗ(B(14));Ɍ.Ȳ=ɀ;continue;}if(ɕ(ɚ,"PairId",ɇ)){if(Ɍ.ȳ!=Ä||ȴ(ɀ)==0||ȴ(ɀ)>210||ɀ.IndexOf(ɝ)>=0)throw ɗ(B
+(15));foreach(var ɞ in ɀ)if(char.IsControl(ɞ))throw ɗ(B(15));Ɍ.ȳ=ɀ;continue;}if(ɕ(ɚ,ɋ?ɟ:ɠ,ɇ))throw ɗ(B(16));var Ʉ=ɕ(ɚ,
+"NameShip",ɇ);var Ʌ=ɕ(ɚ,ɋ?ɠ:ɟ,ɇ);if(!Ʉ&&!Ʌ)continue;if(Ʉ&&ɏ||Ʌ&&ɐ)throw ɗ("Duplicate "+ɚ);if(ȴ(ɀ)==0||ȴ(ɀ)>96)throw ɗ(ɡ+ɚ);foreach
+(var Ƞ in ɀ)if(char.IsControl(Ƞ))throw ɗ(ɡ+ɚ);if(Ʉ)ɏ=Ü;else ɐ=Ü;if(Ʉ==ɋ)Ɍ.Ȱ=ɀ;else Ɍ.ȱ=ɀ;}if(string.Equals(Ɍ.Ȱ,Ɍ.ȱ,ɇ))
+throw ɗ(B(17));return Ɍ;}}ɉ l=new ɉ();string S(string ȹ)=>l.S(ȹ);string A(string ȹ)=>l.A(ȹ);void ɦ(bool ɋ,bool ɣ)=>ɤ(ɋ,ɣ,ɥ);
+void ɤ(bool ɋ,bool ɣ,string ɧ){const string ɨ=" Prog. Block (Commander)";var ɩ=B(18)+ɧ+")";var ɪ=Me;var ɫ=ì<
+IMyProgrammableBlock>();if(ɣ){if(!ɬ(Me).EndsWith(ɩ,Ⱦ))throw ɭ(B(19)+ɩ);var Ȼ=ə(ɬ(Me),0,ȴ(ɬ(Me))-ȴ(ɩ))+ɨ;ɮ.GetBlocksOfType(ɫ,ɯ=>ɰ(ɯ)==ɰ(Me)&&
+ɬ(ɯ)==Ȼ);if(ȩ(ɫ)!=1)throw ɭ(B(20)+Ȼ);ɪ=ɫ[0];}l=ɉ.ɢ(ɪ.CustomData,ɋ);var Ʉ=ɋ?l.Ȱ:l.ȶ;if(ɬ(ɪ)!=Ʉ+ɨ||ɬ(Me)!=Ʉ+(ɣ?ɩ:ɨ))throw ɭ
+(B(21));var ɱ=(ɋ?l.ȱ:l.Ȱ)+ɨ;ɫ.Clear();ɮ.GetBlocksOfType(ɫ,ɯ=>ɋ?l.ȿ(ɬ(ɯ),B(22)):ɬ(ɯ)==ɱ);if(!ɋ&&ȩ(ɫ)>1)throw ɭ(B(23));for(
+int ɲ=0;ɲ<ȩ(ɫ);ɲ++){if(ɉ.ɢ(ɫ[ɲ].CustomData,!ɋ).ȸ!=l.ȸ)throw ɭ(B(23));for(int ɳ=0;ɳ<ɲ;ɳ++)if(ɰ(ɫ[ɲ])==ɰ(ɫ[ɳ]))throw ɭ(B(24))
+;}}static class ʀ{public static int ɽ(List<string>ɴ,int ɵ,int ɶ){if(ɴ==Ȥ||ȩ(ɴ)==0||ɵ<=0||ɶ<=0)return 0;int ɸ=ɷ(ɵ,ȩ(ɴ));
+int ɹ=0;int ɺ=0;for(int ɲ=0;ɲ<ɸ;ɲ++){var ɀ=ɴ[ɲ];int ɻ=3;if(!Ɇ(ɀ)){for(int ɳ=0;ɳ<ȴ(ɀ);ɳ++){var Ƞ=ɀ[ɳ];ɻ+=Ƞ=='\\'||Ƞ==ɼ||Ƞ==ɑ
+?2:1;}}if(ɹ>0&&ɺ+ɻ>ɶ)break;ɹ++;ɺ+=ɻ;if(ɺ>=ɶ)break;}return ɹ;}public static void ɿ(StringBuilder ɾ,string ɀ){if(Ɇ(ɀ))
+return;for(int ɲ=0;ɲ<ȴ(ɀ);ɲ++){var Ƞ=ɀ[ɲ];if(Ƞ=='\\')ɾ.Append("\\\\");else if(Ƞ==ɼ)ɾ.Append("\\r");else if(Ƞ==ɑ)ɾ.Append("\\n"
+);else ɾ.Append(Ƞ);}}}class È{public const double Ð=50,É=5,Ë=200,Õ=-1.25;}string ʁ=Ä,ʂ=Ä;long ʃ;string ª(string ɂ)=>l.o(ȴ
+(ʁ)==0?ɂ:ɂ+"/Fleet/"+ʁ);bool ʇ(){int ʆ=ʄ(Ǖ,Ľ/ʄ(1,ʅ()));return(ƿ+Ǖ/2)%ʆ==0;}void ʊ(){if(!Ǧ)return;var ʈ=Ǡ;ʈ.Clear();ʈ.
+AppendLine(B(25));ʈ.AppendLine(ß?B(26):B(27));if(Þ)ʈ.AppendLine($"Target: {ð.ToString(ʉ)}");else ʈ.AppendLine(B(28));ʈ.AppendLine(
+$"Runtime (last tick): {Runtime.LastRunTimeMs:0.000} ms");ʈ.AppendLine($"Runtime peak (last minute): {Ǚ:0.000} ms");ȧ(ʈ.ToString());}void ʓ(){var ʋ=Runtime.LastRunTimeMs;ʌ+=ʋ;ʍ
+++;ʎ=ʏ(ʎ,ʋ);Ǚ=ʎ;ǚ+=Ə;if(ǚ>=Ƌ){ȧ(B(29)+ʐ+" avg="+ʑ((ʌ/ʍ),ʒ)+" ms; peak="+ʑ(ʎ,ʒ)+B(30)+ʍ);ʌ=ʎ=0;ʍ=0;ǚ=0;}}string ʛ(){if(ʔ!=Ȥ
+)return B(31);if(ƫ==ƪ.ƨ)return B(32);if(ƫ==ƪ.Ʃ)return B(33);if(ĉ&&Ĳ>=ȩ(ļ)&&ʕ())return B(34);if(ŵ==Ŵ.Ŭ)return B(35);if(ŵ==
+Ŵ.ŭ)return B(36);if(ŵ==Ŵ.Ů)return B(37);if(ŵ==Ŵ.ů)return B(38);if(ŵ==Ŵ.Ű)return B(39);if(ŵ==Ŵ.ű)return ʖ;if(ŵ==Ŵ.Ų)return
+B(40);if(ŵ==Ŵ.ų)return"Ready";if(đ||č||Ǒ)return ʖ;if(Ņ)return ʗ;if(ď)return ʗ;if(ƃ)return B(41);if(Ŝ==ś.ŗ)return ʗ;if(Ŝ==
+ś.Ř)return"Servicing";if(Ŝ==ś.ř)return B(36);if(Ŝ==ś.Ś)return ʗ;if(Ċ||à)return"Paused";if(Ą)return B(42);if(ƫ==ƪ.ƣ||ƫ==ƪ.
+Ʀ||ƫ==ƪ.Ƨ||ƫ==ƪ.Ƥ)return ʖ;if(ƫ==ƪ.ơ||ƫ==ƪ.Ƣ||ƫ==ƪ.ƥ)return B(36);if(ƒ!=Ȥ&&ʘ()==ʙ)return"Docked";if(ĉ||ß)return
+"Travelling";return ʚ;}void ʠ(){Ĺ.Clear();Ķ=0;for(int ɲ=0;ɲ<ȩ(ļ);ɲ++){var ʝ=ʜ(ļ[ɲ]);if(!ʞ(ʝ)&&ʟ(ʝ))Ķ++;Ĺ.Add(Ķ);}}void ʣ(out int ʡ,
+out int ʢ){ʢ=ȩ(ļ)==0?0:Ķ;ʡ=ĵ<0||ȩ(ļ)==0||ȩ(Ĺ)==0?0:Ĺ[ɷ(ĵ,ȩ(Ĺ)-1)];}void ʨ(){if(!ǥ){Ǥ=ǖ;return;}if(!Ǥ){ȇ=ź;Ǥ=Ü;return;}var ʤ
+=Vector3D.Distance(ȇ,ź);ȇ=ź;if(ʤ<ʥ||à)return;int ʦ=1;if(ď&&Ē)ʦ=Ĵ;if(Ŝ==ś.Ř)ʦ=0;else if(Ŝ==ś.ř||Ŝ==ś.Ś)ʦ=Ē?1:Ĵ;Ǜ=ʧ(Ǜ+ʤ*ʦ,0
+,ʏ(0,ǜ));}bool ʕ()=>ƒ!=Ȥ&&ʘ()==ʙ&&!ʩ();bool ʩ()=>ȴ(ʁ)!=0&&ƒ!=Ȥ&&ʘ()==ʙ&&(ƒ.OtherConnector==Ȥ||ʪ(ƒ.OtherConnector)!=ʫ);
+bool ʬ,ʭ;MyShipConnectorStatus ʮ;bool ʯ;void ʰ(){ʬ=ǖ;ʭ=ǖ;}MyShipConnectorStatus ʘ(){if(!ʬ){ʮ=ƒ==Ȥ?MyShipConnectorStatus.
+Unconnected:ƒ.Status;ʬ=Ü;}return ʮ;}void ʵ(){ʰ();ʱ();ç.ʲ(ƿ);Ɯ=ç.ʳ;ź=ç.ʴ;}IMyRemoteControl ʺ(){var ʷ=ʶ<IMyRemoteControl>();
+IMyRemoteControl ʸ=null;for(int ɲ=0;ɲ<ȩ(ʷ);ɲ++){var ʹ=ʷ[ɲ];if(ʹ==Ȥ||ɬ(ʹ)!=C)continue;if(ʸ!=Ȥ)throw ɭ(B(43)+C+B(44));ʸ=ʹ;}if(ʸ==Ȥ)throw ɭ
+(B(45)+C);return ʸ;}void ʱ(){if(å!=Ȥ&&å.IsAutoPilotEnabled)å.SetAutoPilotEnabled(ǖ);}bool ʻ;void Β(){ȭ=ǖ;â=ǖ;var ʼ=Ɯ;var
+ʾ=ʽ(ʼ);var ʿ=ź;var ˀ=ʿ+ʾ;var ˆ=ˁ();var ˈ=ˇ(ˀ,ˆ);var ˉ=ˈ-ˀ;var ˋ=ˊ();var ˌ=ˉ.LengthSquared()<ˆ*ˆ;var ˍ=ñ;var ˎ=ˋ&&ñ==ï;if(
+ˎ)ˍ=ˏ(ʼ,ˉ,ˌ);else ã=ǖ;if(!ˎ&&ˍ==ï&&ˉ.LengthSquared()>ʥ)ˍ=ː(ˉ);var ˑ=ˎ&&!ˌ?ï:ò;if(ˑ==ï&&!ˎ){var ˡ=ç.ˠ;if(ˡ.LengthSquared()
+>ʥ)ˑ=ː(-ˡ);else ˑ=ʼ.Up;}var ˣ=ˢ(ʼ,ˍ,ˑ,I);var ˤ=ă&&Ă==ü.ù;var ˮ=ƫ==ƪ.Ƥ||ŵ==Ŵ.Ů||ˤ||ˬ();if(!ˌ||!ˣ||ˮ)ë.Ͱ(ʼ,ˍ,ˑ);if(ˌ){if(ˮ)
+{var ͳ=ͱ(0.24,ʏ(Ͳ,ģ));var ʹ=ð-ʾ;var Ͷ=ò.LengthSquared()>ʥ?ː(ò):ʼ.Up;var ͺ=é.ͷ(ʿ,ʹ,ï,ͳ,Ͷ);é.ͻ(ͺ);}else{é.Ȯ();if(ˣ)ë.Ȯ();}
+return;}var ͼ=ģ>0||ˬ()?ģ:D;var ͽ=ˈ-ʾ;if(ƫ!=ƪ.Ŀ){ͼ=ͱ(ͼ,Ά(ˉ,ˆ));var Έ=ò.LengthSquared()>ʥ?ː(ò):ʼ.Up;var Ή=(ƫ==ƪ.Ƣ||ƫ==ƪ.ƥ)&&ˉ.
+LengthSquared()<1;var Ό=é.ͷ(ʿ,ͽ,ï,ͼ,Έ,Ί,Ή?Ͳ:0);é.ͻ(Ό);}else if(ˋ){if(!ˣ){é.Ȯ();return;}ͼ=ͱ(ͼ,Ά(ˉ,ˆ));ͼ=ͱ(ͼ,D);var Ό=é.Ύ(ʿ,ͽ,ï,ͼ);var
+ΐ=Ώ(ˉ,ˆ);Α(Ό,ΐ);}else{var Ό=é.Ύ(ʿ,ͽ,ï,ͼ);é.ͻ(Ό);}ȭ=ƫ==ƪ.Ŀ&&ͼ>0;}Vector3D ˏ(MatrixD ʼ,Vector3D ˉ,bool ˌ){var Γ=new
+Vector3D(L,M,N);if(!ã||ó!=ð||ô!=Γ||õ!=ò){ó=ð;ô=Γ;õ=ò;ö=!ˌ&&ˉ.LengthSquared()>ʥ?ː(ˉ):ʼ.Forward;ã=Ü;}return ö;}bool ˊ()=>ƫ==ƪ.Ŀ&&!
+ă;double Ε(Vector3D ˉ,double ˆ){var Δ=ʏ(Ͳ,ˆ);return ʏ(0,ˉ.Length()-Δ+ͱ(Ͳ,Δ*Ί));}double Ά(Vector3D ˉ,double ˆ,double Ζ=
+double.MaxValue){var Η=Ε(ˉ,ˆ);if(Η<=0)return 0;var Θ=ː(ˉ);var Κ=ͱ(Ζ,Ι(Θ));if(Κ<=0)return 0;var Λ=Κ*2.0;var Μ=2*Κ*Η;return Μ/(
+Math.Sqrt(Λ*Λ+Μ)+Λ);}bool Ώ(Vector3D ˉ,double ˆ){var Ξ=ç.Ν;var Ο=Ε(ˉ,ˆ);if(Ο<=0||Ξ.LengthSquared()<Π||ˉ.LengthSquared()<Π)
+return ǖ;var Θ=ː(ˉ);var Σ=Ρ(Ξ,Θ);if(Σ<=0)return ǖ;var Ό=Ι(Θ);if(Ό<=0)return Ü;return(Σ*Σ)/(2*Ό)>Ο;}double Υ()=>ç.Τ;double Χ(
+Vector3D ʦ)=>ç.Φ(ʦ);double Ω(Vector3D ʦ){var Ψ=ʧ(K,1,ǔ)/100.0;return Χ(ʦ)*Ψ;}double Ι(Vector3D ʦ){var Ϊ=Υ();if(Ϊ<=0)return 0;var
+Ϋ=Ω(ʦ);return ͱ(ʏ(ά,J),Ϋ/Ϊ);}void Α(Vector3D Ό,bool ΐ){if(ΐ){é.ͻ(Ό);return;}var έ=Υ()*ʏ(ά,J);é.ͻ(Ό,έ);}Vector3D ί(MatrixD
+ή)=>ή.Right*L+ή.Up*M+ή.Forward*N;Vector3D ΰ(){var ή=Ɯ;return ź+ί(ή);}Vector3D α(MatrixD ή)=>ή.Right*ž.X+ή.Up*ž.Y+ή.
+Forward*ž.Z;Vector3D β(MatrixD ή)=>ɰ(å).WorldAABB.Center-ź+ή.Forward*ſ;Vector3D ʽ(MatrixD ή){if(ƫ!=ƪ.Ŀ&&!ˬ())return α(ή);if(ŵ==
+Ŵ.Ů)return β(ή);return ί(ή);}bool ˢ(Vector3D ˍ,Vector3D ˑ,double γ)=>ˢ(Ɯ,ˍ,ˑ,γ);bool ˢ(MatrixD ή,Vector3D ˍ,Vector3D ˑ,
+double γ){var δ=Math.Cos(ʏ(ά,γ)*Math.PI/180.0);var ε=ˍ.LengthSquared();if(ε>ʥ){if(ζ(ε-1)>ʥ)ˍ/=Math.Sqrt(ε);if(Ρ(ή.Forward,ˍ)<δ
+)return ǖ;}var η=ˑ.LengthSquared();if(η>ʥ){if(ζ(η-1)>ʥ)ˑ/=Math.Sqrt(η);if(Ρ(ή.Up,ˑ)<δ)return ǖ;}return Ü;}double ˁ(){if(ƫ
+==ƪ.Ƥ)return ʏ(Ͳ,Ô);if(ƫ!=ƪ.Ŀ||ŵ==Ŵ.Ů)return ʏ(Ͳ,Ò);if(ă)return ʏ(Ͳ,G);return ʏ(Ͳ,E);}bool κ()=>θ(Ŷ,ŷ,Ÿ,ˁ())&&ç.Ν.
+LengthSquared()<=Ͳ*Ͳ&&ç.ι.LengthSquared()<=0.005*0.005;void π(string λ,out string μ,out string ν){μ=λ??Ä;ν=Ä;var ο=ξ(μ);if(ȴ(ο)>0)μ=ɒ
+(ο[0]);if(ȴ(ο)>1)ν=ɒ(ο[1]);}List<string>ρ;List<Vector3D>ς=ì<Vector3D>();int σ,τ;Vector3D υ,φ,χ;bool ψ;bool ϐ(string ɓ,out
+Vector3D ω){var ʝ=ʜ(ɓ);Vector3D ϊ,ϋ;if(Ƚ(ʝ,ό))return ύ(ɒ(ɛ(ʝ,4)),out ω,out ϊ,out ϋ);if(Ƚ(ʝ,ώ))return ύ(ʝ,out ω,out ϊ,out ϋ);ω=ï;
+return Ď&&Ϗ(ʝ,ĝ,out ω,out ϊ,out ϋ);}Vector3D ˇ(Vector3D ˀ,double ˆ){if(!ă&&ƫ==ƪ.Ŀ&&ŵ==Ŵ.Ŀ&&ñ==ï){if(ď&&!Ņ&&!đ&&!Đ){int ϑ=Ō;var
+ϓ=ϒ(ŕ,ref Ō,ˀ,ˆ);if(ϑ!=Ō&&Ō<=ȩ(Ŗ))ō=Ŗ[Ō-1];return ϓ;}if(!ď&&Ŝ==ś.Ś){int ϑ=Ť;var ϓ=ϒ(ū,ref Ť,ˀ,ˆ);if(ϑ!=Ť)ϔ();return ϓ;}if
+(!ď&&Ŝ==ś.Ŀ&&ĉ&&!Ċ&&!č&&!Č)return ϒ(ļ,ref Ĳ,ˀ,ˆ);}ρ=null;return ð;}Vector3D ϒ(List<string>ϕ,ref int ϖ,Vector3D ˀ,double ˆ
+){if(ϖ<=0||ϖ>=ȩ(ϕ)){ρ=null;return ð;}if(ρ!=ϕ||τ!=ϖ||χ!=ĝ||ȩ(ς)==0||ς[ϖ-σ]!=ð){ρ=ϕ;σ=τ=ϖ;χ=ĝ;υ=ð;ς.Clear();ς.Add(υ);
+Vector3D ϗ,Ϙ;ψ=!ϐ(ϕ[ϖ-1],out ϗ)||ϗ!=υ;if(!ψ){ψ=!ϐ(ϕ[ϖ],out Ϙ)||Vector3D.DistanceSquared(Ϙ,ϗ)<Π;if(!ψ){φ=ː(Ϙ-ϗ);var ϙ=ˀ;Vector3D
+Ϛ;if(ϖ>1&&ϐ(ϕ[ϖ-2],out Ϛ))ϙ=Ϛ;var ϛ=ϗ-ϙ;ψ=Ρ(ϛ,φ)<=0||Vector3D.Cross(ϛ,φ).LengthSquared()>0.0025;if(!ψ)ς.Add(Ϙ);}}}for(int
+Ϝ=0;!ψ&&Ϝ<2;Ϝ++){int ϝ=σ-1+ȩ(ς);Vector3D Ϙ;if(ϝ>=ȩ(ϕ)||!ϐ(ϕ[ϝ],out Ϙ)||Ρ(Ϙ-ς[ȩ(ς)-1],φ)<=Π||Vector3D.Cross(Ϙ-υ,φ).
+LengthSquared()>0.0025)ψ=Ü;else ς.Add(Ϙ);}if(ȩ(ς)==1||Vector3D.Cross(ˀ-υ,φ).LengthSquared()>ˆ*ˆ)return ð;int Ϟ=σ+ȩ(ς)-1;for(int ϟ=0;ϖ
+<Ϟ&&ϟ<8&&(Ρ(ˀ-ð,φ)>=0||Vector3D.DistanceSquared(ˀ,ð)<ˆ*ˆ);ϟ++){ϖ++;ð=ς[ϖ-σ];}τ=ϖ;return ς[ȩ(ς)-1];}void Ϩ(){Ϡ();ƫ=ƪ.Ŀ;ϡ()
+;Ϣ();ϣ();Ϥ();ĉ=ǖ;Ċ=ǖ;ċ=ǖ;Č=ǖ;č=ǖ;ĳ=0;ă=ǖ;Ă=ü.ø;Ą=ǖ;ī.Clear();Ĭ=0;ĭ=0;ą=ǖ;ϥ();Ć=ǖ;Ĉ=ǖ;ć=ǖ;ĵ=Ĵ;Ϧ(ǖ);ϧ();}bool ϭ(Vector3D ˍ,
+Vector3D ˑ,out Vector3D ϩ,out Vector3D Ϫ,out Vector3D ϫ,out Vector3D Ϭ){ϩ=ï;Ϫ=ï;ϫ=ï;Ϭ=ï;if(ˍ.LengthSquared()<=ʥ||ˑ.LengthSquared
+()<=ʥ)return ǖ;ϩ=ː(ˍ);Ϫ=ː(ˑ);ϫ=Vector3D.Cross(ϩ,Ϫ);if(ϫ.LengthSquared()<=ʥ)return ǖ;ϫ=ː(ϫ);Ϭ=-Ϫ;return Ü;}void Ͻ(ref
+Vector3D Ϯ,ref Vector3D ϯ,Vector3D ˍ,Vector3D ˑ){Vector3D ϩ,Ϫ,ϰ,ϱ;if(!ϭ(ˍ,ˑ,out ϩ,out Ϫ,out ϰ,out ϱ)){ϲ(ref Ϯ,ref ϯ,ˍ);return;}ϲ
+(ref Ϯ,ref ϯ,ϩ);var ϳ=Ρ(Ϯ,ϰ);var ϴ=Ρ(ϯ,ϰ);var ϵ=Ρ(Ϯ,ϱ);var Ϸ=Ρ(ϯ,ϱ);var ϸ=ͱ(ϳ,ϴ);var Ϲ=ʏ(ϳ,ϴ);var Ϻ=ͱ(ϵ,Ϸ);var ϻ=ʏ(ϵ,Ϸ);
+var ϼ=Ϯ+ϰ*(ϸ-ϳ)+ϱ*(Ϻ-ϵ);Ϯ=ϼ;ϯ=ϼ+ϰ*(Ϲ-ϸ)+ϱ*(ϻ-Ϻ);}Vector3D Ͼ(Vector3D Ϯ,Vector3D ϯ)=>(Ϯ+ϯ)*Æ;int Ͽ()=>ʄ(1,(int)Math.Ceiling(
+Ç/ʏ(ʥ,Ə)));void Ѓ(){if(Ɩ==Ȥ)return;var Ѐ=Ą;var Ё=ß||Ѐ;var Ђ=Ѐ?Ȝ:ț;if(Ё){if(Ț==ș.Ș){Ț=ș.Ŀ;ȅ=0;}if(!Ɩ.Enabled){if(Ț!=ș.ȗ){ȡ
+(Ђ);ȅ=Ͽ();Ț=ș.ȗ;}else{ȡ(Ђ);ȅ--;if(ȅ<=0){ȣ(Ü);Ț=ș.Ŀ;}}}else{ȡ(Ђ);Ț=ș.Ŀ;ȅ=0;}return;}if(Ț==ș.ȗ){Ț=ș.Ŀ;ȅ=0;}if(Ɩ.Enabled){ȣ(
+ǖ);ȅ=Ͽ();Ț=ș.Ș;return;}if(Ț==ș.Ș){ȅ--;if(ȅ<=0){ȡ(ȝ);Ț=ș.Ŀ;}return;}ȡ(ȝ);}void Є(){if(Ț==ș.Ŀ){if(Ȇ>0){Ȇ--;return;}Ȇ=ǻ-1;}Ѓ
+();}bool Ї(string ɔ){if(Ѕ(ɔ))return ǖ;var І=ɒ(ɔ);return Ƚ(І,ķ);}void ϲ(ref Vector3D Ϯ,ref Vector3D ϯ,Vector3D ˍ){if(ˍ.
+LengthSquared()<ʥ)return;var Ј=ː(ˍ);var Љ=Ρ(Ϯ,Ј);var Њ=Ρ(ϯ,Ј);var Ћ=ͱ(Љ,Њ);Ϯ-=Ј*(Љ-Ћ);ϯ-=Ј*(Њ-Ћ);}bool ʞ(string ɔ)=>Ї(ɔ);bool Ў(List<
+int>Ќ,int Ѝ){for(int ɲ=0;ɲ<ȩ(Ќ);ɲ++)if(Ќ[ɲ]==Ѝ)return Ü;return ǖ;}void Џ(List<int>Ќ,int Ѝ){if(Ѝ<0||Ў(Ќ,Ѝ))return;Ќ.Add(Ѝ);}
+bool Г(double А,double Б,int В)=>ζ(А-Ĥ)<Π&&ζ(Б-ĥ)<Π&&В==ĭ;void Е(){Д();Ϧ(ǖ);ă=ǖ;Ă=ü.ø;Ą=ǖ;ī.Clear();Ĭ=0;ĭ=0;ą=ǖ;Ĉ=ǖ;ð=Ě;ò=Ĝ;
+ñ=ě;Þ=Ü;ß=Ü;ģ=Ģ;ć=ǖ;}void Й(){if(!ĉ||ȩ(ļ)==0)return;if(Ċ)return;if(ă)return;if(ƫ!=ƪ.Ŀ||Ж)return;if(Ǒ)return;if(ß&&Þ){if(θ
+(ð,ñ,ò)){ß=ǖ;Þ=ǖ;ģ=0;if(č){č=ǖ;ϧ();return;}}return;}if(З())return;И();}void Р(){К();Ϡ();Ϣ();ϣ();ĉ=ǖ;Ċ=ǖ;ċ=ǖ;Č=ǖ;č=ǖ;ļ.
+Clear();Ĳ=0;ĳ=0;Ď=ǖ;ă=ǖ;Ă=ü.ø;Ą=ǖ;ī.Clear();Ĭ=0;ĭ=0;ą=ǖ;ϥ();Ć=ǖ;Ĉ=ǖ;ć=ǖ;ĵ=Ĵ;Ɗ=0;ƅ=ǖ;Ϧ(ǖ);ƫ=ƪ.Ŀ;if(Л()){М();Н();}О();ƹ=0;ƺ=0;ƻ
+=0;ǐ=ǖ;ß=ǖ;Þ=ǖ;ģ=0;П();}bool С,Т;int У=Ĵ,Ф=Ĵ;Vector3D Х,Ц;void г(int í){int Ч=Ĳ-1;if(í<=0||Ч<=í||Ч>=ȩ(ļ)||!Ш(ļ[Ч],Щ))
+return;Vector3D Ъ,Ы,Ь,ϊ,ϋ;double Э;if(!Ю(ļ[Ч],ĝ,out Ъ,out Ы,out Ц,out Х,out Э))return;int Я=Ч+1;for(int ɲ=0;ɲ<2&&Я<ȩ(ļ)&&ʞ(ļ[Я
+]);ɲ++)Я++;if(Я>=ȩ(ļ)||!Ш(ļ[Я],а)||!Ϗ(ɛ(ļ[Я]),ĝ,out Ь,out ϊ,out ϋ))return;Ф=Я;var Γ=Ь-Ͼ(Ъ,Ы);var б=Ρ(Γ,Х);if(!(ζ(Х.
+LengthSquared()-1)<.001&&ζ(Ц.LengthSquared()-1)<.001&&ζ(Ρ(Х,Ц))<.001&&б<0&&(Γ-б*Х).LengthSquared()<=.01)){У=-2;return;}for(int ɲ=í-1;
+ɲ>=ʄ(0,í-2);ɲ--){Vector3D ɯ;if(Ϗ(ļ[ɲ],ĝ,out ɯ,out ϊ,out ϋ)&&Vector3D.DistanceSquared(ɯ,Ь)<=в){У=ɲ;return;}}}bool д()=>У==
+-2||Ē&&Ф>=0&&У<0;string з(Vector3D ˀ)=>е+ж(ˀ,ĝ,Х,Ц);void п(string ν=Ä,bool и=ǖ){К();if(!Ѕ(ν))Å=ν;if(ď){ȧ(B(46));return;}
+if(!ĉ||ȩ(ļ)==0){ȧ(B(47));return;}var к=й();if(!и)ϣ();Ϥ();č=ǖ;О();if(!к)Ϡ();à=ǖ;á=ǖ;Runtime.UpdateFrequency=O;Ϧ(ǖ);ď=Ü;Đ=ǖ;
+đ=ǖ;Ō=0;ŕ.Clear();Ŗ.Clear();ō=ʄ(0,ɷ(Ĳ,ȩ(ļ)));Ŏ=ȩ(ļ);Ǽ=0;Ċ=ǖ;ċ=ǖ;ĳ=0;ǯ=Ü;л(ō,Ŏ);if(м())return;if(к){ȧ(B(48));return;}if(ă
+||Ą){Đ=Ü;н(Ü);ȧ(B(49));return;}о();}bool й(){if(ʕ())return ǖ;return р()||Ж||ƫ==ƪ.Ʃ||ƫ==ƪ.ơ||ƫ==ƪ.Ƣ||ƫ==ƪ.ƥ;}bool м(){if(!ʕ
+())return ǖ;Ϡ();đ=Ü;Ņ=ǖ;ń=Ń.Ŀ;ß=ǖ;Þ=ǖ;ģ=0;с();т(ƪ.ƨ);ȧ(B(50));return Ü;}void ц(){if(!ď||Л())return;if(й())return;if(Đ){if
+(ă)return;if(ß&&Þ){if(θ(ð,ñ,ò)){ß=ǖ;Þ=ǖ;ģ=0;л(ʄ(0,ɷ(Ĳ,ȩ(ļ))),ȩ(ļ));}return;}Đ=ǖ;о();}if(Ņ)return;if(!Đ&&!đ&&ȩ(ŕ)==0){о();
+return;}if(đ){if(ƫ!=ƪ.Ŀ||Ǒ)return;if(ʕ()||у()){ф();return;}ϧ();return;}if(ß&&Þ){if(θ(ð,ñ,ò)){ß=ǖ;Þ=ǖ;ģ=0;if(!Ē)ō=ʄ(0,ɷ(Ĳ,ȩ(ļ))
+);л(ō,Ŏ);}return;}if(ƫ!=ƪ.Ŀ||Ǒ)return;х();}void о(){ŕ.Clear();Ŗ.Clear();Ō=0;Ņ=Ü;ń=Ń.ŀ;ŏ=ź;Ő=ŏ;Œ=0;œ=0;С=ǖ;Т=ǖ;ŋ=ʄ(0,ɷ(Ĳ,ȩ
+(ļ)))-1;У=Ф=Ĵ;ч(Ü);ņ=ß&&Þ;ő=ð;Ň=Ď;ň=ǖ;ǯ=Ü;ȧ(B(51));}void ѐ(){if(!ď||!Ņ||Đ)return;int Ϝ=Ŕ;while(Ϝ-->0&&Ņ){if(ń==Ń.ŀ){if(ŋ
+>=0){ш(ļ[ŋ--],Ü,ref Ő,ref Œ);continue;}if(Ň){Ň=ǖ;щ(ĝ,ref Ő,ref Œ);continue;}ń=Ń.Ł;Ő=ŏ;ŋ=ʄ(0,ɷ(Ĳ,ȩ(ļ)));ч(ǖ);if(ņ){щ(ő,ref
+Ő,ref œ);ņ=ǖ;}continue;}if(ń==Ń.Ł){if(ŋ<ȩ(ļ)){ш(ļ[ŋ++],ǖ,ref Ő,ref œ);continue;}Ē=Œ<œ&&(Ф<0||У>=0);if(д()){Ņ=ǖ;ъ();return
+;}ń=Ń.ł;ŋ=Ē?ʄ(0,ɷ(Ĳ,ȩ(ļ)))-1:ʄ(0,ɷ(Ĳ,ȩ(ļ)));Ň=Ē&&Ď;ň=Ē;ч(Ē);ǯ=Ü;continue;}if(ń==Ń.ł){if(Ē&&ŋ>=0){int ы=ŋ--;ь(ļ[ы],ы,Ü);
+continue;}if(!Ē&&ŋ<ȩ(ļ)){int ы=ŋ++;ь(ļ[ы],ɷ(ы+1,ȩ(ļ)),ǖ);continue;}if(Ň){Ň=ǖ;э(ж(ĝ,ĝ,Ğ,ğ),0);continue;}if(ň){ň=ǖ;э(ю,0);continue
+;}я();}}}void я(){Ņ=ǖ;ń=Ń.Ŀ;if(Ē){ß=ǖ;Þ=ǖ;ģ=0;ȯ();}ǯ=Ü;ȧ(B(52)+(Ē?ё:"end")+B(53)+ʑ(Œ,ђ)+" m, end "+ʑ(œ,ђ)+B(54));}void ш(
+string ѓ,bool є,ref Vector3D Ϛ,ref double Η){var ʝ=ʜ(ѓ);if(є&&ń==Ń.ŀ&&!С){var і=ɕ(ʝ,ѕ);if(і||Ƚ(ʝ,а)||ɕ(ʝ,ю)||ɕ(ʝ,ї)){С=Ü;Т=і;
+if(і)г(ŋ+1);}}if(ј(ʝ,є))return;if(Ѕ(ʝ)||ʞ(ʝ)||ɕ(ʝ,ї)||ɕ(ʝ,ѕ))return;if(ɕ(ʝ,ю)){if(Ď)щ(ĝ,ref Ϛ,ref Η);return;}Vector3D љ,Ј,
+ˑ;if(ʟ(ʝ)){Vector3D Ϯ,ϯ;double Э;if(Ď&&Ю(ʝ,ĝ,out Ϯ,out ϯ,out ˑ,out Ј,out Э))щ(Ͼ(Ϯ,ϯ),ref Ϛ,ref Η);return;}string њ=null;
+if(Ƚ(ʝ,ό))њ=ɒ(ɛ(ʝ,4));else if(Ƚ(ʝ,ώ))њ=ʝ;if(њ!=Ȥ){if(ύ(њ,out љ,out Ј,out ˑ))щ(љ,ref Ϛ,ref Η);return;}if(Ƚ(ʝ,а))ʝ=ɒ(ɛ(ʝ));
+if(Ď&&Ϗ(ʝ,ĝ,out љ,out Ј,out ˑ))щ(љ,ref Ϛ,ref Η);}void щ(Vector3D ˀ,ref Vector3D Ϛ,ref double Η){Η+=Vector3D.Distance(Ϛ,ˀ);
+Ϛ=ˀ;}void ќ(){int ϗ=ʄ(0,ɷ(Ĳ,ȩ(ļ)));ћ(Ē,ϗ);if(д()){ъ();return;}ŕ.Clear();Ŗ.Clear();Ō=0;Ŏ=ȩ(ļ);if(Ē){for(int ɲ=ϗ-1;ɲ>=0;ɲ--
+)ь(ļ[ɲ],ɲ,Ü);if(Ď)э(ж(ĝ,ĝ,Ğ,ğ),0);э(ю,0);return;}for(int ɲ=ϗ;ɲ<ȩ(ļ);ɲ++)ь(ļ[ɲ],ɷ(ɲ+1,ȩ(ļ)),ǖ);}void ь(string ѓ,int ѝ,bool
+є){var ʝ=ʜ(ѓ);if(ј(ʝ,є))return;if(Ѕ(ʝ))return;if(ʞ(ʝ))return;var ў=є?У>=0&&ѝ>=У:Ф>=0&&ѝ==Ф+1;if(ʟ(ʝ)&&Ď){Vector3D Ϯ,ϯ,џ,Ѡ
+;double Э;if(Ю(ʝ,ĝ,out Ϯ,out ϯ,out џ,out Ѡ,out Э)){var ѡ=Ͼ(Ϯ,ϯ);э(ў?з(ѡ):ж(ѡ,ĝ,Ѡ,џ),ѝ);}return;}if(ɕ(ʝ,ї)||ɕ(ʝ,ѕ)||Ƚ(ʝ,Ѣ)
+)return;Vector3D ɯ,ϊ,ϋ;if(ў&&ѣ(ʝ,out ɯ,out ϊ,out ϋ))ʝ=з(ɯ);э(ʝ,ѝ);}void ч(bool є){ŉ=!є&&Т;Ŋ=ŉ;}void ћ(bool є,int Ѥ){У=Ф=Ĵ
+;var ɍ=ѥ(Ѥ);ŉ=ǖ;Ŋ=ǖ;if(!є&&ɍ){ŉ=Ü;Ŋ=Ü;}}bool ѥ(int Ѥ){int ÿ=ʄ(0,ɷ(Ѥ,ȩ(ļ)))-1;for(int ɲ=ÿ;ɲ>=0;ɲ--){var ʝ=ʜ(ļ[ɲ]);if(Ƚ(ʝ,а
+))return ǖ;if(ɕ(ʝ,ѕ)){г(ɲ);return Ü;}if(ɕ(ʝ,ю)||ɕ(ʝ,ї))return ǖ;}return ǖ;}bool ј(string ʝ,bool є){if(Ѕ(ʝ))return ǖ;var і
+=ɕ(ʝ,ѕ);var Ѧ=Ƚ(ʝ,а);var ѧ=ɕ(ʝ,ю)||ɕ(ʝ,ї);if(є){if(ŉ){if(і||ѧ)ŉ=ǖ;return!ѧ;}if(Ѧ){ŉ=Ü;return ǖ;}return і;}if(ŉ){if(Ѧ){var
+Ѩ=Ŋ;ŉ=ǖ;Ŋ=ǖ;return!Ѩ;}if(ѧ){ŉ=ǖ;Ŋ=ǖ;return ǖ;}return Ü;}if(і){ŉ=Ü;Ŋ=ǖ;return Ü;}return ǖ;}void э(string ʝ,int ѝ){ŕ.Add(ʝ)
+;Ŗ.Add(ʄ(0,ɷ(ѝ,Ŏ)));}void х(){ρ=null;while(Ō<ȩ(ŕ)){var ʝ=ŕ[Ō];int ѝ=Ō<ȩ(Ŗ)?Ŗ[Ō]:ō;Ō++;ō=ѝ;if(ѩ(ʝ))return;}ф();}bool ѩ(
+string ѓ){var ʝ=ʜ(ѓ);if(Ѕ(ʝ))return ǖ;if(ɕ(ʝ,ю)){л(ō,Ŏ);if(ʕ()||у()){ф();return Ü;}ϧ();đ=Ü;return Ü;}return Ѫ(ʝ);}bool ѣ(
+string ʝ,out Vector3D љ,out Vector3D ϊ,out Vector3D ϋ){var ѫ=Ш(ʝ,е);if(ѫ)ʝ=ɛ(ʝ,5);if(Ƚ(ʝ,а))ʝ=ɒ(ɛ(ʝ));var Ѭ=Ƚ(ʝ,ό);var ѭ=Ѭ||Ƚ(
+ʝ,ώ)?ύ(Ѭ?ɒ(ɛ(ʝ,4)):ʝ,out љ,out ϊ,out ϋ):Ϗ(ʝ,ĝ,out љ,out ϊ,out ϋ)&&Ď;if(!ѫ)ϊ=ϋ=ï;return ѭ;}bool Ѫ(string ʝ){Vector3D ɯ,ϊ,ϋ
+;if(!ѣ(ʝ,out ɯ,out ϊ,out ϋ))return ǖ;ð=ɯ;ñ=ϊ;ò=ϋ;Þ=ß=Ü;ģ=0;return Ü;}void ѯ(List<string>ϕ,int Ѯ){if(!Þ||Ѯ<=0||Ѯ>ȩ(ϕ)||!Ш(
+ϕ[Ѯ-1],е))return;Vector3D ɯ,ϊ,ϋ;if(ѣ(ϕ[Ѯ-1],out ɯ,out ϊ,out ϋ)&&Vector3D.DistanceSquared(ɯ,ð)<в){ñ=ϊ;ò=ϋ;}}string ʜ(
+string ѓ){if(Ѕ(ѓ))return Ä;var ʝ=ɒ(ѓ);if(Ш(ʝ,Ѱ)&&ʝ.EndsWith(Ѱ)&&ȴ(ʝ)>=2)ʝ=ɒ(ə(ʝ,1,ȴ(ʝ)-2));return ʝ;}void Ϣ(){ď=ǖ;Đ=ǖ;đ=ǖ;Ē=ǖ;
+Ņ=ǖ;ń=Ń.Ŀ;ŋ=0;Ň=ǖ;ň=ǖ;ŉ=ǖ;Ŋ=ǖ;ŕ.Clear();Ŗ.Clear();Ō=0;ō=0;Ŏ=0;}void Ѵ(double ѱ,double Ѳ){if(ƃ)return;ƃ=Ü;Ƅ=ß&&Þ;Ȃ=ȁ;ѳ();ß
+=ǖ;Ϧ(ǖ);ȯ();ǯ=Ü;ȧ(B(55)+ʑ(ѱ)+"%, stone "+ʑ(Ѳ)+"%.");}void ѽ(bool ѵ,string Ѷ){var ѷ=ѵ&&Ƅ&&Þ;ƃ=ǖ;Ƅ=ǖ;ß=ѷ;if(ѷ){var Ѹ=ă&&(Ă
+==ü.ú||Ă==ü.û);if(Č||Ѹ){if(Ă==ü.ú)ѹ();Ϧ(Ü);if(Ă==ü.ú)Ѻ();ȧ(B(56)+(Č?B(57):ѻ(Ă)+Ѽ));}}ǯ=Ü;if(!Ѕ(Ѷ))ȧ(Ѷ);}void Ϥ(){ƃ=ǖ;Ƅ=ǖ;}
+bool Ѿ(){if(ď||ƫ!=ƪ.Ŀ||Ǒ||č||ʕ()||у()||Ǿ>0||ǧ)return ǖ;if(ĉ&&ȩ(ļ)>0&&!Ċ)return Ü;return ǖ;}void ҁ(string ѿ){{if(!Ҁ())return;
+Ŝ=ś.ŗ;ŝ=ѿ;Ş=Ą&&ĵ>=0&&ĵ<ȩ(ļ);š=Ş?ĵ:Ĵ;Ţ=Ş?ʄ(0,Ĭ):0;Ŧ=Ş?Ě:ï;ŧ=Ş?ě:ï;Ũ=Ş?Ĝ:ï;ţ=0;ū.Clear();Ť=0;ǯ=Ü;п(Ä,Ü);if(!ď){ϣ();return;}
+ȧ(B(58)+ŝ+Ѽ);}}void Ҋ(){if(ƫ!=ƪ.Ŀ||Ǒ)return;if(ţ>0){ţ=ʄ(0,ţ-ʅ());return;}ţ=Ū;ϧ();}void Ҍ(){if(ƫ!=ƪ.Ŀ)return;if(ţ>0){ţ=ʄ(0
+,ţ-ʅ());return;}ţ=Ū;ҋ();if(ƫ!=ƪ.Ŀ||Ж){Ŝ=ś.ř;ǯ=Ü;ȧ(B(59));}}void ҏ(){{ҍ();л(Ŏ,Ŏ);Ċ=Ü;ċ=ǖ;ĳ=0;ď=ǖ;Đ=ǖ;đ=ǖ;Ō=0;Ŝ=ś.Ř;ţ=0;ǯ=Ü
+;if(Ǿ<=0&&!ǧ)Ҏ();ȧ(B(60));}}void ҍ(){ū.Clear();Ť=0;ť=ȩ(ŕ)-1;Š=Ē;ş=Ü;}void ґ(){{if(!ş)return;if(ť>=0){var ʝ=ʜ(ŕ[ť--]);if(Ѕ
+(ʝ)||ɕ(ʝ,ю)||ʞ(ʝ))return;if(Š){Š=ǖ;return;}ū.Add(ʝ);return;}Ґ();ş=ǖ;ŕ.Clear();Ŗ.Clear();ǯ=Ü;ȧ(B(61)+ȩ(ū)+B(62));}}void Ғ(
+){ū.Clear();Ť=0;int ÿ=ȩ(ŕ)-1;while(ÿ>=0&&ɕ(ʜ(ŕ[ÿ]),ю))ÿ--;if(Ē&&ÿ>=0)ÿ--;for(int ɲ=ÿ;ɲ>=0;ɲ--){var ʝ=ʜ(ŕ[ɲ]);if(Ѕ(ʝ)||ɕ(ʝ
+,ю)||ʞ(ʝ))continue;ū.Add(ʝ);}Ґ();ȧ(B(61)+ȩ(ū)+B(62));}void Ґ(){if(!Ē&&Ş&&ŧ.LengthSquared()>.9&&Ũ.LengthSquared()>.9)ū.Add
+(е+ж(Ŧ,ĝ,ŧ,Ũ));}void ҕ(){ρ=null;while(Ť<ȩ(ū)){var ʝ=ū[Ť++];if(ғ(ʝ)){ϔ();return;}}Ҕ();}bool ғ(string ѓ){var ʝ=ʜ(ѓ);if(Ѕ(ʝ)
+||ɕ(ʝ,ю)||ɕ(ʝ,ї)||ɕ(ʝ,ѕ)||ʞ(ʝ))return ǖ;return Ѫ(ʝ);}void Ҕ(){Ŝ=ś.Ŀ;ŝ=Ä;ţ=0;ū.Clear();Ť=0;Ċ=ǖ;ċ=ǖ;if(Ş&&Җ()){җ();ǯ=Ü;ȧ(B(
+63));return;}җ();ǯ=Ü;ȧ(B(64));}bool Җ(){{if(!Ş||š<0||š>=ȩ(ļ))return ǖ;var ʝ=ʜ(ļ[š]);if(Ѕ(ʝ))return ǖ;ĵ=š;int Ҙ=ʄ(0,Ţ);if(Ƚ
+(ʝ,Ѣ)){if(!ҙ(ʝ,Ҙ))return ǖ;Қ();return ă||ß||Į!=0;}if(!Ď||!ʟ(ʝ))return ǖ;Vector3D Ϯ,ϯ,џ,Ѡ;double Э;if(!Ю(ʝ,ĝ,out Ϯ,out ϯ,
+out џ,out Ѡ,out Э))return ǖ;қ(Ϯ,ϯ,џ,Ѡ,Э,Ҙ);Қ();return ă||ß||Į!=0;}}void Қ(){if(ŧ.LengthSquared()<=ʥ||Ũ.LengthSquared()<=ʥ)
+return;Ě=Ŧ;ě=ŧ;Ĝ=Ũ;}void ϣ(){Ŝ=ś.Ŀ;ŝ=Ä;ţ=0;ū.Clear();Ť=0;ş=ǖ;Š=ǖ;ť=Ĵ;җ();}void җ(){Ş=ǖ;š=Ĵ;Ţ=0;Ŧ=ï;ŧ=ï;Ũ=ï;}bool ҡ(string λ){
+var ο=ξ(λ);Vector3D ˀ,ˍ,ˑ;double Ҝ;int ҝ=0;if((ȴ(ο)!=5&&ȴ(ο)!=6)||!Ҟ(ο[1],out ˀ)||!Ҟ(ο[2],out ˍ)||!Ҟ(ο[3],out ˑ)||!double.
+TryParse(ο[4],System.Globalization.NumberStyles.Float,ҟ,out Ҝ)||Ҝ<=0||ˍ.LengthSquared()<ʥ||ˑ.LengthSquared()<ʥ)return ǖ;if(ȴ(ο)
+==6&&(!int.TryParse(ο[5],out ҝ)||ҝ<=0))return ǖ;var Ҡ=ɕ(ο[0],"HangarStore");if(!Ҡ&&ҝ>0&&Ƈ>0&&ҝ!=Ƈ)return ǖ;Ŷ=ˀ;ƈ=ҝ;ƍ=Ҝ;ǯ=Ü
+;return Ü;}void Ң(){ŷ=ː(å.WorldMatrix.Forward);Ÿ=ː(å.WorldMatrix.Up);ǯ=Ü;}void Ҥ(string λ){if(ŵ!=Ŵ.ů&&ŵ!=Ŵ.ų){ȧ(B(65));
+return;}if(!ҡ(λ)){ȧ(B(66));return;}if(ƈ>0&&Ƈ>0&&ƈ!=Ƈ){ȧ(B(67)+ƈ+Ѽ);return;}if(ƈ>0)Ƈ=ƈ;if(!ң()){ȧ(B(68));return;}ŵ=Ŵ.ű;Ƃ=ǖ;Ɔ=0;
+ǯ=Ü;ȧ(B(69));}void ҧ(string ҥ){if(Ɔ>0){Ɔ=ʄ(0,Ɔ-ʅ());return;}Ɔ=ƌ;Ҧ(ҥ);}void ҩ(){if(Ɔ>0){Ɔ=ʄ(0,Ɔ-ʅ());return;}Ɔ=ƌ;Ҧ(Ҩ);Ҧ(
+"online");}bool Ҫ;void ҫ()=>Ƒ+=ʏ(Ə,Runtime.TimeSinceLastRun.TotalSeconds);bool Ҭ()=>ż.LengthSquared()>ʥ&&Ž.LengthSquared()>ʥ&&Ƒ
+<=Ó;Vector3D Ү()=>ҭ()+ż*Ê;Vector3D ү()=>Ү()+Ž*(Ì+Í);Vector3D ҭ()=>Ż-ż*Ö;void ұ(){if(å==Ȥ||ƒ==Ȥ)return;var Ұ=ƒ.GetPosition(
+)-ź;var ή=Ɯ;ž=new Vector3D(Ρ(Ұ,ή.Right),Ρ(Ұ,ή.Up),Ρ(Ұ,ή.Forward));}void ҷ(){var Ҳ=-ż;var ҳ=Ž;Vector3D Ҵ,ҵ;if(Ҷ(Ҳ,ҳ,out Ҵ,
+out ҵ)){ñ=Ҵ;ò=ҵ;}else{ñ=Ҳ;ò=ҳ;}}bool Ҷ(Vector3D Ҳ,Vector3D ҳ,out Vector3D Ҵ,out Vector3D ҵ){Ҵ=ï;ҵ=ï;if(å==Ȥ||ƒ==Ȥ)return ǖ;
+var Ҹ=ː(ƒ.WorldMatrix.Forward);var ҹ=ː(ƒ.WorldMatrix.Up);var Һ=Vector3D.Cross(Ҹ,ҹ);if(Һ.LengthSquared()<ʥ)return ǖ;Һ=ː(Һ);
+var һ=ː(Ҳ);var Ҽ=ː(ҳ);var ҽ=Vector3D.Cross(һ,Ҽ);if(ҽ.LengthSquared()<ʥ)return ǖ;ҽ=ː(ҽ);Ҵ=Ҿ(Ɯ.Forward,Һ,ҹ,Ҹ,ҽ,Ҽ,һ);ҵ=Ҿ(Ɯ.Up,
+Һ,ҹ,Ҹ,ҽ,Ҽ,һ);if(Ҵ.LengthSquared()<ʥ||ҵ.LengthSquared()<ʥ)return ǖ;Ҵ=ː(Ҵ);ҵ=ː(ҵ);return Ü;}Vector3D Ҿ(Vector3D ҿ,Vector3D
+Ӏ,Vector3D Ӂ,Vector3D ӂ,Vector3D Ӄ,Vector3D ӄ,Vector3D Ӆ){var ӆ=Ρ(ҿ,Ӏ);var ϋ=Ρ(ҿ,Ӂ);var ϊ=Ρ(ҿ,ӂ);return Ӄ*ӆ+ӄ*ϋ+Ӆ*ϊ;}bool
+у(){if(!ʭ){ʯ=Ɣ!=Ȥ&&Ɣ.IsConnected;ʭ=Ü;}return ʯ;}void ӈ(bool Ӈ){if(Ɣ!=Ȥ&&Ɣ.Enabled!=Ӈ){Ɣ.Enabled=Ӈ;ʰ();}}void Ӊ(bool Ӈ){if
+(ƒ!=Ȥ){ƒ.Enabled=Ӈ;ʰ();}}void Ӌ(){ӊ();if(ƒ!=Ȥ&&ʘ()==ʙ&&!у()){{ƒ.Disconnect();}ʰ();}Ӊ(ǖ);ӈ(Ü);}bool ӊ()=>ƒ!=Ȥ;bool ӌ;bool
+Ӎ,ӎ,ӏ;bool Ȫ()=>ӏ&&р()||ƫ==ƪ.Ʃ||ƫ==ƪ.ơ||ƫ==ƪ.Ƣ||ƫ==ƪ.ƥ;bool ӕ(bool Ӑ){if(!ӌ){Ӎ=Û||!ç.ӑ;if(Ӎ)ç.Ӓ();else ç.ӓ();ӌ=Ü;}return
+ç.Ӕ(1,Ӑ);}void ӗ(){é.Ӗ();ë.Ӗ();}void т(ƪ Ә){ƫ=Ә;ƽ=0;ǯ=Ü;}bool ә(ƪ Ә)=>Ә==ƪ.ơ||Ә==ƪ.Ƣ||Ә==ƪ.ƥ;void ϡ(){Ӛ();Ǐ=ǖ;ӌ=ǖ;Ӎ=ǖ;ӎ=ӏ
+=ǖ;Ƹ=0;ƹ=0;ƺ=0;ƻ=0;ǐ=ǖ;}void Ӟ(bool ӛ,bool Ӝ){if(!Ǒ)ƾ=0;ӝ();ұ();ӈ(ӛ);Ӊ(Ӝ);ϡ();ă=ǖ;ß=ǖ;Þ=ǖ;ģ=0;О();}void ҋ(){if(!ӟ()){Ж=Ü;
+return;}if(р())return;if(ƫ==ƪ.Ʃ&&Л())return;Ҫ=ǖ;Ж=Ü;ǯ=Ü;Ӡ();ß=Þ=ă=ǖ;ģ=0;â=ǖ;ȯ();ƶ=0;ӎ=ӏ=ǖ;Ƶ=ƴ.Ƭ;ȧ(B(70));}bool р()=>Ƶ!=ƴ.Ŀ;
+void Ϡ(){if(Ǎ==ӡ)Ӛ();Ж=ǖ;Ƶ=ƴ.Ŀ;ƶ=0;ӎ=ӏ=ǖ;}bool Ӱ(){if((р()||Ж)&&!ӟ()){ȯ();return Ü;}if(!р())return ǖ;ß=Þ=ă=ǖ;ģ=0;Ж=Ü;if(Ƶ==ƴ
+.Ƭ){ӊ();if(!Ҭ()){Ӡ();return Ü;}if(ƒ==Ȥ){Ж=ǖ;Ƶ=ƴ.Ŀ;ȧ($"Undock denied: miner connector '{V}' not found.");return Ü;}if(!ӎ){
+М();Ӣ();ӣ();Ӥ();ӎ=Ü;return Ü;}if(!ӥ())return Ü;ӏ=Ü;var Ӧ=Ŝ==ś.Ř||Ŝ==ś.ř||ŵ==Ŵ.Ŭ||ŵ==Ŵ.ŭ;var Ө=ӧ();var ө=Ө>Ú;var Ӭ=Ӫ()&&ӫ(
+)<ä;if(Ӧ&&(ө||Ӭ)){Ϡ();if(Ŝ==ś.ř)Ŝ=ś.Ř;if(ŵ==Ŵ.ŭ)ŵ=Ŵ.Ŭ;if(ʕ()){if(ƫ==ƪ.Ʃ){ƫ=ƪ.Ŀ;с();}Ҏ();}ȧ(B(71)+ʑ(Ө)+ӭ+ʑ(Ú)+"%, H2O "+ʑ(
+ӫ())+ӭ+ʑ(ä)+"%).");return Ü;}if(!Ӯ){М();ӝ();ӌ=ǖ;т(ƪ.Ʃ);return Ü;}ұ();ӯ(ӡ);Ƶ=ƴ.ƭ;return Ü;}if(Ƶ==ƴ.ƭ){Ʒ+=ʅ();ʰ();if(ƒ!=Ȥ&&
+ʘ()!=ʙ&&!у()){if(++ƶ<2)return Ü;Ӊ(ǖ);Ӛ();Ƶ=ƴ.Ʋ;ȧ(B(72));return Ü;}ƶ=0;if(ǎ&&Ʒ<ǂ)return Ü;Ӛ();Ǐ=Ü;Ƶ=ƴ.Ʈ;ȧ(B(73));return Ü;
+}if(Ƶ==ƴ.Ʈ){ӈ(ǖ);Ƶ=ƴ.Ư;return Ü;}if(Ƶ==ƴ.Ư){{ƒ.Disconnect();}ʰ();ƶ=0;Ƶ=ƴ.ư;return Ü;}if(Ƶ==ƴ.ư){if(ƒ==Ȥ||ʘ()==ʙ||у()){ƶ+=
+ʅ();if(ƶ<ǀ)return Ü;Ж=ǖ;Ƶ=ƴ.Ŀ;ȧ(B(74));return Ü;}Ƶ=ƴ.Ʊ;return Ü;}if(Ƶ==ƴ.Ʊ){Ӊ(ǖ);Ƶ=ƴ.Ʋ;return Ü;}if(Ƶ==ƴ.Ʋ){ϡ();Ƶ=ƴ.Ƴ;
+return Ü;}Ж=ǖ;Ƶ=ƴ.Ŀ;Ƹ=ǅ;т(ƪ.ơ);ȧ(B(75));return Ü;}bool ӱ(){ӊ();if(ƒ==Ȥ){ȧ(
+$"Hangar departure paused: miner connector '{V}' not found.");return ǖ;}if(ʕ()){ҋ();return ƫ!=ƪ.Ŀ||Ж;}Ӟ(ǖ,ǖ);т(ƪ.ƥ);if(Ҭ()){ҷ();ð=ү();Þ=Ü;ß=Ü;ģ=Î;}else{Ӡ();ȧ(B(76));}ȧ(B(77));
+return Ü;}bool ң(){ӊ();if(ƒ==Ȥ){ȧ($"Hangar docking paused: miner connector '{V}' not found.");return ǖ;}if(ʕ()){с();т(ƪ.ƨ);
+return Ü;}if(Û&&Ɣ==Ȥ){ȧ($"Hangar docking paused: miner merge block '{k}' not found.");return ǖ;}Ӟ(Û,!Û);if(Û){Ӊ(ǖ);ӈ(Ü);}т(ƪ.Ƨ
+);if(Ҭ()){ҷ();ð=Ү();Þ=Ü;ß=Ü;ģ=Î;}else{Ӡ();ȧ(B(78));}return Ü;}void ϧ(){if(!ʕ()&&!ӟ()){Ӳ();return;}ӊ();if(ʕ()){с();т(ƪ.ƨ);
+return;}if(!Ҭ()){ȧ(B(79));ß=ǖ;Þ=ǖ;ģ=0;ȯ();Ӳ();Ӡ();return;}if(ƒ==Ȥ){ȧ($"Dock denied: miner connector '{V}' not found.");О();
+return;}if(Û&&Ɣ==Ȥ){ȧ($"Dock denied: miner merge block '{k}' not found.");О();return;}Ӟ(Û,!Û);var Ӵ=ӳ(ү());var ӵ=Vector3D.
+Distance(ƒ.GetPosition(),Ӵ);if(ӵ>Ñ&&!Ӷ()){ȧ($"Dock waiting: {ӵ:0.0}m from outer dock pose (max {Ñ:0.0}m).");Ӳ();return;}if(Û){Ӊ(
+ǖ);ӈ(Ü);}ñ=ï;ò=ï;ð=Ӵ;Þ=Ü;ß=Ü;ģ=Î;if(Ӷ()){О();ģ=ͱ(5,ģ);}т(ƪ.ƣ);ȧ(B(80)+(Û?B(81):B(82))+").");}void Ӳ(){Ǒ=Ü;if(Ƽ<=0)Ƽ=Ǉ;}
+void О(){Ǒ=ǖ;Ƽ=0;}void Ӹ(){if(!Ǒ||(ƫ!=ƪ.Ŀ&&ƫ!=ƪ.Ƨ))return;if(ʕ()){О();с();т(ƪ.ƨ);return;}if(Ƽ>0){Ƽ=ʄ(0,Ƽ-ʅ());return;}Ƽ=Ǉ;if
+(!Ҭ()){Ӡ();return;}ȧ(B(83));if(ƫ==ƪ.Ƨ)ӷ();else ϧ();}double ӻ(Vector3D ω,Vector3D ÿ,Vector3D Ā){var ӹ=Ā-ÿ;var Ӻ=ӹ.
+LengthSquared();var б=Ӻ>ʥ?Ρ(ω-ÿ,ӹ)/Ӻ:0;return Vector3D.DistanceSquared(ω,ÿ+ӹ*ʏ(0,ͱ(1,б)));}void ӷ(){if(!Ӽ()||!Ҭ()||ƒ==Ȥ)return;
+Vector3D ˀ=ƒ.GetPosition(),ӽ=Ү();var Ӿ=ͱ(ӻ(ˀ,ҭ(),ӽ),ӻ(ˀ,ӽ,ү()));if(ӿ(Ӿ)||Ԁ(Ӿ)||Ӿ>4){ȧ(B(84));return;}if(ң())ǘ();}bool ԃ(){int Ұ=
+ʅ();if(ƫ==ƪ.Ƣ||ƫ==ƪ.ƥ){if(!Þ)return ǖ;if(!ˢ(ñ,ò,I)){if(ƽ>=Ǌ)ƽ=0;ƽ+=Ұ;if(ƽ>=ǉ){ԁ(Ԃ+ѻ(ƫ)+B(85));return Ü;}return ǖ;}if(ƽ<Ǌ)
+ƽ=Ǌ;else ƽ+=Ұ;if(ƽ-Ǌ>=ǈ){ԁ(Ԃ+ѻ(ƫ)+B(86));return Ü;}return ǖ;}ƽ+=Ұ;if(ƽ>=ǈ){ԁ(Ԃ+ѻ(ƫ)+B(87));return Ü;}return ǖ;}void ԑ(){
+if(Ǒ)return;if(Л())return;if(ƫ==ƪ.ƨ){if(!ʕ()){Ԅ();ӝ();return;}if(ʕ()&&ԅ)Ԇ(B(88),Ü);return;}if(ƫ==ƪ.Ʃ){if(!ʕ()){Ԅ();ӝ();
+return;}if(Ӯ)ҋ();return;}if(ƫ==ƪ.Ƥ&&ʕ()){Ӛ();ß=Þ=ǖ;с();т(ƪ.ƨ);return;}if(!Ҭ()){if(Ȅ<=0){ȧ(B(89));Ӡ();Ȅ=Ǻ;}else Ȅ--;ß=ǖ;return;
+}Ȅ=0;if((ƫ==ƪ.ƣ||ƫ==ƪ.Ʀ)&&ԇ(ç.Ν.LengthSquared(),Ɯ.Forward,Ɯ.Up))return;if((ƫ==ƪ.Ƣ||ƫ==ƪ.ƥ)&&!Þ){ҷ();ð=ƫ==ƪ.ƥ?ү():Ү();Þ=Ü;
+ß=Ü;ģ=Î;ǯ=Ü;}if(ƫ==ƪ.Ʀ){ҷ();ð=ү();ģ=Î;ß=Ü;if(Ԉ(ð)){if(Ӽ()){т(ƪ.Ƨ);ð=Ү();ȧ(B(90));return;}if(ӟ())return;}ԃ();return;}if(ԃ(
+))return;if(ƫ==ƪ.ơ){ß=ǖ;Þ=ǖ;ģ=0;if(Ƹ>0)Ƹ--;var ԉ=ӕ(Ƹ<=0&&!ʕ());if(Ƹ>0||!ԉ||ʕ())return;ӗ();ҷ();ð=Ү();Þ=Ü;ß=Ü;ģ=Î;ǘ();т(ƪ.Ƣ
+);ȧ(B(91));return;}if(ƫ==ƪ.Ƣ){ҷ();if(!ˢ(ñ,ò,I)){ð=ƒ.GetPosition();ģ=0;ß=Ü;return;}ð=Ү();ģ=Î;ß=Ü;if(Ԉ(ð)){if(ŵ==Ŵ.ŭ){Ԇ(B(
+92));return;}т(ƪ.ƥ);ð=ү();ȧ(B(93));}return;}if(ƫ==ƪ.ƥ){ҷ();ð=ү();ģ=Î;ß=Ü;if(Ԉ(ð)){Ԇ(B(94));}return;}if(ƫ==ƪ.ƣ){if(Û){Ӊ(ǖ);
+ӈ(Ü);}else{ӈ(ǖ);Ӊ(Ü);}ñ=ï;ò=ï;ð=ү();ģ=Î;ß=Ü;if(Ԋ(ð)){ҷ();т(ƪ.Ʀ);ȧ(B(95));}return;}if(ƫ==ƪ.Ƨ){ҷ();if(!ˢ(ñ,ò,I)){ð=ƒ.
+GetPosition();ģ=0;ß=Ü;return;}ð=Ү();ģ=Î;ß=Ü;if(Ԉ(ð)){т(ƪ.Ƥ);ƹ=0;ƺ=0;ƻ=0;ǐ=ǖ;ȧ(B(96));}return;}if(ƫ==ƪ.Ƥ){ҷ();ð=ҭ();ģ=Ï;ß=Ü;var ԋ=ʘ(
+);if(!Û&&ԋ==MyShipConnectorStatus.Connectable){{ƒ.Connect();}ʰ();ǘ();return;}if(!Ǐ){if(!ǎ&&ʕ()){Ӛ();ß=Þ=ǖ;с();т(ƪ.ƨ);
+return;}if(!ǎ)ӯ(Ԍ);else Ʒ+=ʅ();if(Ʒ<ǃ){return;}if(ʕ()){Ӛ();ß=Þ=ǖ;с();т(ƪ.ƨ);ȧ(B(97));return;}Ӛ();Ǐ=Ü;ȧ(B(98));}var ԍ=Û&&у();if
+(ԍ)ƹ++;else ƹ=0;var Ԏ=!Û||ƹ>=2;var ԏ=Ԏ;if(Û&&!Ԏ)Ӌ();if(Û&&Ԏ){if(!ǐ){ǐ=Ü;ƻ=ǆ;ƺ=0;}if(ƻ>0){Ӊ(ǖ);ƻ--;ԏ=ǖ;}else if(ƻ==0){ӊ();
+Ӊ(Ü);ƻ=Ĵ;}}else if(Û){ƺ=0;ƻ=0;ǐ=ǖ;ԏ=ǖ;}else{ӈ(ǖ);Ӊ(Ü);ƻ=Ĵ;ǐ=ǖ;}if(ԏ){ƺ++;if(ƺ>=Ǳ){ƺ=0;Ӊ(Ü);if(ƒ!=Ȥ&&ʘ()!=ʙ){{ƒ.Connect();
+}ʰ();return;}}}var Ԑ=ʕ();if(Ԑ){ß=Þ=ǖ;с();т(ƪ.ƨ);}}}void ӯ(string Ԓ){ǌ=ԓ;Ǎ=Ԓ;Ʒ=0;ǎ=Ü;Ǐ=ǖ;Ԕ();ǯ=Ü;}void Ӛ(){ǎ=ǖ;Ǎ=Ä;Ʒ=0;Ԕ()
+;ԕ();}void ԙ(string λ){var Ԗ=ξ(λ);long ԗ;if(ȴ(Ԗ)<5||!long.TryParse(Ԗ[1],out ԗ)||!ǎ||ԗ!=ǌ)return;var Ɍ=Ԗ[2];var Ԓ=Ԗ[3];var
+Ѷ=Ԗ[4];if(!ɕ(Ԓ,Ǎ))return;var Ԙ=ɕ(Ɍ,"ok");Ӛ();if(!Ԙ){Ǐ=Ü;if(ɕ(Ԓ,ӡ)&&Ƶ==ƴ.ƭ)Ƶ=ƴ.Ʈ;ȧ(B(99)+Ԓ+": "+Ѷ+B(100));return;}if(ɕ(Ԓ,ӡ
+)&&Ƶ==ƴ.ƭ){Ƶ=ƴ.Ʋ;ȧ(B(101));return;}if(ɕ(Ԓ,Ԍ)&&ƫ==ƪ.Ƥ){ß=Þ=ǖ;с();т(ƪ.ƨ);ȧ(B(102));}}bool Ԋ(Vector3D Ԛ)=>Vector3D.
+DistanceSquared(ƒ.GetPosition(),Ԛ)<=Ò*Ò;bool Ԉ(Vector3D Ԛ)=>Ԋ(Ԛ)&&ˢ(ñ,ò,I);bool ԛ(IMyTerminalBlock Ы)=>ɉ.Ɉ(ɬ(Ы),A(Ä),S(Ä));void с()=>Ԝ(
+1);void ӝ()=>Ԝ(2);void Ԇ(string Ѷ,bool ԝ=ǖ){Ҫ=ƫ==ƪ.ƥ;ǯ=Ü;ƫ=ƪ.Ŀ;ƽ=0;ƾ=0;О();ϡ();ß=ǖ;Þ=ǖ;ģ=0;ȯ();ȧ(Ѷ);if(ԝ){Ҏ();}}int Ԟ;int
+ԟ,Ԡ=Ĵ;bool ԅ,Ӯ,ԡ;List<IMyFunctionalBlock>Ԣ=ì<IMyFunctionalBlock>();void Ԥ(){Ԣ.Clear();foreach(var ԣ in ƞ)Ԣ.Add(ԣ);foreach
+(var ԣ in Ɲ)Ԣ.Add(ԣ);foreach(var ԣ in Ɵ)if(ԛ(ԣ))Ԣ.Add(ԣ);foreach(var ԣ in Ơ)if(ԛ(ԣ))Ԣ.Add(ԣ);}bool Л()=>Ԟ!=0;void Ԝ(int ԥ
+){{if(Ԟ==ԥ||(Ԟ==0&&(ԥ==1?ԅ:Ӯ)))return;var Ԧ=ԥ==1&&(ԡ||ǧ);if(ǧ)М();ԡ=Ԧ;Ǿ=Ԧ?1:0;Ԟ=ԥ;ԟ=0;Ԡ=ƿ;Ǭ=ǩ;ȉ=Ǭ?Math.Max(ԓ,ȉ+1):0;ǿ=0;Ԕ
+();ԅ=Ӯ=ǖ;â=Ü;ǯ=Ü;}}void Թ(){if(!Л()||à||ƿ==Ԡ)return;if(!ʕ()&&(Ԟ==1||ƫ==ƪ.Ʃ)){Ԅ();if(Ԟ!=2)Ԝ(2);ȧ(B(103));return;}if(Ǭ){ǿ+=
+ʅ();if(ǩ&&ǿ<Ǹ)return;Ǭ=ǖ;ǿ=0;ԟ=0;Ԕ();ȧ(B(104));}if(ԟ<ȩ(Ԣ)){int ԧ=ԟ++;var ԣ=Ԣ[ԧ];if(ԣ==Ȥ||ԣ.Closed)return;var Ա=Ԟ==2;var Բ
+=ԣ as IMyThrust;var Գ=ԣ as IMyGyro;var Դ=ԣ as IMyGasTank;if(Բ!=Ȥ){{if(Բ.ThrustOverride!=0)Բ.ThrustOverride=0;if(Բ.Enabled
+!=Ա)Բ.Enabled=Ա;ç.Ե(ԧ);}}else if(Գ!=Ȥ){{var Զ=Գ.GyroOverride;if(Զ){if(Գ.Pitch!=0)Գ.Pitch=0;if(Գ.Yaw!=0)Գ.Yaw=0;if(Գ.Roll!=
+0)Գ.Roll=0;Գ.GyroOverride=ǖ;}if(Գ.Enabled!=Ա)Գ.Enabled=Ա;ç.Է(ԧ-ȩ(ƞ),Զ);}}else if(Դ!=Ȥ){{if(Դ.Stockpile==Ա)Դ.Stockpile=!Ա;
+}}else if(ԣ.Enabled!=Ա)ԣ.Enabled=Ա;return;}Ը();}void Ը(){{ԅ=Ԟ==1;Ӯ=Ԟ==2;Ԟ=0;Ǭ=ǖ;ǿ=0;Ԕ();ë.Ӗ();é.Ӗ();ǯ=Ü;if(ԅ&&ԡ){ԡ=ǖ;Ҏ();
+}}}void Н(){var Ժ=Л();var Ի=Ӯ;Ԟ=0;Ǭ=ǖ;ǿ=0;Ԕ();ԡ=ǖ;ԅ=Ӯ=ǖ;if(ʕ())Ԝ(1);else if(Ժ)Ԝ(2);else Ӯ=Ի;ǯ=Ü;}void Խ(string λ){var Ԗ=ξ
+(λ);long ԗ;int ԥ;if(ȴ(Ԗ)<5||!long.TryParse(Ԗ[1],out ԗ)||ԗ!=ȉ||!int.TryParse(Ԗ[3],out ԥ)||ԥ!=Ԟ||!Ǭ)return;Ǭ=ǖ;ǿ=0;Ԕ();if(ɕ
+(Ԗ[2],"ok")){Ը();ȧ(B(105)+(ԥ==1?Լ:"flight")+B(106));}else{ԟ=0;ȧ(B(107)+Ԗ[4]+B(108));}}void Հ(){int Ծ=Ԟ;Ԟ=0;ԅ=Ӯ=ǖ;if(ʕ()){
+var Կ=ƫ==ƪ.Ʃ||Ж;if(Կ)ƫ=ƪ.Ʃ;Ԝ(Կ?2:1);}else if(Ծ!=0||ƫ==ƪ.ƨ||ƫ==ƪ.Ʃ){if(ƫ==ƪ.ƨ||ƫ==ƪ.Ʃ){Ԅ();}Ԝ(2);}else{Ӯ=Ü;foreach(var ԣ in
+Ԣ){if(ԣ==Ȥ||ԣ.Closed)continue;var Դ=ԣ as IMyGasTank;if(Դ!=Ȥ?Դ.Stockpile:!ԣ.Enabled){Ӯ=ǖ;break;}}if(!Ӯ)Ԝ(2);}}void Ԅ(){ƫ=ƪ
+.Ŀ;Ϡ();ß=Þ=ă=ǖ;Ċ=Ü;ċ=ǖ;ԅ=ǖ;č=ǖ;ĳ=0;Ϣ();ϣ();Ϥ();О();ŵ=Ŵ.Ŀ;Ƃ=ǖ;М();П();ǯ=Ü;}void П(){â=ǖ;ȯ();}bool Ղ(Vector3D ˀ,Vector3D ˍ,
+Vector3D ˑ)=>Ձ(ˀ)&&Ձ(ˍ)&&Ձ(ˑ)&&ˍ.LengthSquared()>ʥ&&ˑ.LengthSquared()>ʥ&&Vector3D.Cross(ː(ˍ),ː(ˑ)).LengthSquared()>0.99;bool Ձ(
+Vector3D ɀ)=>!ӿ(ɀ.X)&&!ӿ(ɀ.Y)&&!ӿ(ɀ.Z)&&!Ԁ(ɀ.X)&&!Ԁ(ɀ.Y)&&!Ԁ(ɀ.Z);long Ճ,ʫ,Մ,Յ,Ն;bool Շ,Ж;int Ո,Չ,Պ;bool Ռ(){if(à)return ǖ;
+return Ջ()||Ж||č||Ǒ||ƫ!=ƪ.Ŀ||ď||Ņ||đ||Ŝ==ś.ŗ||Ŝ==ś.ř||ŵ==Ŵ.ŭ||ŵ==Ŵ.ű;}void Ս(){Ճ=Math.Max(Ճ+1,ԓ);Յ=Ն=Մ=0;Ƒ=Ɛ;Ո=Չ=Պ=0;Ȁ=0;Ԕ();ǯ
+=Ü;}void Ց(){var Վ=Ռ();if(!Վ){if(Շ)Տ(ǖ);if(Շ)Ԕ();Շ=ǖ;Ƒ=Ɛ;Ȁ=0;return;}if(!Շ){Շ=Ü;Ս();}int Ұ=ʅ();Պ+=Ұ;Ո-=Ұ;Չ-=Ұ;if(Ǫ&&!Ҭ())
+Ȁ+=Ұ;else Ȁ=0;var Ր=!Ǫ||Ȁ>=ǹ;if(!Ҭ()&&Պ>=360)Ս();if(ȴ(ʁ)==0&&ʫ==0&&Ɠ!=Ȥ&&!Ɠ.Closed){ʫ=ʪ(Ɠ);Ԕ();}if(Ր&&!Ҭ()&&Չ<=0){Չ=ũ;IGC
+.SendBroadcastMessage(º,B(109));}if(Ր&&Ո<=0){Ո=Ƌ;Տ(Ü);}}void Տ(bool Վ){if(ʫ<=0)return;IGC.SendBroadcastMessage(l.o(B(110)
+)+"_DOCK_V2",new MyTuple<long,long,long,long,bool>(Ճ,ʫ,Յ,Ն,Վ));}void Ք(string λ,long Ւ){long Փ;if(!long.TryParse(ɛ(λ,ȴ(B(
+111))),out Փ)||Փ<=0)return;if(ȴ(ʁ)>0?Ւ!=ʃ:Մ!=0&&Ւ!=Մ&&Ҭ())return;if(ʫ!=Փ){ʫ=Փ;Ս();}Ո=0;}void Ֆ(){if(ƛ==Ȥ)return;if(Շ&&Յ!=0
+&&!Ҭ())Ս();int Ϝ=1;while(Ϝ-->0&&ƛ.HasPendingMessage){var Ѷ=ƛ.AcceptMessage();if(!Շ)continue;if(Ѷ.Data is MyTuple<long,long
+,long,long,long,MyTuple<Vector3D,Vector3D,Vector3D>>){var Ԛ=(MyTuple<long,long,long,long,long,MyTuple<Vector3D,Vector3D,
+Vector3D>>)Ѷ.Data;if(Ԛ.Item1!=ʪ(Me)||Ԛ.Item2!=Ճ||Ԛ.Item5!=ʫ||Ԛ.Item3<=0||Ԛ.Item4<=0||(Մ!=0&&Ѷ.Source!=Մ))continue;if(Ԛ.Item3==Յ
+&&Ԛ.Item4<Ն)continue;if(!Ղ(Ԛ.Item6.Item1,Ԛ.Item6.Item2,Ԛ.Item6.Item3))continue;Մ=Ѷ.Source;Յ=Ԛ.Item3;Ն=Ԛ.Item4;Ż=Ԛ.Item6.
+Item1;ż=ː(Ԛ.Item6.Item2);Ž=ː(Ԛ.Item6.Item3);Ƒ=0;Պ=0;if(Ǒ)Ƽ=0;}else if(Ѷ.Data is MyTuple<long,long,long,long,long>){var Օ=(
+MyTuple<long,long,long,long,long>)Ѷ.Data;if(Օ.Item1!=ʪ(Me)||Օ.Item2!=Ճ||Օ.Item5!=ʫ||Ѷ.Source!=Մ||Օ.Item3!=Յ||Օ.Item4!=Ն)
+continue;Ƒ=0;Պ=0;}}if(Ж&&!à&&Ҭ())ҋ();}void Ӡ()=>Ց();string ՙ=Ä;void գ(){var ա=new StringBuilder();for(int ɲ=0;ɲ<ȩ(Ԣ);ɲ++){var ԣ=
+Ԣ[ɲ];if(ԣ==Ȥ)continue;if(ա.Length>0)ա.Append(բ);ա.Append(ʪ(ԣ));}ȋ=ա.ToString();ա.Clear();for(int ɲ=0;ɲ<ȩ(Ơ);ɲ++){var Դ=Ơ[
+ɲ];if(Դ==Ȥ||!ԛ(Դ))continue;if(ա.Length>0)ա.Append(բ);ա.Append(ʪ(Դ));}Ȍ=ա.ToString();}void թ(string λ){var Ԗ=ξ(λ);if(ȴ(Ԗ)
+!=4)return;var ե=Ԗ[1]==դ;var զ=Ԗ[2]==դ;var է=Ԗ[3]==դ;var ը=է!=Ǫ;if(!ե&&ǫ){ǫ=ǖ;ը=Ü;}if(!զ&&Ǭ){Ǭ=ǖ;ǿ=0;ԟ=0;ը=Ü;}Ǩ=ե;ǩ=զ;Ǫ=է;
+if(!է){Ȁ=0;}if(ը)Ԕ();}class շ{public string ժ;long ի,լ,խ,ծ,կ,հ;string ձ,ղ;public bool ն(long Ъ=0,long Ы=0,long Ƞ=0,long ճ=
+0,long Ȣ=0,long ϊ=0,string մ=Ä,string յ=Ä){if(ժ!=Ȥ&&Ъ==ի&&Ы==լ&&Ƞ==խ&&ճ==ծ&&Ȣ==կ&&ϊ==հ&&մ==ձ&&յ==ղ)return ǖ;ի=Ъ;լ=Ы;խ=Ƞ;ծ
+=ճ;կ=Ȣ;հ=ϊ;ձ=մ;ղ=յ;return Ü;}}շ ո=new շ();void Ԕ()=>ǣ=Ü;void ք(string λ){var Ԗ=ξ(λ);long չ,Փ;double պ,ջ,ռ,ս,վ,տ,ր,ց,ւ;if(
+ȴ(Ԗ)!=12||!long.TryParse(Ԗ[1],out չ)||չ!=Ճ||!long.TryParse(Ԗ[2],out Փ)||Փ!=ʫ||!փ(Ԗ[3],out պ)||!փ(Ԗ[4],out ջ)||!փ(Ԗ[5],out
+ռ)||!փ(Ԗ[6],out ս)||!փ(Ԗ[7],out վ)||!փ(Ԗ[8],out տ)||!փ(Ԗ[9],out ր)||!փ(Ԗ[Ǳ],out ց)||!փ(Ԗ[11],out ւ))return;var ˀ=new
+Vector3D(պ,ջ,ռ);var ˍ=new Vector3D(ս,վ,տ);var ˑ=new Vector3D(ր,ց,ւ);if(!Ղ(ˀ,ˍ,ˑ))return;Ż=ˀ;ż=ː(ˍ);Ž=ː(ˑ);Ƒ=0;Պ=0;Ȁ=0;if(Ǒ)Ƽ=0;}
+sealed class כ{public string օ,ֆ,և;public IMyTimerBlock א;public int ʴ,ב,ג;public bool ד,ה;public Vector3D ו,ז,ח;public double
+ט;public List<string>י=ì<string>();public List<int>ך=ì<int>();}כ ʔ;const int ל=1024,ם=2;void ס(כ מ,string ɓ){{var ʝ=ʜ(ɓ);
+if(Ѕ(ʝ))return;if(!מ.ד){Vector3D ˀ,ˍ,ˑ;if(ן(ʝ,out ˀ,out ˍ,out ˑ)){מ.ו=ˀ;מ.ז=ˍ;מ.ח=ˑ;מ.ד=Ü;return;}}if(!ʞ(ʝ)&&ʟ(ʝ))מ.ג++;מ.
+י.Add(ʝ);מ.ך.Add(מ.ג);if(!מ.ה&&Ƚ(ʝ,B(112))){double נ;if(փ(ɒ(ɛ(ʝ,15)),out נ))מ.ט=ʏ(0,נ);מ.ה=Ü;}}}bool ף(int ע){for(int ɲ=ɷ
+(ע,ȩ(ļ))-1;ɲ>=0;ɲ--){var ʝ=ʜ(ļ[ɲ]);if(ʞ(ʝ))continue;if(ɕ(ʝ,ѕ))return Ü;if(ɕ(ʝ,ю)||ɕ(ʝ,ї)||Ƚ(ʝ,а)||Ƚ(ʝ,Ѣ)||ʟ(ʝ))return ǖ;}
+return ǖ;}void צ(){if(!ĉ||ȩ(ļ)==0)return;Č=ף(Ĳ);if(!Þ||!Ď||Ĳ<=0||Ĳ>ȩ(ļ)||ă||Ą||ď||č||ƫ!=ƪ.Ŀ||Ж||ŵ!=Ŵ.Ŀ||Ŝ!=ś.Ŀ)return;var ʝ=ʜ(
+ļ[Ĳ-1]);var פ=Ƚ(ʝ,а);if(פ)ʝ=ɒ(ɛ(ʝ));Vector3D љ,ˍ,ˑ;if(!Ϗ(ʝ,ĝ,out љ,out ˍ,out ˑ)||Vector3D.DistanceSquared(ð,љ)>Π)return;
+var ץ=פ||Č;ñ=ץ?ˍ:ï;ò=ץ?ˑ:ï;}void И(){ρ=null;{int ק=0;while(ĉ&&Ĳ<ȩ(ļ)&&ק<ם){ק++;var ʝ=ļ[Ĳ];Ĳ++;if(ʞ(ʝ))continue;if(ר(ʝ))
+return;ȧ($"Skipping invalid path record #{Ĳ}.");}if(ĉ&&Ĳ>=ȩ(ļ)){if(!ʕ()||Ǿ>0||ǧ||!ʻ)return;ϔ();ĉ=ǖ;Č=ǖ;Ϧ(ǖ);ȧ(B(113));ĳ=ľ;ש();
+}}}int ʅ(){if(O==UpdateFrequency.Update10)return Ǳ;if(O==UpdateFrequency.Update100)return ǔ;return 1;}bool ר(string ѓ){if
+(Ѕ(ѓ))return ǖ;var ʝ=ɒ(ѓ);if(Ш(ʝ,Ѱ)&&ʝ.EndsWith(Ѱ)&&ȴ(ʝ)>=2)ʝ=ɒ(ə(ʝ,1,ȴ(ʝ)-2));if(Ѕ(ʝ))return ǖ;if(ʞ(ʝ))return ǖ;if(ɕ(ʝ,ѕ
+)){Č=Ü;Ϧ(Ü);ȧ(B(114));return Ü;}if(Ƚ(ʝ,Ѣ)){ĵ=ʄ(0,Ĳ-1);Č=ǖ;ת(ʝ);return ă||ß||Į!=0;}if(ɕ(ʝ,ю)){if(ĉ&&Ď){ð=ĝ;ñ=Ğ;ò=ğ;Þ=Ü;ß=Ü
+;č=Ü;return Ü;}ϧ();return ƫ!=ƪ.Ŀ||Ǒ;}if(ɕ(ʝ,ї)){if(Ƃ&&!ʕ()&&!у()){if(!Ď)return ǖ;if(!ӱ())return ǖ;ŵ=Ŵ.Ŀ;Ƃ=ǖ;ǯ=Ü;ȧ(B(115))
+;return ƫ!=ƪ.Ŀ;}ҋ();return ƫ!=ƪ.Ŀ||Ж;}string њ=null;if(Ƚ(ʝ,ό))њ=ɒ(ɛ(ʝ,4));else if(Ƚ(ʝ,ώ))њ=ʝ;if(њ!=Ȥ){Vector3D װ,ˍ,ˑ;if(!
+ύ(њ,out װ,out ˍ,out ˑ))return ǖ;ð=װ;ñ=ï;ò=ï;Þ=Ü;ß=Ü;return Ü;}if(!Ď)return ǖ;var פ=Ƚ(ʝ,а);if(פ)ʝ=ɒ(ɛ(ʝ));if(ʟ(ʝ)){
+Vector3D Ϯ,ϯ,џ,Ѡ;double Э;if(!Ю(ʝ,ĝ,out Ϯ,out ϯ,out џ,out Ѡ,out Э))return ǖ;var ױ=Ͼ(Ϯ,ϯ);if(!θ(ױ,Ѡ,џ)){Ĳ=ʄ(0,Ĳ-1);ð=ױ;ñ=Ѡ;ò=џ;Þ=
+Ü;ß=Ü;ģ=Ģ;return Ü;}ĵ=ʄ(0,Ĳ-1);Č=ǖ;ײ(Ϯ,ϯ,џ,Ѡ,Э);return ă||ß||Į!=0;}Vector3D љ,Ј,Ϫ;if(Ϗ(ʝ,ĝ,out љ,out Ј,out Ϫ)){ð=љ;var ץ=
+פ||Č;ñ=ץ?Ј:ï;ò=ץ?Ϫ:ï;Þ=Ü;ß=Ü;return Ü;}return ǖ;}void ת(string λ)=>ҙ(λ,0);void ײ(Vector3D Ϯ,Vector3D ϯ,Vector3D ˑ,
+Vector3D ˍ,double Э)=>қ(Ϯ,ϯ,ˑ,ˍ,Э,0);void ϥ(){ĸ.Clear();ĺ.Clear();Ļ.Clear();}void ا(){{ϥ();if(ĵ<0||ĵ+1>=ȩ(ļ))return;double ؠ,ء;
+int آ;var أ=ì<int>();var ؤ=ì<double>();var إ=ì<List<ā>>();if(!ئ(ļ[ĵ+1],out ؠ,out ء,out آ,أ,ؤ,إ)){ȧ(B(116));return;}if(!Г(ؠ,
+ء,آ)){ȧ(B(117));return;}for(int ɲ=0;ɲ<ȩ(أ);ɲ++)if(أ[ɲ]>=0&&أ[ɲ]<ĭ)Џ(ĸ,أ[ɲ]);if(ȩ(ؤ)==ĭ)for(int ɲ=0;ɲ<ȩ(ؤ);ɲ++)ĺ.Add(ؤ[ɲ])
+;if(ȩ(إ)==ĭ)for(int ɲ=0;ɲ<ȩ(إ);ɲ++)Ļ.Add(إ[ɲ]);}}void ب()=>Ġ=ȩ(ĺ)==ĭ&&Ĭ>=0&&Ĭ<ȩ(ĺ)&&ĺ[Ĭ]>0?ĺ[Ĭ]:ʏ(ά,R);bool ت(){int ة=Ĭ;
+while(Ĭ<ĭ&&Ў(ĸ,Ĭ))Ĭ++;if(Ĭ>ة)ȧ($"Skipping saved empty lanes {ة+1}-{Ĭ}.");return Ĭ<ĭ;}void қ(Vector3D Ϯ,Vector3D ϯ,Vector3D ˑ,
+Vector3D ˍ,double Э,int Ҙ){{Ͻ(ref Ϯ,ref ϯ,ˍ,ˑ);var ϰ=Vector3D.Cross(ˍ,ˑ);if(ϰ.LengthSquared()<ʥ)ϰ=Ɯ.Right;ϰ=ː(ϰ);if(!ث(Ϯ,ϯ,ˑ,ϰ,Ĥ
+,ĥ)){ȧ(B(118));return;}Ġ=Э;R=Э;Ĕ=ˍ;ò=ˑ;ñ=Ĕ;ą=Ü;ĕ=Ϯ;Ė=ϯ;ė=ˑ;Ę=ˍ;ę=ϰ;Ě=ΰ();ě=ː(Ɯ.Forward);Ĝ=ː(Ɯ.Up);ć=Ü;Ą=Ü;į=ʄ(0,ɷ(Ҙ,ĭ-1))
+;Ć=ǖ;Ĉ=ǖ;Ɗ=0;ă=ǖ;ß=ǖ;Þ=ǖ;ģ=0;Į=1;ǘ();ج();}}bool ذ(){if(Į==0)return ǖ;if(Į==1){ا();Į=2;return Ü;}Ĭ=į;if(!ت()){Į=0;ă=ǖ;Ă=ü.
+ø;ȧ(B(119));ح();return Ü;}ب();ē=خ(Ĭ);ð=ē;ģ=Ģ;Þ=Ü;ß=Ü;ă=Ü;د();Į=0;ǯ=Ü;if(Ĭ>0)ȧ(
+$"Area mining resumed. Lane={Ĭ+1}/{ĭ}, depth={Ġ:0.00}m");else ȧ($"Area mining started. Lanes={ĭ}, depth={Ġ:0.00}m");return Ü;}bool ث(Vector3D ر,Vector3D ز,Vector3D ˑ,Vector3D
+ϰ,double س,double ش){{if(س<=0||ش<=0)return ǖ;var ϱ=-ˑ;var Ұ=ز-ر;var ص=ζ(Ρ(Ұ,ϱ));var ض=ζ(Ρ(Ұ,ϰ));İ=ط(ص,س);ı=ط(ض,ش);Ħ=İ>1?س
+*Æ:ص*Æ;ħ=İ>1?(ص-س)/(İ-1):0;Ĩ=ı>1?ش*Æ:ض*Æ;ĩ=ı>1?(ض-ش)/(ı-1):0;ĭ=İ*ı;return ĭ>0;}}int ط(double ظ,double ع){var ɹ=ظ/ع;var غ=
+Math.Round(ɹ);if(ζ(ɹ-غ)<=1e-9)ɹ=غ;return ʄ(1,(int)Math.Ceiling(ɹ));}Vector3D خ(int ϖ){if(ı<=0)return ē;if(ϖ<0)ϖ=0;if(ĭ>0&&ϖ
+>=ĭ)ϖ=ĭ-1;int ӆ=ϖ/ı;int Ƞ=ϖ%ı;var ػ=(ӆ%2)==1;int ؼ=ػ?(ı-1-Ƞ):Ƞ;var ϱ=-ė;return ĕ+ϱ*(Ħ+ӆ*ħ)+ę*(Ĩ+ؼ*ĩ);}void و(){switch(Ă){
+case ü.ù:ð=ē;ñ=Ĕ;ģ=Ģ;ؽ(θ(ð,ñ,ò,G));break;case ü.ú:ð=ē+Ĕ*ؾ();ñ=Ĕ;var ـ=ؿ();ģ=ġ*0.98*(ـ?Ī:1);ف(ـ);if(ق()){Ć=Ü;ƅ=Ü;ف(ǖ);Ă=ü.û;ȧ
+(B(120));}else if(ك()){ف(ǖ);Ă=ü.û;}break;case ü.û:ð=ē;ñ=Ĕ;ģ=Ģ;ف(ǖ);if(ل(ð,G)){if(!Ć&&(!Ą||Ĉ))Ϧ(ǖ);if(ĉ&&Ċ){Ϧ(ǖ);ß=ǖ;ģ=0;ă
+=ǖ;return;}if(Ć){Ć=ǖ;var م=ƅ;ƅ=ǖ;if(م)Ɗ++;var ن=م&&Q>0&&Ɗ>=Q;if(ن&&Ą&&Ĭ+1<ĭ){ȧ(
+$"Max retries ({Q}) reached. Skipping lane {Ĭ+1}.");Ɗ=0;Ĭ++;if(!ت()){ح();return;}ب();ē=خ(Ĭ);د();}else if(ن){ȧ($"Max retries ({Q}) reached. Mining stopped.");Ϧ(ǖ);ă=ǖ;Ă=ü.
+ø;ß=ǖ;ģ=0;Ą=ǖ;ī.Clear();Ĭ=0;ĭ=0;ą=ǖ;ϥ();}else{د();var ه=Q>0?$"attempt {Ɗ+1}/{Q}":"no limit";ȧ(
+$"Retrying lane {Ĭ+1}/{ʄ(1,ĭ)} ({ه})");}}else if(Ĉ){Ĉ=ǖ;ح(ǖ);}else if(Ą&&Ĭ+1<ĭ){Ɗ=0;Ĭ++;if(!ت()){ح();return;}ب();ē=خ(Ĭ);د();ȧ($"Proceeding to lane {Ĭ+1}/{ĭ}"
+);}else{ح();}}break;}}void Ѻ(){Ź=ź;Ǝ=0;}long ى=Ĵ,ي=Ĵ;void د(){Ă=ü.ù;ى=ي=Ĵ;Ϧ(ǖ);}void ؽ(bool ٮ){var ٯ=Runtime.
+LifetimeTicks;if(ي<0||ٯ-ي>ʅ()||ٯ<ي){ى=Ĵ;Ϧ(ǖ);}ي=ٯ;const double ٱ=0.20;if(!ٮ||!(ç.Ν.LengthSquared()<=ٱ*ٱ)){ى=Ĵ;return;}if(ى<0)ى=ٯ;if(ٯ
+-ى<Ǆ)return;Ă=ü.ú;ѹ();Ϧ(Ü);Ѻ();ȧ("Lane "+(Ĭ+1)+B(121));}double ٲ()=>ʏ(0,Ρ((ź+ί(Ɯ))-ē,Ĕ));double ؾ()=>Ġ;bool ك(){var ٳ=ٲ()
+;return ٳ>=Ġ||ل(ð,G);}bool ق(){var ٴ=ź;var ʤ=Vector3D.DistanceSquared(ٴ,Ź);if(ʤ<Ɓ*Ɓ){Ǝ+=Ə;if(Ǝ>=ƀ){Ѻ();return Ü;}}else{Ź=
+ٴ;Ǝ=0;}return ǖ;}void ح(bool ٵ=Ü){if(ٵ)ٶ();ĵ=Ĵ;Č=ǖ;Ϧ(ǖ);ă=ǖ;Ă=ü.ø;Ą=ǖ;ī.Clear();Ĭ=0;ĭ=0;ą=ǖ;ϥ();Ĉ=ǖ;ǯ=Ü;if(ć){Е();ȧ(B(122
+));}else{ß=ǖ;ģ=0;ȧ(B(123));}}void н(bool ٷ=ǖ){if(ĭ==0){if(ٷ&&ć){Е();ȧ(B(124));return;}ȧ(B(125));return;}int ٸ=ٷ?ĭ-1:Ĭ+1;
+var ٹ=ٷ||ٸ>=ĭ||ٸ<=Ĭ;if(!Ą)Ϧ(ǖ);Ɗ=0;Ć=ǖ;if(ٹ){if(Ă==ü.ú||Ă==ü.û){Ą=Ü;ß=Ü;ă=Ü;Ĉ=Ü;Ă=ü.û;ȧ(B(126));}else{ح();}return;}Ą=Ü;ß=Ü;
+ă=Ü;Ĉ=ǖ;if(Ă==ü.ú){Ă=ü.û;ȧ($"Backing out before advancing to hole {Ĭ+2}/{ĭ}...");}else{Ĭ=ٸ;if(!ت()){ح();return;}ب();ē=خ(Ĭ
+);ð=ē;ñ=Ĕ.LengthSquared()>ʥ?Ĕ:Ɯ.Forward;ģ=Ģ;Þ=Ü;د();ȧ($"Advancing to hole {Ĭ+1}/{ĭ}");}}bool ل(Vector3D ɾ,double ٺ=Ĵ){var
+ٻ=ٺ>0?ٺ:E;var ˆ=ʏ(Ͳ,ٻ);return Vector3D.DistanceSquared(ź+ʽ(Ɯ),ɾ)<ˆ*ˆ;}bool θ(Vector3D ɾ,Vector3D ˍ,Vector3D ˑ,double ٺ=Ĵ)
+=>ل(ɾ,ٺ)&&ˢ(ˍ,ˑ,I);void Ϧ(bool Ӈ){foreach(var ճ in í){if(ճ==Ȥ||!ճ.IsFunctional)continue;ճ.Enabled=Ӈ;}if(!Ӈ)ف(ǖ);}void ѹ()
+=>ف(ؿ());bool ؿ(){if(!ă||Ă!=ü.ú||ȩ(Ļ)!=ĭ||Ĭ<0||Ĭ>=ȩ(Ļ))return ǖ;var Э=ٲ();var ټ=Ļ[Ĭ];for(int ɲ=0;ɲ<ȩ(ټ);ɲ++)if(Э>=ټ[ɲ].ý&&
+Э<=ټ[ɲ].þ)return Ü;return ǖ;}void ف(bool Ӈ){if(î.HasValue&&î.Value==Ӈ)return;foreach(var ճ in í){if(ճ==Ȥ||!ճ.IsFunctional
+)continue;ճ.TerrainClearingMode=Ӈ;}î=Ӈ;}void ٽ(){if(à||ƃ)return;var Ѹ=ă&&(Ă==ü.ú||Ă==ü.û);if(!Č&&!Ѹ)return;Ϧ(Ü);if(Ă==ü.ú
+)Ѻ();ȧ(B(127)+(Č?B(57):ѻ(Ă)+Ѽ));}string ٿ(Vector3D پ)=>پ.X.ToString(ʉ,ҟ)+ȷ+پ.Y.ToString(ʉ,ҟ)+ȷ+پ.Z.ToString(ʉ,ҟ);string ځ
+(Vector3D پ)=>پ.X.ToString(ڀ,ҟ)+ȷ+پ.Y.ToString(ڀ,ҟ)+ȷ+پ.Z.ToString(ڀ,ҟ);string ڂ(double ɀ)=>ɀ.ToString(ʉ,ҟ);string ڃ(
+double ɀ)=>ɀ.ToString("R",ҟ);bool փ(string Ɋ,out double ɀ)=>double.TryParse(Ɋ,System.Globalization.NumberStyles.Float,ҟ,out ɀ)
+&&!ӿ(ɀ)&&!Ԁ(ɀ);bool Ҟ(string ڄ,out Vector3D پ){پ=ï;if(Ѕ(ڄ))return ǖ;string[]ɯ=ڄ.Split(':');if(ȴ(ɯ)!=3)return ǖ;double څ,چ,
+ڇ;if(!փ(ɯ[0],out څ)||!փ(ɯ[1],out چ)||!փ(ɯ[2],out ڇ))return ǖ;پ=new Vector3D(څ,چ,ڇ);return Ü;}class æ{IMyShipController ڈ;
+List<ډ>ڊ=ì<ډ>(),ڋ=ì<ډ>(),ڌ=ì<ډ>();List<ڍ>ë=ì<ڍ>();List<ډ>[]ڎ={ì<ډ>(),ì<ډ>(),ì<ډ>()};double[]ڏ=new double[6],ڑ=new double[ڐ];
+int ڒ,ړ,ڔ=Ĵ,ڕ=Ĵ,ږ=Ĵ,ٯ,ڗ,ژ,ڙ=Ƌ,ښ,ڛ;bool ڜ,ڝ,ڞ,ڟ,ڠ;double Ϊ,ڡ;Vector3D ڢ,ڣ,ڤ,ˡ,ڥ;const int ڐ=8;Vector3D[]ڦ=new Vector3D[ڐ];
+public MatrixD ʳ{get;set;}public MatrixD ڧ{get;set;}public Vector3D ʴ{get;set;}class ډ{public IMyThrust ڨ;public Vector3D ک;
+public float ڪ,ګ,ڬ;public int ڭ,ڮ=Ĵ,گ,ڰ;public bool ڱ,ڲ,ڳ,ڴ;public IMyCubeGrid ڵ,ڶ;}public class ڍ{public IMyGyro ڨ;public
+MatrixD ڷ;public IMyCubeGrid ڵ,ڶ;public bool ڲ,ڳ;public int گ,ڸ;public float ڹ,ں,ڻ;}public æ(IMyShipController ڈ){this.ڈ=ڈ;}
+public void ʲ(int ڼ){ٯ=ڼ;ʳ=ڈ.WorldMatrix;ڧ=MatrixD.Transpose(ʳ);ʴ=ڈ.GetPosition();ڞ=ǖ;ڟ=ǖ;ڠ=ǖ;ښ=ڛ=0;}public void ۀ(List<
+IMyThrust>ڽ,List<IMyGyro>ھ){ڊ.Clear();for(int ɲ=0;ɲ<ȩ(ڽ);ɲ++)ڊ.Add(new ډ{ڨ=ڽ[ɲ],ڭ=ɲ,گ=ɲ%ǁ});ë.Clear();for(int ɲ=0;ɲ<ȩ(ھ);ɲ++)ë.
+Add(new ڍ{ڨ=ھ[ɲ],گ=(ɲ+31)%Ƌ});ڿ();}void ڿ(){ہ();for(int ɲ=0;ɲ<ȩ(ڊ);ɲ++)ڊ[ɲ].ڳ=ǖ;for(int ɲ=0;ɲ<ȩ(ë);ɲ++)ë[ɲ].ڳ=ǖ;}public
+bool ӑ=>ڝ;void ہ(){ڜ=ǖ;ڝ=ǖ;ڒ=0;ڕ=Ĵ;ڠ=ǖ;ښ=ڛ=0;for(int ɲ=0;ɲ<ȩ(ڊ);ɲ++)ڊ[ɲ].ڲ=ǖ;for(int ɲ=0;ɲ<ȩ(ë);ɲ++)ë[ɲ].ڲ=ǖ;}public void Ե(
+int ϖ){if(ϖ<0||ϖ>=ȩ(ڊ))return;ډ ۂ=ڊ[ϖ];ۂ.ڬ=0;ۂ.ڴ=ǖ;ۂ.ڳ=Ü;ۂ.ڰ=ۃ(ٯ,ǁ,ϖ);}public void Է(int ϖ,bool Զ){if(ϖ<0||ϖ>=ȩ(ë))return;ڍ
+ۂ=ë[ϖ];if(!Զ){ۂ.ڳ=ǖ;return;}ۂ.ڹ=ۂ.ں=ۂ.ڻ=0;ۂ.ڳ=Ü;ۂ.ڸ=ۃ(ٯ,ǁ,ȩ(ڊ)+ϖ);}static int ۃ(int ڼ,int ۄ,int ۅ){int ۆ=((ڼ%ۄ)-(ۅ%ۄ)+ۄ)%
+ۄ;return ڼ+ۄ-ۆ;}public double Τ{get{if(!ڜ||ٯ>=ڗ){double ۇ=ڈ.CalculateShipMass().PhysicalMass;Ϊ=ۇ>0&&ۇ<double.
+PositiveInfinity?ۇ:0;ڗ=ۃ(ٯ,Ǳ,5);ڜ=Ü;}return Ϊ;}}void ۉ(){if(ڞ)return;var ۈ=ڈ.GetShipVelocities();ڣ=ڢ=ۈ.LinearVelocity;ڤ=ۈ.
+AngularVelocity;ڞ=Ü;}public Vector3D Ν{get{ۉ();return ڢ;}}public Vector3D ι{get{ۉ();return ڤ;}}public Vector3D ˠ{get{if(!ڟ){ˡ=ڈ.
+GetNaturalGravity();ڟ=Ü;}return ˡ;}}List<ډ>ی{get{if(!ڝ)ۊ();else if(ٯ>=ژ)ۋ();return ڊ;}}void ۊ(){var ۍ=ɰ(ڈ);ێ();for(int ɲ=0;ɲ<ȩ(ڊ);ɲ++)ۏ(ڊ
+[ɲ],ۍ);ژ=ۃ(ٯ,ڙ,9);ڕ=0;ڝ=Ü;if(ڒ==1){ڒ=2;ړ=0;}ڠ=ǖ;ښ=ڛ=0;}void ۋ(){if(ږ==ٯ||ȩ(ڊ)==0)return;ږ=ٯ;if(ڕ<0||ڕ>=ȩ(ڊ))ڕ=0;ډ ۂ=ڊ[ڕ++
+];ې(ۂ);ۏ(ۂ,ɰ(ڈ));ڠ=ǖ;ښ=ڛ=0;ژ=ٯ+1;}void ې(ډ ۂ){if(ۂ.ڮ>=0){ڎ[ۂ.ڮ/2].Remove(ۂ);if(ۂ.ڱ)ڏ[ۂ.ڮ]-=ۂ.ڪ;}else ڋ.Remove(ۂ);ڌ.Remove
+(ۂ);}void ێ(){for(int ɲ=0;ɲ<3;ɲ++)ڎ[ɲ].Clear();for(int ɲ=0;ɲ<6;ɲ++)ڏ[ɲ]=0;ڋ.Clear();ڌ.Clear();}void ۏ(ډ ۂ,IMyCubeGrid ۍ){
+var ԣ=ۂ.ڨ;var ۑ=ԣ!=Ȥ&&ԣ.IsFunctional;if(ۑ!=ۂ.ڱ)ۂ.ڳ=ǖ;ۂ.ڱ=ۑ;if(!ۑ){ۂ.ڪ=ۂ.ګ=0;if(ԣ!=Ȥ)ے(ڌ,ۂ);return;}ۂ.ڪ=ԣ.MaxEffectiveThrust
+;var ۓ=ԣ.MaxThrust;if(ۂ.ګ!=ۓ)ۂ.ڳ=ǖ;ۂ.ګ=ۓ;var ە=ɰ(ԣ);if(!ۂ.ڲ||ە!=ۍ||ۂ.ڵ!=ە||ۂ.ڶ!=ۍ){ۂ.ک=Vector3D.TransformNormal(ԣ.
+WorldMatrix.Forward,ڧ);ۂ.ڵ=ە;ۂ.ڶ=ۍ;ۂ.ڲ=Ü;}ۂ.ڮ=ە==ۍ?ۥ(ۂ.ک):Ĵ;if(ۂ.ڮ<0)ے(ڋ,ۂ);else{ے(ڎ[ۂ.ڮ/2],ۂ);ڏ[ۂ.ڮ]+=ۂ.ڪ;}}static void ے(List<ډ>ۦ
+,ډ ۂ){int ϖ=ȩ(ۦ);while(ϖ>0&&ۦ[ϖ-1].ڭ>ۂ.ڭ)ϖ--;ۦ.Insert(ϖ,ۂ);}static int ۥ(Vector3D ɀ){const double ˆ=1e-6;if(ζ(ζ(ɀ.X)-1)<ˆ
+&&ζ(ɀ.Y)<ˆ&&ζ(ɀ.Z)<ˆ)return ɀ.X>0?0:1;if(ζ(ζ(ɀ.Y)-1)<ˆ&&ζ(ɀ.X)<ˆ&&ζ(ɀ.Z)<ˆ)return ɀ.Y>0?2:3;if(ζ(ζ(ɀ.Z)-1)<ˆ&&ζ(ɀ.X)<ˆ&&ζ(
+ɀ.Y)<ˆ)return ɀ.Z>0?4:5;return Ĵ;}static double ۺ(Vector3D ɀ,int ۮ){var ۯ=ۮ<2?ɀ.X:ۮ<4?ɀ.Y:ɀ.Z;return(ۮ&1)==0?ۯ:-ۯ;}public
+void Ӓ(){ہ();ێ();ڒ=1;ړ=0;ڔ=Ĵ;}public void ӓ(){ڜ=ǖ;ڒ=3;ړ=0;ڔ=Ĵ;}public bool Ӕ(int ۻ,bool Ӑ){if(ڒ==0)return ǖ;if(ڒ==4)return ڔ
+!=ٯ;if(ڔ==ٯ)return ǖ;ڔ=ٯ;if(ڒ==1){var ە=ɰ(ڈ);for(int ۼ=0;ۼ<ۻ&&ړ<ȩ(ڊ);ۼ++)ۏ(ڊ[ړ++],ە);if(ړ==ȩ(ڊ)){ڒ=2;ړ=0;}return ǖ;}if(ڒ==
+2){for(int ۼ=0;ۼ<ۻ&&ړ<ȩ(ë);ۼ++){ڍ ۂ=ë[ړ++];if(ۂ.ڨ!=Ȥ)ۿ(ۂ,ï,ï);}if(ړ==ȩ(ë))ڒ=3;return ǖ;}if(!Ӑ)return ǖ;ڜ=ǖ;var ܐ=Τ;ڗ=ٯ+Ǳ;
+ژ=ٯ+ڙ;ڕ=0;ڝ=Ü;ڒ=4;return ǖ;}public double Φ(Vector3D ܒ){if(!ܒ.IsValid()||ܒ.LengthSquared()<ʥ)return 0;var ܓ=ی;if(ڠ&&ڥ==ܒ)
+return ڡ;for(int ɲ=0;ɲ<ښ;ɲ++){if(ڦ[ɲ]!=ܒ)continue;ڠ=Ü;ڥ=ܒ;ڡ=ڑ[ɲ];return ڡ;}var ܔ=Vector3D.TransformNormal(ː(ܒ),ڧ);double ʢ=0;
+for(int ɲ=0;ɲ<6;ɲ++)ʢ+=ڏ[ɲ]*ʏ(0,ۺ(ܔ,ɲ));for(int ɲ=0;ɲ<ȩ(ڋ);ɲ++){ډ ۂ=ڋ[ɲ];var ܕ=Ρ(ۂ.ک,ܔ);if(ۂ.ڱ&&ܕ>0)ʢ+=ۂ.ڪ*ܕ;}ڦ[ڛ]=ܒ;ڑ[ڛ]=ʢ
+;ڛ++;if(ڛ==ڐ)ڛ=0;if(ښ<ڐ)ښ++;ڠ=Ü;ڥ=ܒ;ڡ=ʢ;return ʢ;}public void ܖ(){for(int ɲ=0;ɲ<ȩ(ڊ);ɲ++){ډ ۂ=ڊ[ɲ];ۂ.ڳ=ǖ;if(ۂ.ڨ!=Ȥ&&ۂ.ڨ.
+ThrustOverride!=0)ۂ.ڨ.ThrustOverride=0;}}public void ܞ(Vector3D Ϋ,float ܗ){var ܓ=ی;if(ȩ(ڋ)!=0){for(int ɲ=0;ɲ<ȩ(ܓ);ɲ++){ډ ۂ=ܓ[ɲ];if(ۂ.ڨ
+==Ȥ||!ۂ.ڨ.IsFunctional){ۂ.ڳ=ǖ;continue;}var ܘ=(float)Ρ(ۂ.ک,Ϋ);if(!ۂ.ڱ||ۂ.ڪ<=0||ۂ.ګ<=0||ܘ<=0)ܙ(ۂ,ǖ,ܗ);else{var ܚ=MathHelper
+.Clamp(ܘ/ۂ.ڪ,ܗ/ۂ.ګ,1);ܙ(ۂ,Ü,ܚ);Ϋ-=ۂ.ک*ܚ*ۂ.ڪ;}}return;}for(int ۮ=0;ۮ<3;ۮ++){var ܛ=ۺ(Ϋ,ۮ*2);var ܜ=ڎ[ۮ];for(int ɲ=0;ɲ<ȩ(ܜ);ɲ
+++){ډ ۂ=ܜ[ɲ];int ܝ=(ۂ.ڮ&1)==0?1:Ĵ;var ܘ=(float)(ܛ*ܝ);if(ܘ<=0||ۂ.ڪ<=0||ۂ.ګ<=0)ܙ(ۂ,ǖ,ܗ);else{if(!ۂ.ڨ.IsFunctional){ۂ.ڳ=ǖ;
+continue;}var ܚ=MathHelper.Clamp(ܘ/ۂ.ڪ,ܗ/ۂ.ګ,1);ܙ(ۂ,Ü,ܚ);ܛ-=ܝ*(double)ܚ*ۂ.ڪ;}}}for(int ɲ=0;ɲ<ȩ(ڌ);ɲ++){ډ ۂ=ڌ[ɲ];if(ۂ.ڨ.
+IsFunctional)ܙ(ۂ,ǖ,ܗ);}}void ܙ(ډ ۂ,bool ܟ,float ɀ){var ܠ=!ۂ.ڳ||ٯ>=ۂ.ڰ||(ܟ!=ۂ.ڴ&&ۂ.ڬ!=0);if(ܠ){ۂ.ڬ=ܟ?ۂ.ڨ.ThrustOverridePercentage:ۂ.ڨ
+.ThrustOverride;ۂ.ڴ=ܟ;ۂ.ڳ=Ü;ۂ.ڰ=ۃ(ٯ,ǁ,ۂ.گ);}var ܡ=ܟ?(ɀ==0?ۂ.ڬ!=0:Math.Abs(ۂ.ڬ-ɀ)>Math.Min(0.001f,ɀ*0.01f)):ۂ.ڬ!=ɀ;if(!ܡ)
+return;if(ܟ)ۂ.ڨ.ThrustOverridePercentage=ɀ;else ۂ.ڨ.ThrustOverride=ɀ;ۂ.ڬ=ɀ;}public void ܢ(){for(int ɲ=0;ɲ<ȩ(ë);ɲ++){ڍ ۂ=ë[ɲ];ۂ
+.ڳ=ǖ;if(ۂ.ڨ!=Ȥ&&ۂ.ڨ.GyroOverride)ۂ.ڨ.GyroOverride=ǖ;}}public void ܧ(ڍ ۂ,Vector3D λ){var ԣ=ۂ.ڨ;var ܣ=!ۂ.ڳ;var Ӈ=ԣ.
+GyroOverride;if(!Ӈ)ԣ.GyroOverride=Ü;if(ܣ||!Ӈ||ٯ>=ۂ.ڸ){ۂ.ڹ=ԣ.Pitch;ۂ.ں=ԣ.Yaw;ۂ.ڻ=ԣ.Roll;ۂ.ڸ=ۃ(ٯ,Ƌ,ۂ.گ);}ۂ.ڳ=Ü;float ܤ=(float)λ.X,ܥ=(
+float)λ.Y,ܦ=(float)λ.Z;if(ۂ.ڹ!=ܤ){ԣ.Pitch=ܤ;ۂ.ڹ=ܤ;}if(ۂ.ں!=ܥ){ԣ.Yaw=ܥ;ۂ.ں=ܥ;}if(ۂ.ڻ!=ܦ){ԣ.Roll=ܦ;ۂ.ڻ=ܦ;}}public List<ڍ>ܨ=>ë;
+public Vector3D ۿ(ڍ ۂ,Vector3D ܩ,Vector3D ܪ){var ԣ=ۂ.ڨ;var ە=ɰ(ԣ);var ۍ=ɰ(ڈ);if(ە!=ۍ){ۂ.ڲ=ǖ;return Vector3D.TransformNormal(ܩ,
+MatrixD.Transpose(ԣ.WorldMatrix));}if(!ۂ.ڲ||ۂ.ڵ!=ە||ۂ.ڶ!=ۍ){ۂ.ڷ=ʳ*MatrixD.Transpose(ԣ.WorldMatrix);ۂ.ڵ=ە;ۂ.ڶ=ۍ;ۂ.ڲ=Ü;}return
+Vector3D.TransformNormal(ܪ,ۂ.ڷ);}}bool ܫ;const string ܬ="EMMA-STORAGE-1\n";string ܭ=Ä,ܮ=Ä,ܯ=Ä,ݍ=Ä;void ݐ(bool Ӈ){if(ܫ==Ӈ)return;
+ܫ=Ӈ;ݎ();ݏ(Ü);}string ݔ(string ݑ,string ϕ,string ݒ,string ݓ){ݑ=ݑ??Ä;ϕ=ϕ??Ä;ݒ=ݒ??Ä;ݓ=ݓ??Ä;return ܬ+(ܫ?"1\n":"0\n")+ȴ(ݑ).
+ToString(ҟ)+"\n"+ݑ+ȴ(ϕ).ToString(ҟ)+"\n"+ϕ+ȴ(ݒ).ToString(ҟ)+"\n"+ݒ+ȴ(ݓ).ToString(ҟ)+"\n"+ݓ;}bool ݗ(string ݕ,ref int ϖ,out string
+ݖ){ݖ=Ä;int Ā=ݕ.IndexOf(ɑ,ϖ),Ӻ;if(Ā<0||!int.TryParse(ə(ݕ,ϖ,Ā-ϖ),System.Globalization.NumberStyles.None,ҟ,out Ӻ)||Ӻ<0||Ӻ>ȴ(
+ݕ)-Ā-1)return ǖ;ϖ=Ā+1;ݖ=ə(ݕ,ϖ,Ӻ);ϖ+=Ӻ;return Ü;}bool ݘ(){var ݕ=Storage??Ä;if(!Ƚ(ݕ,ܬ,Ⱦ))return ǖ;int ϖ=ȴ(ܬ);if(ϖ+2>ȴ(ݕ)||ݕ
+[ϖ+1]!=ɑ||ݕ[ϖ]!='0'&&ݕ[ϖ]!='1')return ǖ;var Ӈ=ݕ[ϖ]=='1';ϖ+=2;string ݑ,ϕ,ݒ,ݓ;if(!ݗ(ݕ,ref ϖ,out ݑ)||!ݗ(ݕ,ref ϖ,out ϕ)||!ݗ(ݕ
+,ref ϖ,out ݒ)||!ݗ(ݕ,ref ϖ,out ݓ)||ϖ!=ȴ(ݕ)||Ѕ(ݑ))return ǖ;ܭ=ݑ;ܮ=ϕ;ܯ=ݒ;ݍ=ݓ;ܫ=Ӈ;return Ü;}struct ݝ{public int ݙ;public long
+ݚ;public double ݛ;public Vector3D ݜ;public string ժ;}const int ݞ=8;int[]ݟ={0,3,4,5,6,7,8,9,Ǳ,11,21,24,25,26,41,27,28,29,Ǆ
+,31,32,33,34,35,36,37,38,39,40,42,43,45,46,47,54,58,59,Ƌ,61,62,68,70,71,72,73,74,75,78,79,85,83,84,86,87,90,96,98,99,101,
+104,105,106,107,108,109},ݠ={28,29,Ǆ,31,34,35,36,73,74,75},ݡ={Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,0,1,2,
+3,Ĵ,Ĵ,4,5,6,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,7,8,9,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ
+,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ,Ĵ};ݝ[]ݢ=new ݝ[110],ݣ=new ݝ[110];MyIni ݤ=ȕ(),ݥ=ȕ();string[]ݦ=new string[110];string ݧ,ݨ
+;bool ݩ,ݪ;int ݫ,ݬ,ݭ,ݮ,ݯ;long ݰ,ݱ;bool ݲ(int ϖ)=>ϖ>=24&&ϖ<=64||ϖ>=70&&ϖ<=75;void ݳ(int ϖ,long ɀ){ݢ[ϖ].ݙ=0;ݢ[ϖ].ݚ=ɀ;}void ݴ
+(int ϖ,double ɀ){ݢ[ϖ].ݙ=1;ݢ[ϖ].ݛ=ɀ;}void ݵ(int ϖ,Vector3D ɀ,bool ʦ){ݢ[ϖ].ݙ=ʦ?3:2;ݢ[ϖ].ݜ=ɀ;}void ݶ(int ϖ,string ɀ){ݢ[ϖ].ݙ=
+4;ݢ[ϖ].ժ=ɀ;}void ݷ(int ϖ,bool ɀ){ݢ[ϖ].ݙ=5;ݢ[ϖ].ݚ=ɀ?1:0;}void ݼ(MyIni ݸ,string ݹ,long ݺ)=>ݸ.Set(ݹ,ݻ,ݺ);void ށ(){if(ݩ)
+return;var ݽ=ݪ;ݪ=Ü;ݤ.Clear();ݥ.Clear();ݾ();for(int ɲ=0;ɲ<ȴ(ݿ);ɲ++)ހ(ɲ);ݼ(ݤ,Ȓ,ݰ);ݤ.ToString();ݥ.ToString();ݤ.Clear();ݪ=ݽ;}void
+ݏ(bool ނ){if(Ѕ(ܭ))ނ=Ü;if(ݩ){if(!ނ||ݪ)return;ݎ();}if(!ނ&&!ǰ)return;ݾ(ނ);ݤ.Clear();ݥ.Clear();ݧ=null;ݨ=null;ݮ=0;ݯ=0;ݪ=ނ;ݫ=0;
+ݬ=ƿ;ݭ=ƿ;ݱ=ݰ+(ނ?1:0);ݩ=Ü;if(ނ){ǯ=ǖ;Ȋ=ރ;}ǰ=ǖ;}void ݎ(){if(!ݩ)return;if(ݪ)ǯ=Ü;ǰ=Ü;ݩ=ǖ;}bool މ(out MyIni ݸ){ݸ=ȕ();var ބ=ݘ();
+if(!ބ&&Ƚ((Storage??Ä),ܬ,Ⱦ)){ȧ(B(128));return ǖ;}var ކ=ބ?null:ޅ();var ݕ=ބ?ܭ:ކ==Ȥ?Ä:ކ.CustomData??Ä;if(Ѕ(ݕ))return ǖ;
+MyIniParseResult Ɍ;if(!ݸ.TryParse(ݕ,out Ɍ)){ȧ(B(129)+Ɍ.ToString());return ǖ;}var ϕ=ބ?ܮ:Ȑ==Ȥ?Ä:Ȑ.CustomData??Ä;long ݺ;if(!long.TryParse(އ
+(ݸ,Ȓ,ݻ,ђ),out ݺ)||!ވ(ݸ,ϕ,ݺ)){ȧ(B(130));return ǖ;}ܭ=ݕ;ܮ=ϕ;ܯ=Ä;return Ü;}bool ފ(){Ȗ.Clear();Ȋ=ރ;var ބ=Ƚ((Storage??Ä),ܬ,Ⱦ);
+if(ބ&&!ݘ())return ǖ;var ݕ=ބ?ݍ:Storage??Ä;if(Ѕ(ݕ))return ǖ;MyIniParseResult Ɍ;if(!Ȗ.TryParse(ݕ,out Ɍ))return ǖ;long ݺ;if(!
+long.TryParse(އ(Ȗ,Ȕ,ݻ,ђ),out ݺ)||ݺ!=ݰ)return ǖ;return Ü;}string ތ(MyIni ݸ,string ɚ,string ދ){if(Ǯ){string ݓ;if(Ȗ.Get(Ȕ,ɚ).
+TryGetString(out ݓ))return ݓ;}return އ(ݸ,Ȓ,ɚ,ދ);}bool ގ(MyIni ݸ,string ɚ,bool ދ){var ڄ=ތ(ݸ,ɚ,ދ?դ:ђ);return ڄ==դ||ɕ(ڄ,ލ);}
+IMyTimerBlock ޅ(){if(ȏ!=Ȥ&&ɕ(ɬ(ȏ),ޏ))return ȏ;foreach(var ޑ in ސ()){if(ɕ(ɬ(ޑ),ޏ)){ȏ=ޑ;return ȏ;}}ȏ=null;return null;}void ޒ(){ȍ.Clear
+();ɮ.GetBlocksOfType(ȍ,Ы=>ʪ(ɰ(Ы))==ʪ(ɰ(Me)));}void ޔ(){Ȏ=null;ȏ=null;Ȑ=null;for(int ɲ=0;ɲ<ȩ(ȍ);ɲ++){var ކ=ȍ[ɲ];if(ކ==Ȥ||Ѕ
+(ɬ(ކ)))continue;if(Ȏ==Ȥ&&ɬ(ކ).IndexOf(P,ɇ)>=0)Ȏ=ކ;if(ȏ==Ȥ&&ɕ(ɬ(ކ),ޏ))ȏ=ކ;else if(Ȑ==Ȥ&&ɕ(ɬ(ކ),ޓ))Ȑ=ކ;}}List<IMyTimerBlock
+>ސ()=>ȍ;string[]ޖ={B(131),B(132),ޕ,B(133),B(134),B(135),B(136),B(137),B(138),B(139)};Vector3D[]ޗ=new Vector3D[Ǳ];bool[]ޘ=
+new bool[Ǳ];void ޙ(MyIni ݸ){long.TryParse(އ(ݸ,Ȓ,ݻ,ђ),out ݰ);for(int ɲ=0;ɲ<ȴ(ޖ);ɲ++)ޘ[ɲ]=Ҟ(އ(ݸ,Ȓ,ޖ[ɲ]),out ޗ[ɲ]);}void ϔ()=>
+ǰ=Ü;long ޛ(long ޚ,long ɀ){unchecked{return(ޚ^ɀ)*1099511628211L;}}long ޝ(double ɀ,double ޜ)=>(long)Math.Round(ɀ/ʏ(0.000001
+,ޜ));bool ޟ(){var ޞ=1469598103934665603L;ޞ=ޛ(ޞ,ß?1:0);ޞ=ޛ(ޞ,Þ?1:0);ޞ=ޛ(ޞ,ޝ(ð.X,ά));ޞ=ޛ(ޞ,ޝ(ð.Y,ά));ޞ=ޛ(ޞ,ޝ(ð.Z,ά));ޞ=ޛ(ޞ,
+ă?1:0);ޞ=ޛ(ޞ,(int)Ă);ޞ=ޛ(ޞ,Ą?1:0);ޞ=ޛ(ޞ,Ĭ);ޞ=ޛ(ޞ,ĵ);ޞ=ޛ(ޞ,ĉ?1:0);ޞ=ޛ(ޞ,Ċ?1:0);ޞ=ޛ(ޞ,Č?1:0);ޞ=ޛ(ޞ,č?1:0);ޞ=ޛ(ޞ,Ĳ);ޞ=ޛ(ޞ,Å
+==Ȥ?0:Å.GetHashCode());ޞ=ޛ(ޞ,ď?1:0);ޞ=ޛ(ޞ,Ņ?1:0);ޞ=ޛ(ޞ,Đ?1:0);ޞ=ޛ(ޞ,đ?1:0);ޞ=ޛ(ޞ,Ē?1:0);ޞ=ޛ(ޞ,Ō);ޞ=ޛ(ޞ,(int)Ŝ);ޞ=ޛ(ޞ,Ť);ޞ=
+ޛ(ޞ,(int)ŵ);ޞ=ޛ(ޞ,Ƃ?1:0);ޞ=ޛ(ޞ,Ƈ);ޞ=ޛ(ޞ,Ɖ/Ƌ);ޞ=ޛ(ޞ,ƃ?1:0);ޞ=ޛ(ޞ,(int)ƫ);ޞ=ޛ(ޞ,Ǒ?1:0);ޞ=ޛ(ޞ,Ж?1:0);ޞ=ޛ(ޞ,Ҫ?1:0);ޞ=ޛ(ޞ,ʫ);ޞ
+=ޛ(ޞ,Ճ);ޞ=ޛ(ޞ,ƽ/Ƌ);ޞ=ޛ(ޞ,ƾ);ޞ=ޛ(ޞ,ǧ?1:0);if(ޞ==Ȋ)return ǖ;Ȋ=ޞ;return Ü;}bool ޠ()=>ß||Þ||ă||Ą||ĉ||Ċ||ǥ||ď||Ŝ!=ś.Ŀ||ŵ!=Ŵ.Ŀ
+||ƃ||ƫ!=ƪ.Ŀ||ǧ||Ǿ>0||ĳ>0||Ǒ||Ж;void ޥ(){var ޡ=ĉ||Ą||ď||Ŝ!=ś.Ŀ;if(!ޡ||ȩ(ļ)>0)return;List<string>ޢ;string ޣ;if(ޤ(out ޢ,out ޣ
+)){ļ=ޢ;if(Ĳ<0)Ĳ=0;if(Ĳ>ȩ(ļ))Ĳ=ȩ(ļ);}else{ß=ǖ;Þ=ǖ;ă=ǖ;ĉ=ǖ;Ą=ǖ;ď=ǖ;Đ=ǖ;đ=ǖ;Ŝ=ś.Ŀ;Ĳ=0;Ϧ(ǖ);ȯ();ȧ(B(140));}}void ޱ(){if(!Ą)
+return;if(ą){var ϰ=Vector3D.Cross(Ę,ė);if(ϰ.LengthSquared()>ʥ){ϰ=ː(ϰ);ę=ϰ;ث(ĕ,Ė,ė,ϰ,Ĥ,ĥ);}}else if(ĭ<=0&&ȩ(ī)>0)ĭ=ȩ(ī);if(ĭ<=0
+){Ą=ǖ;Ĭ=0;return;}if(Ĭ<0)Ĭ=0;if(Ĭ>=ĭ)Ĭ=ĭ-1;if(ĵ>=0&&ȩ(ļ)==0){List<string>ޢ;string ޣ;if(ޤ(out ޢ,out ޣ))ļ=ޢ;}if(ȩ(ĸ)==0&&ȩ(
+ĺ)==0&&ĵ>=0)ا();ب();ē=ą?خ(Ĭ):ī[Ĭ];}void ߊ(){if(ƫ!=ƪ.Ŀ&&!Ҭ())ß=ǖ;}void ߕ(){if(ȩ(ļ)==0)return;if(ď&&!Đ){int ߋ=Ō;int ߌ=ō;int
+ߍ=Ŏ;ќ();if(д())return;Ō=ʄ(0,ɷ(ߋ,ȩ(ŕ)));if(!đ)ѯ(ŕ,Ō);ō=ʄ(0,ߌ);Ŏ=ߍ>0?ߍ:ȩ(ļ);}if(Ŝ!=ś.Ř&&Ŝ!=ś.ř&&Ŝ!=ś.Ś)return;int ߎ=Ť;var ߏ
+=ď;var ߐ=Đ;var ߑ=đ;int ߒ=Ō;int ߓ=ō;int ߔ=Ŏ;ќ();if(д())return;Ғ();Ť=ʄ(0,ɷ(ߎ,ȩ(ū)));if(Ŝ==ś.Ś)ѯ(ū,Ť);ď=ߏ;Đ=ߐ;đ=ߑ;Ō=ߒ;ō=ߓ;Ŏ=
+ߔ;if(!ď){ŕ.Clear();Ŗ.Clear();}}ߖ ߙ<ߖ>(string Ȼ,bool ߗ=ǖ)where ߖ:class,IMyTerminalBlock{foreach(ߖ ԣ in ʶ<ߖ>(ǖ))if(ɬ(ԣ)==Ȼ)
+return ԣ;if(!ߗ||Ƚ(Ȼ,A(Ä)))return null;ߖ ߘ=null;foreach(ߖ ԣ in ʶ<ߖ>(Ü))if(ɬ(ԣ)==Ȼ){if(ߘ!=Ȥ)return null;ߘ=ԣ;}return ߘ;}ߖ ߙ<ߖ>(
+bool ߗ=ǖ)where ߖ:class,IMyTerminalBlock{var ߚ=ʶ<ߖ>(ߗ);return ߚ.FirstOrDefault();}List<ߖ>ʶ<ߖ>(bool ߗ=ǖ)where ߖ:class,
+IMyTerminalBlock{var ߚ=ì<ߖ>();if(ߗ)ɮ.GetBlocksOfType(ߚ);else ɮ.GetBlocksOfType(ߚ,Ы=>ʪ(ɰ(Ы))==ʪ(ɰ(Me)));return ߚ;}const double ߛ=Ǳ,ߜ=0,ߝ=
+5,ߞ=1000,ߟ=0.003,ߠ=0.002,ߡ=0.12,ߢ=0.35;class ê{æ Ա;public ê(æ Ա,UpdateFrequency O,List<IMyGyro>ë){if(Ա==Ȥ)throw ɭ(B(141))
+;this.Ա=Ա;double ߣ=1;if(O==UpdateFrequency.Update10)ߣ=Ǳ;else if(O==UpdateFrequency.Update100)ߣ=ǔ;var Ə=(H/Ƌ)*ߣ;ߤ=new ߥ(ߛ/
+ߣ,ߜ/ߣ,ߝ/ߣ,-ߞ,ߞ,Ə);Ȯ();}ߥ ߤ;public void Ӗ()=>ߤ.Ȯ();public void Ȯ(){Ա.ܢ();ߤ.Ȯ();}Vector3D ߪ(MatrixD ϗ,Vector3D ˍ,Vector3D ˑ
+){var ߦ=new Vector3D();if(ˍ!=ï){var ߧ=ː(ˍ);var ߨ=ʧ(Ρ(ϗ.Forward,ߧ),Ĵ,1);if(ߨ<-0.9995){ߦ.Y=Math.PI;}else{ߦ.X=ߩ(ϗ.Forward,ߧ,
+ϗ.Right,ϗ.Up,ǖ);ߦ.Y=ߩ(ϗ.Forward,ߧ,ϗ.Up,ϗ.Right,Ü);}}if(ˑ!=ï){ߦ.Z=ߩ(ϗ.Up,ˑ,ϗ.Forward,ϗ.Right,Ü);}if(ζ(ߦ.X)<ʥ)ߦ.X=0;if(ζ(ߦ.
+Y)<ʥ)ߦ.Y=0;if(ζ(ߦ.Z)<ʥ)ߦ.Z=0;return ߦ;}public void Ͱ(MatrixD ϗ,Vector3D ˍ,Vector3D ˑ){var ߦ=-ߪ(ϗ,ˍ,ˑ);var ߵ=new Vector3D(
+ߤ.ߴ(ߦ));ߺ(ߦ,ref ߵ);ࠀ(ϗ,ߵ);}void ߺ(Vector3D ߦ,ref Vector3D ߵ){if(ζ(ߦ.X)<ߟ)ߵ.X=0;if(ζ(ߦ.Y)<ߟ)ߵ.Y=0;if(ζ(ߦ.Z)<ߟ)ߵ.Z=0;var ࠁ=
+ߦ.Length();if(ࠁ<ߡ){var ڄ=ʧ(ࠁ/ߡ,Ί,H);ߵ*=ڄ;}if(ζ(ߵ.X)<ߠ)ߵ.X=0;if(ζ(ߵ.Y)<ߠ)ߵ.Y=0;if(ζ(ߵ.Z)<ߠ)ߵ.Z=0;ߵ.X=ʧ(ߵ.X,-ߢ,ߢ);ߵ.Y=ʧ(ߵ.Y
+,-ߢ,ߢ);ߵ.Z=ʧ(ߵ.Z,-ߢ,ߢ);}void ࠀ(MatrixD ϗ,Vector3D ࠂ){var ܩ=Vector3D.TransformNormal(ࠂ,ϗ);var ܪ=Vector3D.TransformNormal(ܩ
+,Ա.ڧ);foreach(var ۂ in Ա.ܨ){var Գ=ۂ.ڨ;if(Գ==Ȥ)continue;var ࠃ=Ա.ۿ(ۂ,ܩ,ܪ);if(!ࠃ.IsValid())throw ɭ(B(142)+ࠃ.ToString());Ա.ܧ(
+ۂ,ࠃ);}}static double ࠆ(Vector3D ɀ,Vector3D ࠄ){var ࠅ=Ρ(ɀ,ࠄ);if(ӿ(ࠅ))return 0;return ࠅ;}static double ߩ(Vector3D ࠇ,Vector3D
+ࠈ,Vector3D ࠉ,Vector3D ࠊ,bool ࠋ){var ࠍ=ࠌ(ࠈ,ࠉ);if(ࠍ.LengthSquared()<1e-12)return 0;ࠍ=ː(ࠍ);var ܕ=ʧ(Ρ(ࠇ,ࠍ),Ĵ,1);var ࠎ=Math.
+Acos(ܕ);var ࠏ=ࠆ(ࠍ,ࠊ);if((ࠋ&&ࠏ>0)||(!ࠋ&&ࠏ<0))ࠎ*=Ĵ;return ࠎ;}static Vector3D ࠐ(Vector3D ɀ,Vector3D ࠄ)=>ࠆ(ɀ,ࠄ)*ࠄ;static
+Vector3D ࠌ(Vector3D ɀ,Vector3D ࠄ)=>ɀ-ࠐ(ɀ,ࠄ);}class ࡋ{double ࠑ,ࠒ,ࠓ,ࠔ,ࠕ,ࠚ,ࠤ,ࠨ,ࡀ,ࡁ;bool ࡂ=Ü,ࡃ;double ࡄ{get;set;}public ࡋ(double ࡅ,
+double ࡆ,double ࡇ,double ࡈ,double ࡉ,double ࡊ){ࠑ=ࡅ;ࠒ=ࡆ;ࠓ=ࡇ;ࠕ=ࡈ;ࠚ=ࡉ;ࠤ=ࡊ;ࠨ=1/ࠤ;ࡃ=ǖ;}public ࡋ(double ࡅ,double ࡆ,double ࡇ,double ࡌ,
+double ࡊ){ࠑ=ࡅ;ࠒ=ࡆ;ࠓ=ࡇ;ࠤ=ࡊ;ࠨ=1/ࠤ;ࠔ=ࡌ;ࡃ=Ü;}public double ߴ(double ߦ){var ࡍ=(ߦ-ࡁ)*ࠨ;if(ࡂ){ࡍ=0;ࡂ=ǖ;}if(!ࡃ){ࡀ+=ߦ*ࠤ;if(ࡀ>ࠚ)ࡀ=ࠚ;else
+if(ࡀ<ࠕ)ࡀ=ࠕ;}else{ࡀ=ࡀ*(H-ࠔ)+ߦ*ࠤ;}ࡁ=ߦ;this.ࡄ=ࠑ*ߦ+ࠒ*ࡀ+ࠓ*ࡍ;return this.ࡄ;}public void Ȯ(){ࡀ=0;ࡁ=0;ࡂ=Ü;}}class ߥ{ࡋ ࡎ,ࡏ,ࡐ;public
+ߥ(double ࡅ,double ࡆ,double ࡇ,double ࡈ,double ࡉ,double ࡊ){ࡎ=new ࡋ(ࡅ,ࡆ,ࡇ,ࡈ,ࡉ,ࡊ);ࡏ=new ࡋ(ࡅ,ࡆ,ࡇ,ࡈ,ࡉ,ࡊ);ࡐ=new ࡋ(ࡅ,ࡆ,ࡇ,ࡈ,ࡉ,ࡊ);}
+public ߥ(double ࡅ,double ࡆ,double ࡇ,double ࡌ,double ࡊ){ࡎ=new ࡋ(ࡅ,ࡆ,ࡇ,ࡌ,ࡊ);ࡏ=new ࡋ(ࡅ,ࡆ,ࡇ,ࡌ,ࡊ);ࡐ=new ࡋ(ࡅ,ࡆ,ࡇ,ࡌ,ࡊ);}public
+Vector3D ߴ(Vector3D ߦ)=>new Vector3D(ࡎ.ߴ(ߦ.X),ࡏ.ߴ(ߦ.Y),ࡐ.ߴ(ߦ.Z));public void Ȯ(){ࡎ.Ȯ();ࡏ.Ȯ();ࡐ.Ȯ();}}const double ࡑ=3,ࡒ=2,ࡓ=5,ࡔ=
+Ί;const float ࡕ=1.0000001f;class è{æ Ա;ߥ ࡖ;public void Ӗ()=>ࡖ.Ȯ();public void Ȯ()=>Ա.ܖ();public è(æ Ա,UpdateFrequency O,
+List<IMyThrust>ڊ){if(Ա==Ȥ)throw ɭ(B(143));double ߣ=1;if(O==UpdateFrequency.Update10)ߣ=Ǳ;else if(O==UpdateFrequency.Update100
+)ߣ=ǔ;var Ə=(H/Ƌ)*ߣ;ࡖ=new ߥ(ࡑ/ߣ,ࡒ/ߣ,ࡓ/ߣ,ࡔ/ߣ,Ə);this.Ա=Ա;Ȯ();}public Vector3D Ύ(Vector3D ٴ,Vector3D ð,Vector3D ࡗ,double D=
+double.PositiveInfinity)=>ࡘ(ࡗ+ࢠ(-ࡖ.ߴ(ٴ-ð),D));public Vector3D ͷ(Vector3D ٴ,Vector3D ð,Vector3D ࡗ,double D,Vector3D ࢢ,double ࢣ=
+Ί,double ࢤ=0){var ࢥ=ࡗ+ࢠ(-ࡖ.ߴ(ٴ-ð),D);var ࢦ=Ρ(ࢥ,ࢢ);var ࢧ=ࢥ-ࢦ*ࢢ;ࢧ=ࢠ(ࢧ,D);var ࢨ=ͱ(D,ʏ(D*ࢣ,ࢤ));ࢦ=ʧ(ࢦ,-ࢨ,ࢨ);return ࡘ(ࢧ+ࢦ*ࢢ);}
+Vector3D ࢠ(Vector3D پ,double ࢩ){var ࢪ=پ.LengthSquared();if(ࢪ>ࢩ*ࢩ)پ=(پ/Math.Sqrt(ࢪ))*ࢩ;return پ;}Vector3D ࡘ(Vector3D ࡗ){var ࢫ=Ա.Ν
+;var ࢬ=ࢫ-ࡗ;if(Vector3D.IsZero(ࢬ))return ï;var ˡ=Ա.ˠ;return 2*ࢬ+ˡ;}public void ͻ(Vector3D Ό)=>ͻ(Ό,double.PositiveInfinity)
+;public void ͻ(Vector3D Ό,double ऄ){var Ϊ=Ա.Τ;if(Ϊ<=0){Ա.ܖ();return;}var é=Vector3D.TransformNormal(Ό*Ϊ,Ա.ڧ);var अ=é.
+Length();if(अ>ऄ&&अ>0)é*=ऄ/अ;Ա.ܞ(é,ࡕ);}}bool ן(string ɔ,out Vector3D љ,out Vector3D ˍ,out Vector3D ˑ){љ=ˍ=ˑ=ï;var ɯ=ξ(ɔ);return
+ȴ(ɯ)==4&&ɯ[0]=="A"&&Ҟ(ɯ[1],out љ)&&Ҟ(ɯ[2],out ˍ)&&Ҟ(ɯ[3],out ˑ);}bool Ϗ(string ɔ,Vector3D आ,out Vector3D љ,out Vector3D ˍ
+,out Vector3D ˑ){int इ;return ई(ɔ,out љ,out ˍ,out ˑ,out इ);}bool ई(string ɔ,out Vector3D љ,out Vector3D ˍ,out Vector3D ˑ,
+out int इ){љ=ˍ=ˑ=ï;इ=0;var ɯ=ξ(ɔ);return ȴ(ɯ)==5&&ɯ[0]=="N"&&Ҟ(ɯ[1],out љ)&&Ҟ(ɯ[2],out ˍ)&&Ҟ(ɯ[3],out ˑ)&&int.TryParse(ɯ[4]
+,out इ)&&इ>=0&&इ<=3;}bool ύ(string λ,out Vector3D љ,out Vector3D ˍ,out Vector3D ˑ){int इ;if(!ई(λ,out љ,out ˍ,out ˑ,out इ)
+)return ǖ;var Ұ=љ-ź;if((इ&1)!=0&&Ұ.LengthSquared()>ʥ)ˍ=ː(Ұ);if((इ&2)!=0){var ˡ=ç.ˠ;ˑ=ˡ.LengthSquared()>ʥ?ː(-ˡ):Ɯ.Up;}
+return Ü;}bool ʟ(string ɔ)=>ɔ!=Ȥ&&Ƚ(ɔ,Щ,Ⱦ);bool Ю(string ɔ,Vector3D आ,out Vector3D Ъ,out Vector3D Ы,out Vector3D ˑ,out
+Vector3D ˍ,out double Э){Ъ=Ы=ˑ=ˍ=ï;Э=0;var ɯ=ξ(ɔ);int उ;if(ȴ(ɯ)!=7||ɯ[0]!="M"||!Ҟ(ɯ[1],out Ъ)||!Ҟ(ɯ[2],out Ы)||!Ҟ(ɯ[3],out ˑ)||!
+Ҟ(ɯ[4],out ˍ)||!փ(ɯ[5],out Э)||!int.TryParse(ɯ[6],out उ)||उ<0||उ>1)return ǖ;if(उ==1){var ˡ=ç.ˠ;ˑ=ˡ.LengthSquared()>ʥ?ː(-ˡ
+):Ɯ.Up;var ऊ=Ы-Ъ;ऊ-=Ρ(ऊ,ˑ)*ˑ;ˍ=ऊ.LengthSquared()>ʥ?ː(ऊ):Ɯ.Forward;}return Ü;}bool ҙ(string λ,int Ҙ){Vector3D Ъ,Ы,ϋ,ϊ;
+double Э;if(!Ƚ(λ,Ѣ)||!Ю(ɛ(λ,9),ĝ,out Ъ,out Ы,out ϋ,out ϊ,out Э)||Э<=0)return ǖ;қ(Ъ,Ы,ϋ,ϊ,Э,Ҙ);return ă||ß||Į!=0;}string ж(
+Vector3D љ,Vector3D आ,Vector3D ˍ,Vector3D ˑ)=>"N|"+ऋ(љ)+Ƀ+ऋ(ˍ)+Ƀ+ऋ(ˑ)+"|0";string ऋ(Vector3D پ)=>ڃ(پ.X)+ȷ+ڃ(پ.Y)+ȷ+ڃ(پ.Z);bool ئ
+(string ɔ,out double ޞ,out double ऌ,out int ɹ,List<int>ऍ,List<double>ऎ,List<List<ā>>ټ){ޞ=ऌ=0;ɹ=0;ऍ.Clear();ऎ.Clear();ټ.
+Clear();var ɯ=ξ(ɔ);if(ȴ(ɯ)!=7||ɯ[0]!="00;C"||!փ(ɯ[1],out ޞ)||!փ(ɯ[2],out ऌ)||!int.TryParse(ɯ[3],out ɹ)||ޞ<=0||ऌ<=0||ɹ<=0)
+return ǖ;int ۼ;double ɀ;if(ȴ(ɯ[4])>0)foreach(string ڄ in ɯ[4].Split(բ)){if(!int.TryParse(ڄ,out ۼ)||ۼ<0)return ǖ;ऍ.Add(ۼ);}if(ȴ
+(ɯ[5])>0)foreach(string ڄ in ɯ[5].Split(բ)){if(!փ(ڄ,out ɀ)||ɀ<0)return ǖ;ऎ.Add(ɀ);}if(ȩ(ऎ)!=0&&ȩ(ऎ)!=ɹ)return ǖ;string[]ए
+=ɯ[6].Split(';');if(!int.TryParse(ए[0],out ۼ)||(ۼ!=0&&ۼ!=ɹ))return ǖ;for(int ɲ=0;ɲ<ۼ;ɲ++)ټ.Add(ì<ā>());for(int ɲ=1;ɲ<ȴ(ए)
+;ɲ++){string[]ӆ=ए[ɲ].Split(բ);int ऐ;double ÿ,Ā;if(ȴ(ӆ)!=3||!int.TryParse(ӆ[0],out ऐ)||ऐ<0||ऐ>=ȩ(ټ)||!փ(ӆ[1],out ÿ)||!փ(ӆ[
+2],out Ā)||ÿ<0||Ā<=ÿ)return ǖ;ټ[ऐ].Add(new ā(ÿ,Ā));}return Ü;}void औ(string ݑ,string ϕ,string ݒ){ݑ=ऑ(ݑ);var Ϙ=ݔ(ݑ,ϕ,ݒ,Ä);
+Storage=Ϙ;ܭ=ݑ;ܮ=ϕ;ܯ=ݒ;ݍ=Ä;if(ऒ==ओ)ऒ=Ä;}bool क(string ݓ){if(Ѕ(ܭ)){ݏ(Ü);return ǖ;}ݓ=ऑ(ݓ);var Ϙ=ݔ(ܭ,ܮ,ܯ,ݓ);if(!string.Equals(
+Storage,Ϙ,Ⱦ))Storage=Ϙ;ݍ=ݓ;return Ü;}string ޏ=>A(B(144));string ޓ=>A(B(145));const string ʐ=ख,ग="MinerCommander";string घ=>A(B(
+22));bool ङ,च,छ,ज,झ,ञ,ट;long ठ,ड,ढ,ण;string त=Ä,थ=Ä,द=Ä,ऒ=Ä,ओ=Ä,ध=Ä;int ऩ=न;void ब(){var प=ʕ();var ɱ=प&&ƒ.OtherConnector!=
+Ȥ?ʪ(ƒ.OtherConnector):0;if(प!=छ||ɱ!=ड){ठ++;छ=प;ड=ɱ;ज=ǖ;ʻ=ǖ;ǧ=ǖ;Ǿ=0;ढ=0;ǯ=Ü;if(प)ج();फ();}}string भ=Ä;void ঙ(string म,
+string य){if(म==B(146)){if(ȴ(य)==0||l.Ȳ!=य||र==य)return;ƞ.Clear();Ɲ.Clear();ɮ.GetBlocksOfType(ƞ,Ы=>ɰ(Ы)==ɰ(Me)&&ԛ(Ы));ɮ.
+GetBlocksOfType(Ɲ,Ы=>ɰ(Ы)==ɰ(Me)&&ԛ(Ы));ç.ۀ(ƞ,Ɲ);Ԥ();գ();र=य;return;}if(म==B(147)){ऱ(य);फ();return;}if(म==B(148)){ल(य);return;}if(म==ळ)
+{ऴ(य);return;}if(म=="consume"){if(व.श(य))ष();return;}if(म=="endpoint"){MyIni स=ȕ();if(स.TryParse(य))Ք(އ(स,ह,"text"),ऽ(स,ह
+,ॐ));return;}if(म=="callback"){if(Ƚ(य,B(149)))Խ(य);else if(Ƚ(य,B(150)))ԙ(य);else if(Ƚ(य,B(151)))ք(य);else if(Ƚ(य,B(152)))
+թ(य);return;}if(म=="settings"){MyIni ݸ=ȕ();if(ݸ.TryParse(य))क़(ݸ);return;}if(म=="supply"){ख़(य);return;}if(म==ग़){MyIni ज़=ȕ(
+);if(!ज़.TryParse(य))return;var ढ़=އ(ज़,ड़,"id");if(!फ़.य़(ढ़,थ)){फ();return;}var λ=އ(ज़,ड़,ॠ);var ॱ=ॡ;var ॳ=ॲ;ॡ=Ä;ॲ=Ü;try{if(λ==ॴ
+||λ==ॵ){भ=ढ़;ॶ();}if(Ƚ(λ,"service:",Ⱦ)){if(ƃ)ѽ(ǖ,B(153));ҁ(ɛ(λ));}else if(λ==ॷ)Ѵ(ǝ,Ǟ);else if(λ=="endhold")ѽ(Ü,B(154));else
+if(λ==ॴ)ॹ();else if(λ==ॵ){ॺ(λ);व.ॻ(व.ॼ,ॽ);}else if(λ==B(155)&&ŵ==Ŵ.ů){ŵ=Ŵ.ų;Ɔ=0;}else if(λ==B(156))с();else if(λ==
+"merge:on")ӈ(Ü);else if(λ=="merge:off")ӈ(ǖ);else if(Ƚ(λ,"endpoint:",Ⱦ))Ք(ɛ(λ,9),ऽ(ज़,ड़,ॐ));else ॺ(λ);}finally{द=ॡ;ॡ=ॱ;ॲ=ॳ;}थ=ढ़;
+string ॾ,ॿ;π(λ,out ॾ,out ॿ);if(ɕ(ॾ,অ)||ɕ(ॾ,ё))ऒ=ढ़;else{ऒ=Ä;ष();फ();}return;}if(म!="job"||ङ)return;var ϛ=new फ़();if(!ϛ.আ(य)||ϛ.
+ই!=ঈ)return;if(ϛ.ॼ==व.ॼ){फ();return;}if(ȴ(भ)>0&&!फ़.य़(ϛ.ॼ,भ)){if(व.উ(ϛ.ॼ,ϛ.ঊ,ϛ.ঋ,ǖ)){व.ॻ(ϛ.ॼ,ॽ);ष();}फ();return;}MyIni מ=ȕ
+();if(!מ.TryParse(ϛ.ঋ))return;if(ϛ.ঊ==ঌ&&އ(מ,এ,"routeFormat")!="C1"){if(व.উ(ϛ.ॼ,ϛ.ঊ,ϛ.ঋ,ǖ)){व.ॻ(ϛ.ॼ,B(157));ष();फ();}
+return;}var ক=ϛ.ঊ==ঐ||ϛ.ঊ==ю||ϛ.ঊ==ও||ϛ.ঊ==ঔ;if(!व.উ(ϛ.ॼ,ϛ.ঊ,ϛ.ঋ,ক))return;क़(מ);var খ=އ(מ,এ,ॠ);ट=ǖ;if(ϛ.ঊ==ঌ){গ(އ(מ,এ,ঘ));}
+else ॺ(খ);ष();फ();}void फ(){MyIni ҥ=ȕ();চ(ҥ,"fleetEpoch",ছ.জ);চ(ҥ,ळ,ছ.ঝ);চ(ҥ,"outerClear",ঞ);ট(ҥ,"fleetTravel",ঠ());ট(ҥ,
+"fleetArea",Ą);ড(ҥ,ঢ,ণ);ড(ҥ,B(158),ত);ড(ҥ,B(159),Ƈ);থ(ҥ,"runtime",দ());থ(ҥ,"id",व.ॼ);থ(ҥ,ȑ,व.ই);থ(ҥ,"result",व.ধ);থ(ҥ,ग़,ȴ(ऒ)==0?थ:Ä
+);if(ȴ(द)>0)থ(ҥ,ন,द);থ(ҥ,ঘ,Å);ট(ҥ,B(160),ङ);ড(ҥ,B(161),1);থ(ҥ,প,ʛ());if(व.ই==ঈ&&(व.ঊ==ю||व.ঊ==ї))থ(ҥ,B(162),ফ());ট(ҥ,B(
+163),Ҁ());ট(ҥ,B(164),Ѿ());ড(ҥ,"service",(int)Ŝ);ড(ҥ,ও,(int)ŵ);ড(ҥ,"docking",(int)ƫ);চ(ҥ,B(165),ठ);চ(ҥ,ব,ड);ট(ҥ,Լ,ʕ());ট(ҥ,
+"powerReady",ԅ);ড(ҥ,"powerGoal",Ԟ);চ(ҥ,ভ,ढ);চ(ҥ,ম,ण);চ(ҥ,B(166),ӎ||р()?য:0);ট(ҥ,ॷ,ƃ);ট(ҥ,"pathLoaded",ĉ&&ʔ==Ȥ);ট(ҥ,র,ट);ড(ҥ,ল,Ĳ);ড(ҥ
+,"pathCount",ȩ(ļ));চ(ҥ,"dockSession",Ճ);চ(ҥ,B(167),ʫ);int ʡ,ʢ;ʣ(out ʡ,out ʢ);ড(ҥ,"plane",ʡ);ড(ҥ,"planes",ʢ);ড(ҥ,"lane",Į
+==0&&ĭ>0?ɷ(ĭ,Ĭ+1):0);ড(ҥ,"lanes",ĭ);if(Ą&&ă&&(Ă==ü.ú||Ă==ü.û))ҥ.Set(ɥ,"drilled",ͱ(Ġ,ٲ()));ҥ.Set(ɥ,ȓ,Ǜ);ҥ.Set(ɥ,"length",ǜ)
+;শ(প,ҥ.ToString());ԕ();}string ফ(){if(ʩ())return B(168);if(à)return B(169);if(!ӟ()&&(व.ঊ==ї||!ʕ())&&ঠ())return"traffic";
+if(व.ঊ==ю&&!ʕ()){if(ƒ==Ȥ)return B(170);if(Û&&Ɣ==Ȥ)return B(171);if(Ǒ&&!Ҭ())return B(172);if(Ǒ&&ƫ==ƪ.Ŀ&&Vector3D.Distance(ƒ
+.GetPosition(),ү())>Ñ)return B(173)+ʑ(Ñ,"0.#")+" m).";}return ʛ();}void ষ(string ɂ,string य)=>শ(ɂ==µ?"completion":ȓ,य);
+void হ(){if(व.ই!=ঈ)return;var Ɍ=Ä;if(व.ঊ==ঌ&&ट)Ɍ=B(174);else if(व.ঊ==ও&&ŵ==Ŵ.ů)Ɍ=Ҩ;else if((व.ঊ==ю||व.ঊ==ঐ)&&ʕ()&&ƫ==ƪ.Ŀ&&!ď
+)Ɍ=Լ;else if(व.ঊ==ю&&ƫ==ƪ.Ŀ&&!Ǒ&&!ʕ()){if(ƒ==Ȥ)Ɍ=B(175);else if(Û&&Ɣ==Ȥ)Ɍ=B(176);}else if((व.ঊ==ї||व.ঊ==ঔ&&Ҫ&&ŵ==Ŵ.Ŀ)&&!ʕ
+()&&!у()&&ƫ==ƪ.Ŀ&&!Ж&&!Þ)Ɍ=স;if(ȴ(Ɍ)>0){व.ॻ(व.ॼ,Ɍ);if(Ɍ==স)ج();ष();फ();}}void ॶ(){ঽ=null;ৎ=Ä;ঞ=0;ড়=ǖ;}void ॹ(){ॶ();ॺ(ॴ);व
+.ॻ(व.ॼ,ॽ);ष();फ();}void ש(){if(!ঢ়()||য়-ऩ>ৠ||!ʕ()||!ʻ||ǧ)return;ट=Ü;ष();फ();}void Ҏ(){if(!ʕ()||ƒ.OtherConnector==Ȥ)return;
+if(!ԅ){ԡ=Ü;Ǿ=1;с();return;}if(ढ!=0&&ǧ)return;ৡ++;ढ=ৡ;ज=ǖ;ʻ=ǖ;ǧ=Ü;Ǿ=0;ष();फ();}void М(){ढ=0;ज=ǖ;ʻ=ǖ;ǧ=ǖ;Ǿ=0;ԡ=ǖ;ǯ=Ü;फ();}
+bool ৰ()=>য়-ऩ<=ৠ&&ঢ়()&&ज&&ʕ()&&छ&&ƒ.OtherConnector!=Ȥ&&ʪ(ƒ.OtherConnector)==ड;void ख़(string य){MyIni ݕ=ȕ();if(!ݕ.TryParse(य)
+)return;ǝ=ݕ.Get(ৱ,"cargo").ToDouble(ǔ);Ǟ=ਅ(ݕ,ৱ,"stone");ǭ=ਆ(ݕ,ৱ,"cargoValid");ȁ=ਇ(ݕ,ৱ,"cycles");ǟ=ਅ(ݕ,ৱ,"hydrogen");ȃ=ਇ(ݕ
+,ৱ,"tanks");ՙ=އ(ݕ,ৱ,B(177));ऩ=য়;ध=އ(ݕ,ৱ,ঘ);ਈ(ݕ);var ਐ=ਉ.ਊ(ঢ়(),ʕ(),0,ठ,ड,ढ,Å,ݕ.Get(ৱ,"generation").ToInt64(Ĵ),ऽ(ݕ,ৱ,ਏ),ݕ.
+Get(ৱ,"request").ToInt64(Ĵ),އ(ݕ,ৱ,ঘ));if(!ਐ){ʻ=ǖ;ज=ǖ;}if(ਐ&&ʕ()&&ढ!=0){ʻ=ਆ(ݕ,ৱ,"unloaded");ǧ=!ʻ;ज=ʻ&&ਆ(ݕ,ৱ,B(178))||ŵ==Ŵ.Ŭ
+&&व.ঊ==ও&&ਆ(ݕ,ৱ,"retained");}if(ݕ.Get(ৱ,ম).ToInt64(Ĵ)==ण&&ण!=0&&އ(ݕ,ৱ,ঘ)==Å){झ=ਆ(ݕ,ৱ,"deployReady");ञ=ਆ(ݕ,ৱ,B(179),Ü);}}
+void ਔ(){ґ();if(Ŝ!=ś.Ŀ)ਓ();}void ਕ(){ŵ=Ŵ.Ű;ण=++ৡ;झ=ǖ;Ɖ=0;Ɔ=0;ǯ=Ü;ष();फ();}double ӧ()=>ǝ;double ӫ()=>ǟ;bool Ӫ()=>ȃ>0;void ӣ()
+{}void ѳ(){ǭ=ǖ;শ("freshCargo",Ä);}void ਖ(string λ){}void ਗ(string λ){}void ਛ(){if(!ǎ||ƒ==Ȥ){ਘ(4,Ä);return;}var ਙ=Ɣ==Ȥ?0:ʪ
+(Ɣ);if(ո.ն(ǌ,ʪ(ƒ),ਙ,Û?1:0,(ਚ==Ȥ?0:ʪ(ਚ)),մ:Ǎ))ո.ժ=B(180)+ǌ+Ƀ+Ǎ+Ƀ+ʪ(ƒ)+Ƀ+ਙ+Ƀ+(Û?դ:ђ)+Ƀ+(ਚ==Ȥ?0:ʪ(ਚ));ਘ(4,ո.ժ);}void ਠ(
+string ѿ){var ਜ=ƫ==ƪ.Ƨ||ƫ==ƪ.Ƥ;var ਝ=ŵ!=Ŵ.Ŀ;var ਞ=ә(ƫ)||Ŝ==ś.ř||Ŝ==ś.Ś;Ҫ=ǖ;Ӛ();Ǐ=ǖ;ƫ=ƪ.Ŀ;ƽ=0;ß=ǖ;Þ=ǖ;ģ=0;ȯ();ȧ(B(181)+ѿ);if(ਝ)
+{ŵ=Ŵ.Ŀ;Ƃ=ǖ;Ҧ("failed|"+ѿ.Replace(ɝ,'/'));ǯ=Ü;return;}if(ਞ){Ϡ();ϣ();О();Ċ=ĉ;ċ=ǖ;č=ǖ;ǯ=Ü;ȧ(B(182));return;}ƾ++;if(ƾ<ǋ){if(ਜ
+)ƫ=ƪ.Ƨ;ǯ=Ü;Ӳ();ȧ(B(183)+ƾ+ਟ+ǋ+Ѽ);}else{О();ϣ();ĉ=ǖ;ď=ǖ;đ=ǖ;ȧ(B(184));}}void ԁ(string ѿ){var ਡ=ŵ!=Ŵ.Ŀ||ә(ƫ)||Ŝ==ś.ř||Ŝ==ś.
+Ś;ਠ(ѿ);if((ਡ||!Ǒ)&&व.ॻ(व.ॼ,"error:"+ѿ)){ष();फ();}}string ਢ,र=Ä;public
+ Program
+(){ɦ(ǖ,Ü);ਢ=ɬ(Me);å=ʺ();ç=new æ(å);ʵ();Ɲ=ʶ<IMyGyro>().FindAll(Ы=>ԛ(Ы));ƞ=ʶ<IMyThrust>().FindAll(Ы=>ԛ(Ы));ç.ۀ(ƞ,Ɲ);é=new è
+(ç,O,ƞ);ë=new ê(ç,O,Ɲ);í=ʶ<IMyShipDrill>();Ɵ=ʶ<IMyRadioAntenna>();Ơ=ʶ<IMyGasTank>();Ԥ();ƒ=ߙ<IMyShipConnector>(V,Ü)??ߙ<
+IMyShipConnector>();Ɠ=ߙ<IMyShipConnector>(U,Ü);Ɣ=ߙ<IMyShipMergeBlock>(k,Ü);ƕ=ߙ<IMyShipMergeBlock>(g,Ü);Ɩ=ߙ<IMyLightingBlock>(Â,Ü);Ɨ=ߙ<
+IMyGravityGenerator>(Ã,Ü);գ();ޒ();ޔ();ƙ=ߙ<IMyTimerBlock>(À,Ü);ƚ=ߙ<IMyTimerBlock>(Á);ƛ=IGC.RegisterBroadcastListener(q+"_V2");ұ();if(O==
+UpdateFrequency.Update10){Ə=10.0/60.0;Ǖ=Ǳ;}else if(O==UpdateFrequency.Update100){Ə=100.0/60.0;Ǖ=1;}ਣ();ਤ();if(ܫ&&(ȏ==Ȥ||Ȑ==Ȥ))ȧ(B(185))
+;if(!Û)ӈ(ǖ);ʠ();Ց();var ਥ=ǧ||Ǿ>0||Ŝ==ś.Ř||ŵ==Ŵ.Ŭ||ŵ==Ŵ.Ų||ĉ&&Ĳ>=ȩ(ļ);ǧ=ǖ;Ǿ=0;Հ();ށ();if(ਥ&&ʕ())Ҏ();Ȩ();if(Ɨ==Ȥ)ȧ(B(186)+Ã
++"'.");ȧ(B(187));Runtime.UpdateFrequency=UpdateFrequency.Update1;}public void
+ Main
+(string ਦ,UpdateType ਧ){if(ɬ(Me)!=ਢ){ɦ(ǖ,Ü);ਢ=ɬ(Me);र=Ä;}ਨ.ਪ(Runtime.LifetimeTicks,Runtime.LastRunTimeMs);if(Ѕ(ਦ)&&(ਧ&(
+UpdateType.Update100|UpdateType.Update10|UpdateType.Update1))!=0){ਫ();ʵ();ҫ();ब();ਬ();if(!ঢ়()||ङ||ʩ()){if(!च){if(ʩ())ȧ(B(168));â=ǖ
+;ȯ();Ϧ(ǖ);च=Ü;}ƿ++;return;}if(च){च=ǖ;ٽ();}ǒ=ǖ;Ǔ=ǖ;var ਭ=ƿ%ǲ==0;ʓ();ʵ();ʨ();Ֆ();ਮ();if(à){if(ʔ==Ȥ)Runtime.UpdateFrequency=
+UpdateFrequency.Update1;ƿ++;return;}if(ƿ%Ǖ==0){ʊ();}if(!Ȫ()){ਯ();if(ȴ(ऒ)!=0)ݏ(Ü);if(ʇ()){if(ǯ)ݏ(Ü);else{if(ޠ()&&ޟ())ϔ();ݏ(ǖ);}}Ȭ();}ਰ()
+;if(ਲ()){if(Ŝ==ś.ŗ&&Ņ)ѐ();if(Շ||ਭ)Ց();return;}Թ();var ਲ਼=ذ();if(ă&&!ƃ&&!Л()){و();}var ਵ=Ӱ();if(!ਵ&&ƫ!=ƪ.Ŀ){ԑ();}if(Ǒ)Ӹ();ਔ
+();if(ŵ!=Ŵ.Ŀ)ਸ਼();var ਸ=Л()||ਵ||р()||ਲ਼||Į!=0||Ǔ;if(ਸ){ȯ();}else if(ƃ){ȯ();}else{if(ß&&Þ){if(ৎ!=Ä&&!ӟ()&&!ਹ())ȯ();else{Β();
+ਖ਼();}}else{ȯ();}}if(!ਸ&&!ƃ&&!à){if(ď){ѐ();ц();}if(!ď&&ŵ==Ŵ.Ŀ&&Į==0){Й();}}if(Ɨ!=Ȥ&&(!Ƙ.HasValue||Ƙ.Value!=Ą))Ȩ();Є();if(ǥ
+&&ǜ>0)ਗ਼();হ();if(Շ||ਭ)Ց();ԕ();ƿ++;}else{ʵ();var ɚ=ɒ((ਦ??Ä)).ToLowerInvariant();if(ɚ==ॴ){ॹ();ਜ਼(B(188));}else if(ɚ==প)ਜ਼(ङ?B(
+189):!ঢ়()?B(190)+ੜ:ʩ()?B(191):à?B(192):व.ঊ+Ⱥ+व.ই);else ਜ਼((ȴ(ɚ)==0||ɚ=="help"?Ä:B(193))+B(194));ਫ();Ց();Ȩ();if(ɚ==ॴ)ݏ(Ü);}}
+void ॺ(string λ){if(Ѕ(λ))return;var І=ɒ(λ);if(Ƚ(І,B(152))){թ(І);return;}if(Ƚ(І,B(149))){Խ(І);return;}if(Ƚ(І,B(195))){ਖ(І);
+return;}if(Ƚ(І,B(196))){ਗ(І);return;}if(Ƚ(І,B(151))){ք(І);return;}if(Ƚ(І,B(150))){ԙ(І);return;}string μ,ν;π(І,out μ,out ν);if(
+ɕ(μ,ਫ਼)||ɕ(μ,ॴ)||ɕ(μ,ॵ)||ɕ(μ,ঐ)||ɕ(μ,ੲ)||ɕ(μ,ю)||ɕ(μ,ї)||ɕ(μ,ੳ)||Ƚ(І,"Hangar"))К();if(Ƚ(І,B(197))||Ƚ(І,B(198))){ੴ(І);
+return;}if(Ƚ(І,"HangarPark|")){Ҫ=ǖ;Ҥ(І);if(ŵ==Ŵ.ű){Ϣ();ϣ();Ċ=ĉ;á=ǖ;à=ǖ;Runtime.UpdateFrequency=O;}return;}if(Ƚ(І,B(199))){Ҥ(І)
+;return;}if(Ƚ(І,ό)||Ƚ(І,"pathrecord")||ɕ(І,"pathclear")||ɕ(І,"appendpath")||Ƚ(І,B(200))||Ƚ(І,Ѣ)||Ƚ(І,"minelane;")){ȧ(B(
+201));return;}switch(μ.ToLower()){case ਫ਼:М();Ӛ();Ǐ=ǖ;if(!à)á=ß;à=Ü;Runtime.UpdateFrequency=UpdateFrequency.Update1;П();Ϧ(ǖ)
+;ß=ǖ;ȥ();ȧ("Paused.");break;case অ:case ё:if(ʕ()&&!ʻ)Ҏ();ß=à?á:Þ;à=ǖ;Runtime.UpdateFrequency=O;á=ǖ;ٽ();ʊ();break;case ॴ:
+case ॵ:Ϡ();Ӛ();Ǐ=ǖ;М();à=ǖ;á=ǖ;Runtime.UpdateFrequency=O;ß=ǖ;Þ=ǖ;ð=ï;ñ=ï;ò=ï;ă=ǖ;Ă=ü.ø;Ą=ǖ;ī.Clear();Ĭ=0;ĭ=0;ą=ǖ;ϥ();Ć=ǖ;Ɗ=0
+;Ĉ=ǖ;ć=ǖ;ĵ=Ĵ;ĉ=ǖ;Ċ=ǖ;ċ=ǖ;č=ǖ;ļ.Clear();Ĳ=0;ǥ=ǖ;Ǥ=ǖ;Ǜ=0;ǜ=0;Ď=ǖ;Å=Ä;Ϣ();ϣ();ŵ=Ŵ.Ŀ;Ƃ=ǖ;Ɔ=0;Ƈ=0;Ɖ=0;Ϥ();ǧ=ǖ;Ǿ=0;ƫ=ƪ.Ŀ;Н();ƽ=
+0;ƾ=0;О();ģ=0;Ϧ(ǖ);П();ȥ();ʊ();if(ɕ(І,ॴ))ȧ("Stopped.");break;case ੳ:ă=ǖ;Ă=ü.ø;Ą=ǖ;ī.Clear();Ĭ=0;ĭ=0;ą=ǖ;ϥ();Ć=ǖ;Ĉ=ǖ;ć=ǖ;ĵ
+=Ĵ;ß=ǖ;Þ=ǖ;ģ=0;Ϧ(ǖ);ȧ(B(202));break;case"nexthole":н(ǖ);break;case"nexthole all":н(Ü);break;case ঐ:п(ν);break;case
+"pathstart":গ(ν);break;case ੲ:if(ď){ȧ(B(203));break;}if(!ĉ)ȧ(B(204));else{Ċ=Ü;if(Č)Ϧ(ǖ);if(ă){Ϧ(ǖ);Ć=Ü;Ă=ü.û;ß=Ü;ȧ(B(205));}else if
+(ß&&Þ){ß=ǖ;ċ=Ü;ȧ(B(206));}else{ȧ(B(207));}}break;case"pathcontinue":if(!ĉ)ȧ(B(204));else{Ċ=ǖ;if(Č)Ϧ(Ü);ȧ(B(208));if(!ă&&Ă
+!=ü.ø){ă=Ü;ß=Ü;}else if(ă&&Þ)ß=Ü;else if(ċ&&Þ){ß=Ü;ċ=ǖ;}else if(!ß&&!ă&&!Ж&&ƫ==ƪ.Ŀ)И();}break;case"pathstop":Р();ȧ(B(209))
+;break;case ю:Ϩ();break;case ї:ҋ();break;}}void ਗ਼(){if(!ǥ||ǜ<=0)return;if(Ǽ>0){Ǽ=ʄ(0,Ǽ-ʅ());return;}Ǽ=ǳ-ʅ();ষ(º,"route:"+
+Ǜ.ToString(અ,ҟ)+ȷ+ǜ.ToString(અ,ҟ));}void л(int આ,int ʢ){આ=ʄ(0,આ);ʢ=ʄ(0,ʢ);if(ʢ>0)આ=ɷ(આ,ʢ);ষ(º,"progress:"+આ+ਟ+ʢ);}void Ҧ(
+string ҥ)=>ষ(º,"hangar|"+ҥ+Ƀ+Ƈ);void ઇ(string ν){if(Ѕ(ν))return;ষ(º,B(210)+ν);}void ф(){if(ʕ()&&!ԅ)return;if(Ŝ==ś.ŗ){ҏ();
+return;}л(Ŏ,Ŏ);ĉ=ǖ;Ċ=ǖ;ċ=ǖ;ļ.Clear();Ĳ=0;ĳ=0;ď=ǖ;Đ=ǖ;đ=ǖ;Ņ=ǖ;ń=Ń.Ŀ;ŕ.Clear();Ŗ.Clear();Ō=0;ষ(µ,B(211)+Å+"|1");ȧ(B(212));}ઈ ছ=
+new ઈ(DateTime.UtcNow.Ticks);int ত,ઉ=Ĵ,ণ;bool ઊ,ઋ;string ઌ=Ä;Vector3D ઍ;void ઐ(){ઉ=Ĵ;int Ь=ĵ+3;if(ȴ(ʁ)==0||!ĉ||ȴ(Å)==0||ĵ<0
+||Ĳ!=ĵ+1||!એ(Ь))return;ઉ=Ь;ઌ=Å;}bool એ(int Ь){if(Ь<3||Ь>=ȩ(ļ)||!Ш(ļ[Ь-3],Щ)||!Ш(ļ[Ь-2],"00;C|")||ļ[Ь-1]!=B(213)||!Ш(ļ[Ь],а
+))return ǖ;Vector3D ˍ,ˑ;if(!Ϗ(ɛ(ļ[Ь]),ĝ,out ઍ,out ˍ,out ˑ)||!ઍ.IsValid()||!(ˍ.LengthSquared()>.99&&ˍ.LengthSquared()<1.01
+))return ǖ;ˍ.Normalize();var Γ=ઍ-Ě;var Э=Ρ(Γ,ˍ);return Э<0&&(Γ-ˍ*Э).LengthSquared()<=9;}bool ઑ(){if(ઉ<0||Å!=ઌ||!ĉ||à||Ċ||
+ď||ƫ!=ƪ.Ŀ||Ŝ!=ś.Ŀ)return ǖ;if(Ĳ>=ઉ-2&&Ĳ<=ઉ)return Ü;if(Ĳ!=ઉ+1||Vector3D.DistanceSquared(ð,ઍ)>в)return ǖ;if(Þ)return Ü;if(
+Vector3D.DistanceSquared(ΰ(),ઍ)<=9){ণ=ত;ઉ=Ĵ;ǯ=Ü;}return ǖ;}void ъ(){ङ=Ü;Þ=ß=ǖ;ȯ();ȧ(B(214));}void Д()=>ઊ=Ü;void ક(){ʫ=0;ছ.ઓ(0);ઉ
+=Ĵ;ণ=0;ৎ=Ä;ঽ=null;ઔ=ঞ=0;ড়=ǖ;ઊ=ઋ=ǖ;}bool ਹ(){if(ઊ&&(!Þ||ð!=Ě))ઊ=ǖ;return Ą||ઊ||ઑ()&&(!Þ||ð==Ě||Ĳ==ઉ+1&&Vector3D.
+DistanceSquared(ð,ઍ)<=в);}long ઔ,ખ,ঞ;int ગ,ઘ,ઙ;string ৎ=Ä,ચ,છ;Vector3D જ,ઝ,ઞ;Vector3D[]ঽ;double ટ,ઠ=5;bool ড়;void ल(string य){if(ȴ(य)>
+7200)return;var ο=ξ(य);long ડ,ઢ;if(ȴ(ο)!=3&&ȴ(ο)!=6&&ȴ(ο)!=7||!long.TryParse(ο[0],out ડ)||!long.TryParse(ο[1],out ઢ)||ઢ!=ছ.জ
+||ડ<=Math.Abs(ছ.ঝ)||ડ<ઔ||ડ==ઔ&&ৎ!=ο[2]||ο[2]!=ણ&&ο[2]!=ત)return;var થ=.5;if(ȴ(ο)==7&&(!Ш(ο[6],"b:")||!փ(ɛ(ο[6],2),out થ)||
+!(થ>0&&થ<10000)))return;if(ȴ(ο)>=6){if(ο[2]!=ણ||ο[3]!=Å)return;var ધ=ঽ!=Ȥ&&છ==ο[3]&&ચ==ο[5]&&ο[4]==દ(ઘ);if(!ધ){if(ঽ!=Ȥ&&ડ
+==ઔ||!ન(ο[3],ο[4],ο[5],1))return;ǯ=Ü;}}else{if(ঽ!=Ȥ&&ડ==ઔ)return;ঽ=null;}ટ=થ;ઠ=ȴ(ο)==7?Ǳ:5;ৎ=ο[2];ઔ=ડ;ગ=য়;}bool ન(string ॿ
+,string ϖ,string પ,int Ϙ){if(ȴ(પ)>7000)return ǖ;string[]ફ=પ.Split(';');int ў;if(ȴ(ફ)<3||ȴ(ફ)>128||!int.TryParse(ϖ,out ў)
+||ў<=0||ў>=ȴ(ફ)-1||Ϙ<1||Ϙ>=ȴ(ફ))return ǖ;var ϕ=new Vector3D[ȴ(ફ)];for(int ɲ=0;ɲ<ȴ(ફ);ɲ++)if(!Ҟ(ફ[ɲ],out ϕ[ɲ])||!ϕ[ɲ].
+IsValid())return ǖ;for(int ɲ=1;ɲ<=ў;ɲ++)if(ӻ(ϕ[ȴ(ϕ)-1],ϕ[ɲ-1],ϕ[ɲ])<બ*બ)return ǖ;ঽ=ϕ;ઘ=ў;ઙ=Ϙ;ચ=પ;છ=ॿ;ઝ=ઞ=ï;return Ü;}bool ય(){
+if(ঽ==Ȥ||છ!=Å||!Ҭ()||ƒ==Ȥ)return ǖ;var ނ=Ӽ();if(!ނ&&(ઙ>ઘ||ટ<=0||ઔ<=Math.Abs(ছ.ঝ)||য়-ગ>ৠ))return ǖ;var ભ=ঽ[ȴ(ঽ)-1];if(મ())
+return ǖ;var ϗ=ΰ();if(!ނ&&Vector3D.DistanceSquared(ϗ,ભ)<બ*બ)return ǖ;return ӻ(ϗ,ঽ[ઙ-1],ঽ[ઙ])<=16;}bool મ()=>Vector3D.
+DistanceSquared(ү(),ঽ[ȴ(ঽ)-1])>.01;Vector3D ӳ(Vector3D ર)=>ય()?ঽ[ઙ]:ર;bool Ӷ()=>ય();bool ˬ()=>ঽ!=Ȥ&&(ƫ==ƪ.ƣ||ƫ==ƪ.Ʀ);void ਰ(){if(ঽ==Ȥ||
+ƫ!=ƪ.Ŀ||ਹ()||!લ()&&!ળ()||!Ӷ())return;ϧ();if(ď&&ƫ==ƪ.ƣ)đ=Ü;}bool ળ()=>Ŝ==ś.ŗ&&ď&&!Ņ&&!Đ&&ȩ(ŕ)>0;bool લ()=>!ઑ()&&ĉ&&!Ċ&&!ď
+&&Ŝ==ś.Ŀ&&Ķ>0&&ত>=Ķ;bool ԇ(double વ,Vector3D ˍ,Vector3D ˑ){if(ঽ==Ȥ)return ǖ;if(!ય()){if(Ӽ()&&Ҭ()&&મ()){ঽ=null;return ǖ;}ß=
+ǖ;return Ü;}if(Vector3D.DistanceSquared(ΰ(),ঽ[ઙ])<=.0625&&વ<=.04){if(ઙ==ȴ(ঽ)-1){if(લ()){Ĳ=ȩ(ļ);č=ǖ;}ঽ=null;ǯ=Ü;return ǖ;}
+if(ઙ<ઘ||Ӽ()){ઙ++;ǯ=Ü;}}ð=ঽ[ઙ];if(ઝ==ï){ઝ=ˍ;ઞ=ˑ;}ñ=ઝ;ò=ઞ;ģ=ͱ(ઠ,Ά(ð-ΰ(),.25,Ӽ()?double.MaxValue:ટ));ß=Þ=Ü;return Ü;}bool Ӽ()
+=>ȴ(ʁ)==0||ছ.શ&&(ঽ==Ȥ||ছ.ঝ>ઔ);bool ӟ(){if(Ӽ())return Ü;if(ৎ==Ä||ઔ<=Math.Abs(ছ.ঝ)||য়-ગ>ũ)return ǖ;if(ৎ==ત)return ƫ==ƪ.ƥ||!Ҫ
+&&(Ж||ʕ()||р()||ŵ==Ŵ.ű);if(Ж||ʕ()||(ঽ!=Ȥ?!ય():Ŝ==ś.ŗ))return ǖ;return ƫ==ƪ.ƣ||ƫ==ƪ.Ʀ||ƫ==ƪ.Ŀ&&(Ǒ||व.ঊ==ю||(ঽ==Ȥ?ď||č||ĉ&&!
+Ċ&&Ķ>0&&ত>=Ķ:લ()||ળ()));}bool Ջ()=>ঽ!=Ȥ||ড়&&ঞ==0&&ছ.શ&&Ҫ&&!Ą&&(ĉ&&!Ċ||Ŝ==ś.Ś);void ૐ(){if(ખ!=ছ.ঝ||!ছ.શ){ખ=ছ.ঝ;ড়=ǖ;ঞ=0;}
+var ષ=ƫ==ƪ.Ƨ;var સ=ƫ==ƪ.Ŀ&&Ҫ&&!ď&&!č&&!Ą&&(ĉ&&!Ċ&&Ŝ==ś.Ŀ||Ŝ==ś.Ś);if(!ષ&&!સ)ঞ=0;if(!ছ.શ||ƒ==Ȥ||å==Ȥ||ঞ!=0||!Ҭ()||!ષ&&!સ&&ƫ
+!=ƪ.Ʀ&&ƫ!=ƪ.ƥ)return;Vector3D હ=ү(),ઽ=ƒ.GetPosition()-હ;if(!ড়&&ઽ.LengthSquared()>1)return;var ભ=å.CenterOfMass-હ;if(!ড়){જ=
+ભ;ড়=Ü;}if(!Þ||!ß||!(ષ&&ģ>0||સ&&ȭ)){જ=ભ;return;}var ʦ=(ષ?Ү():ð)-હ;if(ઽ.LengthSquared()>1&&ʦ.LengthSquared()>1&&Ρ(ભ-જ,ː(ʦ))
+>1){ঞ=ષ?-ખ:ખ;फ();}}bool ঠ()=>!ਹ()&&(ß&&Þ||Ж||Ǒ||ƫ!=ƪ.Ŀ);bool ਲ(){ૐ();if(ӟ()||ਹ()||ʕ()||!ঠ())return ǖ;ȯ();if(য়%Ƌ==0)फ();ƿ
+++;return Ü;}void ج(){if(!ছ.ૠ())return;ȧ(B(215)+ছ.ঝ+ૡ+ছ.জ);ଅ();फ();}string ଆ=Ä;void ऴ(string य){var Ԗ=ξ(य);long ડ,ઢ;var Ɍ=
+B(216);var Ϛ=ছ.ঝ;if(ȴ(Ԗ)==2&&long.TryParse(Ԗ[0],out ડ)&&ડ!=0&&ડ!=ރ&&long.TryParse(Ԗ[1],out ઢ)){if(ઢ!=ছ.জ)Ɍ=B(217);else if
+(ছ.શ&&ડ==Ϛ)return;else if(ছ.ଇ(ડ,ઢ)){Ɍ=ડ>0?ঈ:"revoked";ଅ();फ();}else Ɍ=ડ==-Ϛ?B(218):B(219);}var ɔ="Token "+Ɍ+" received="+
+य+" previous="+Ϛ+ૡ+ছ.জ;if(ɔ!=ଆ){ଆ=ɔ;ȧ(ɔ);}}void ੴ(string λ){var ଈ=Ƚ(λ,B(198));var Ԗ=ξ(λ);int ଉ=0;if(ଈ?ȴ(Ԗ)!=2:ȴ(Ԗ)!=5&&ȴ(
+Ԗ)!=6)return;if((ଈ||ȴ(Ԗ)==6)&&(!int.TryParse(Ԗ[ȴ(Ԗ)-1],out ଉ)||ଉ<=0))return;var ଊ=ŵ==Ŵ.Ŭ||ŵ==Ŵ.ŭ||ŵ==Ŵ.Ů||ŵ==Ŵ.ů;if(ଊ&&Ƈ>
+0&&ଉ>0){if(ଉ!=Ƈ){ȧ(B(220)+Ƈ+" is active.");return;}if(!ଈ&&ŵ==Ŵ.Ŭ&&ʕ()){if(!ҡ(λ))return;Ң();}Ҧ(ŵ==Ŵ.ů?Ҩ:ଈ?B(221):B(222));ȧ
+(B(223));return;}if(!ʕ()&&!у()){ȧ(B(224));return;}if(ଈ){if(ȴ(Ԗ)!=2)return;Ŷ=ŷ=Ÿ=ï;}else{if(!ҡ(λ))return;Ң();}if(ଉ>0)Ƈ=ଉ;ŵ
+=Ŵ.Ŭ;Ƃ=ǖ;Ɔ=0;Ɖ=0;ĳ=0;Ϧ(ǖ);с();Ҏ();ǯ=Ü;Ҧ(ଈ?B(221):B(222));ȧ(B(225));}bool ވ(MyIni ଋ,string ݕ,long ݺ){if(Ѕ(ݕ))return ǖ;
+MyIni Ւ=ȕ();MyIniParseResult Ɍ;if(!Ւ.TryParse(ݕ,out Ɍ)||Ւ.Get(Ȓ,ݻ).ToInt64(Ĵ)!=ݺ)return ǖ;for(int ɲ=0;ɲ<ȴ(ݿ);ɲ++){if(!ݲ(ɲ))
+continue;if(ȴ(ݿ[ɲ])==0)continue;var ɀ=Ւ.Get(Ȓ,ݿ[ɲ]);if(!ɀ.IsEmpty)ଋ.Set(Ȓ,ݿ[ɲ],ɀ.ToString());}return Ü;}void ਮ(){כ מ=ʔ;if(מ==Ȥ)
+return;if(מ.օ==Ȥ){if(!Ǘ())return;מ.օ=מ.א==Ȥ?Ä:מ.א.CustomData??Ä;מ.א=null;return;}int ଌ=0,ଏ=0;while(מ.ʴ<ȴ(מ.օ)&&ଌ<ל&&ଏ<ם){var Ƞ
+=מ.օ[מ.ʴ++];ଌ++;if(Ƞ!=ɑ&&Ƞ!=ɼ)continue;var ɓ=ə(מ.օ,מ.ב,מ.ʴ-מ.ב-1);מ.ב=מ.ʴ;ס(מ,ɓ);ଏ++;}if(מ.ʴ<ȴ(מ.օ))return;if(מ.ב<ȴ(מ.օ))
+{if(ଏ>=ם)return;ס(מ,ɛ(מ.օ,מ.ב));מ.ב=ȴ(מ.օ);return;}if(ଌ>0)return;ʔ=null;if(ȩ(מ.י)==0&&!מ.ד){ଐ=ǖ;व.ॻ(व.ॼ,B(226));ष();फ();ȧ
+(B(227));return;}ଓ(מ);}int ଔ=न;void ٶ(){ઐ();int ʡ,ʢ;ʣ(out ʡ,out ʢ);ত=ʄ(ত,ʡ);ઋ=ʡ>0&&ʡ<ʢ&&Ý&&Ŝ==ś.Ŀ;if(ઋ){ѳ();ଔ=য়;}}bool З(
+){if(!ઋ||ઑ())return ǖ;if(!Ý||Ŝ!=ś.Ŀ||ত>=Ķ){ઋ=ǖ;ǯ=Ü;return ǖ;}if(!ঢ়())return Ü;if(য়<ऩ||য়-ऩ>ৠ||ध!=Å||!ǭ||ӿ(ǝ)||Ԁ(ǝ)||ǝ<0||ǝ
+>ǔ){if(য়-ଔ>=Ľ){ѳ();ଔ=য়;}return Ü;}if(!Ҁ()){ઋ=ǖ;ǯ=Ü;return ǖ;}var କ=!ӿ(ǝ)&&!Ԁ(ǝ)&&ǝ>=ʏ(0,Ø-5);var ଖ=ӫ();var ଗ=Ӫ()&&!ӿ(ଖ)&&
+!Ԁ(ଖ)&&ଖ>=0&&ଖ<=ͱ(ǔ,Ù+5);ઋ=ǖ;ǯ=Ü;if(!କ&&!ଗ)return ǖ;ҁ(କ?B(228):B(229));return Ŝ!=ś.Ŀ;}bool Ҁ()=>Ý&&!ઑ()&&Ѿ();void ਘ(int ଘ
+,string Ɋ)=>Ǣ[ଘ]=Ɋ??Ä;int ଙ;void ԕ(){if(!ঢ়()||!ǣ&&য়<ଙ)return;ଙ=য়+Ƌ;ਛ();var ଚ=ʪ(ਚ);var զ=Ǭ?B(230)+ȉ+Ƀ+Ԟ+Ƀ+ଚ+Ƀ+ȋ:Ä;ਘ(2,զ);
+var է=Ǫ&&ƒ!=Ȥ?B(231)+ଚ+Ƀ+ʪ(ƒ)+Ƀ+(Շ?դ:ђ)+Ƀ+Ճ+Ƀ+ʫ+Ƀ+Ȍ+Ƀ+ՙ:Ä;ਘ(3,է);for(int ଘ=2;ଘ<=4;ଘ++)শ("plugin",ଘ+Ƀ+(Ǣ[ଘ]??Ä));ǣ=ǖ;}void ਣ
+(){MyIni ݸ;if(!މ(out ݸ)){ङ=!Ѕ(Storage);return;}ޙ(ݸ);Ǯ=ފ();if(!ଛ(ݸ)){ङ=!ଜ&&!ଝ;return;}ଞ(ݸ);Ż=ż=Ž=ï;Ƒ=Ɛ;ޥ();ޱ();ߊ();ߕ();צ()
+;if(ઉ>=0&&(ઌ!=Å||!એ(ઉ)))ઉ=Ĵ;if(Ŝ==ś.Ř||Ŝ==ś.ř||Ŝ==ś.Ś)Ċ=Ü;if(!Ҫ&&Ŝ==ś.Ś)ԁ(B(232));ज=ǖ;ʻ=ǖ;झ=ǖ;if(ŵ==Ŵ.Ű)ण=++ৡ;if(ଐ&&व.ই==
+ঈ&&व.ঊ==ঌ){MyIni ଟ=ȕ();if(ଟ.TryParse(व.ঋ))গ(އ(ଟ,এ,ঘ));else ङ=Ü;}ǯ=ǖ;ǰ=ǖ;}void ଧ(MyIni ݸ){ଠ(ݸ);ݸ.Set(ଡ,ळ,ছ.ঝ);ݸ.Set(ଡ,B(
+158),ত);ݸ.Set(ଡ,B(233),Ņ);if(ঽ!=Ȥ){ଢ(ݸ,B(234),છ+Ƀ+ઘ+Ƀ+ઙ+Ƀ+ચ);}ݸ.Set(ଡ,ঢ,ণ);ݸ.Set(ଡ,B(235),ઉ);ଢ(ݸ,B(236),ઌ);ݸ.Set(ଡ,B(237),ઊ
+);ݸ.Set(ଡ,B(238),ઋ);ଢ(ݸ,ଣ,भ);ݸ.Set(ଡ,B(239),ଐ);ଢ(ݸ,ତ,त);ݸ.Set(ଡ,B(165),ठ);ݸ.Set(ଡ,ব,ड);ݸ.Set(ଡ,ଥ,छ);ݸ.Set(ଡ,ভ,ढ);ݸ.Set(ଡ,
+ম,ण);ଢ(ݸ,ଦ,थ);ଢ(ݸ,ন,द);ݸ.Set(ଡ,র,ट);}void ବ(MyIni ݸ){ନ(ݸ);if(!ছ.ઓ(ऽ(ݸ,ଡ,ळ)))ङ=Ü;ত=ਇ(ݸ,ଡ,B(158));var ଫ=ପ(ݸ,B(234));if(ȴ(ଫ)
+>0){var Ԗ=ξ(ଫ);int Ϙ;if(ȴ(Ԗ)!=4||!int.TryParse(Ԗ[2],out Ϙ)||!ન(Ԗ[0],Ԗ[1],Ԗ[3],Ϙ))ङ=Ü;}ণ=ਇ(ݸ,ଡ,ঢ);ઉ=ਇ(ݸ,ଡ,B(235),Ĵ);ઌ=ପ(ݸ,
+B(236));ઊ=ਆ(ݸ,ଡ,B(237));ઋ=ਆ(ݸ,ଡ,B(238));भ=ପ(ݸ,ଣ);ଐ=ਆ(ݸ,ଡ,B(239));त=ପ(ݸ,ତ);ठ=ऽ(ݸ,ଡ,B(165));ड=ऽ(ݸ,ଡ,ব);छ=ਆ(ݸ,ଡ,ଥ);ढ=ऽ(ݸ,ଡ,ভ
+);ण=ऽ(ݸ,ଡ,ম);थ=ପ(ݸ,ଦ);द=ପ(ݸ,ন);ट=ਆ(ݸ,ଡ,র);}long ଭ=Ĵ,ମ;int ଯ;double ର;Vector3D ଲ;string ଳ=Ä;void ਖ਼(){var ଵ=ઊ||ত>0&&(ĉ||ď);
+if(!ଵ||ȴ(Å)==0||!ß||!Þ||ă||Č||Ċ&&!ď){ଭ=Ĵ;return;}var ٯ=Runtime.LifetimeTicks;int ଶ=ď?Ō:Ĳ;var ଷ=ଭ<0||ٯ<ଭ||ٯ-ଭ>ǁ||ଯ!=ଶ||ଲ!=ð
+||ଳ!=Å;if(!ଷ&&ٯ-ଭ<Ƌ)return;var ˀ=ΰ();var Η=Vector3D.Distance(ˀ,ð);ଭ=ٯ;var ସ=ঽ!=Ȥ&&ઙ==ઘ&&!Ӽ()&&Η<=.25;if(ଷ||ସ||ର-Η>=Æ){ଲ=ð;
+ଯ=ଶ;ଳ=Å;ର=Η;ମ=ٯ;}if(ٯ-ମ<7200)return;ȧ(B(240)+Å+" waypoint "+(ଶ+1)+" at "+ٿ(ˀ)+" to "+ٿ(ð)+", "+ڂ(Η)+B(241)+ڂ(ç.Ν.Length()
+)+B(242)+ڂ(Χ(ˀ-ð))+" N.");ॺ(ਫ਼);ݏ(Ü);फ();ଭ=Ĵ;}void গ(string ν=Ä){var ହ=ν??Ä;if(ʔ!=Ȥ&&ʔ.ֆ==ହ)return;if(ȴ(ହ)>0&&Å==ହ){ઇ(ହ);
+return;}ଐ=Ü;MyIni ɴ=ȕ();if(!ɴ.TryParse(व.ঋ)){ଐ=ǖ;व.ॻ(व.ॼ,B(243));return;}ʔ=new כ{օ=އ(ɴ,এ,ତ),և=B(244),ֆ=ହ};Runtime.
+UpdateFrequency=O;}bool ޤ(out List<string>ଏ,out string ޣ){ଏ=ì<string>();ޣ=Ä;Ď=ǖ;ĝ=ï;Ğ=ï;ğ=ï;ޣ=B(244);var ݕ=त;string[]ଽ=ݕ.Split(new[]{ɑ,
+ɼ},StringSplitOptions.RemoveEmptyEntries);foreach(var ɔ in ଽ){var ଡ଼=ɒ(ɔ);if(Ѕ(ଡ଼))continue;if(Ш(ଡ଼,Ѱ)&&ଡ଼.EndsWith(Ѱ)&&ȴ(ଡ଼)
+>=2)ଡ଼=ɒ(ə(ଡ଼,1,ȴ(ଡ଼)-2));if(Ѕ(ଡ଼))continue;if(!Ď){Vector3D ଢ଼,ୟ,ୠ;if(ן(ଡ଼,out ଢ଼,out ୟ,out ୠ)){ĝ=ଢ଼;Ğ=ୟ;ğ=ୠ;Ď=Ü;continue;}}ଏ.Add(
+ଡ଼);}return ȩ(ଏ)>0||Ď;}bool ଐ;void К(){if(ଐ&&व.ঊ==ঌ)व.ॻ(व.ॼ,ॽ);ଐ=ǖ;ʔ=null;}void ଓ(כ מ){{ଐ=ǖ;त=מ.օ;ǘ();var ୡ=!ʕ()&&!у()&&(ŵ
+==Ŵ.ů||ŵ==Ŵ.Ű||ŵ==Ŵ.ű||ŵ==Ŵ.Ų||ŵ==Ŵ.ų);ݎ();Å=מ.ֆ;ত=0;ઋ=ǖ;ઊ=ǖ;ઉ=Ĵ;ণ=0;Ϡ();Ϣ();ϣ();О();ƾ=0;if(!ୡ)ŵ=Ŵ.Ŀ;Ƃ=ୡ;Ɔ=0;à=ǖ;á=ǖ;
+Runtime.UpdateFrequency=O;ļ=מ.י;Ĺ=מ.ך;Ķ=מ.ג;Ď=מ.ד;ĝ=מ.ו;Ğ=מ.ז;ğ=מ.ח;Ĳ=0;ǥ=ǖ;Ǥ=ǖ;Ǜ=0;ǜ=0;ǜ=מ.ט;ǥ=ǜ>0;ȇ=ź;Ǥ=ǥ;Ǽ=0;ĉ=Ü;Ċ=ǖ;ċ=ǖ;Č=ǖ
+;Ϧ(ǖ);č=ǖ;ĳ=0;ǯ=Ü;ϔ();ȧ($"Loaded {ȩ(ļ)} path records from timer '{מ.և}'.");ઇ(מ.ֆ);if(ୡ)ਕ();else И();}}string[]ݿ={B(245),B
+(246),B(247),"hasTarget",B(248),B(249),"desiredUp",B(250),"miningState","laneAnchor","drillAxis","laneDepth",ୱ,ஃ,அ,ஆ,B(
+251),B(252),இ,ஈ,உ,B(253),B(254),B(255),B(256),B(257),B(258),B(259),B(131),B(132),ޕ,B(133),B(260),B(261),B(134),B(135),B(136
+),B(262),"retryLane",B(263),B(264),B(265),"pathMode","pathPaused",B(266),B(267),B(268),ল,Ä,B(269),B(270),B(271),B(272),B(
+273),B(274),B(275),B(276),B(277),B(278),B(279),B(280),B(281),"recallIndex",B(282),B(283),Ä,Ä,Ä,B(284),B(285),B(286),B(287),
+B(288),B(137),B(138),B(139),Ä,B(289),B(290),"hangarState",B(291),B(292),B(293),B(294),B(295),B(296),B(297),B(298),Ä,B(299
+),B(300),B(301),B(302),B(303),B(304),B(305),B(306),B(307),B(308),B(309),B(310),Ä,Ä,Ä,Ä,B(311),B(312),B(313),B(314),
+"undockClear"};bool ஊ(int ϖ){switch(ϖ){case 0:case 3:case 4:case 5:case 6:case 7:case 8:case 9:case Ǳ:case 11:case 21:case 24:case 25
+:case 26:case 27:case 28:case 29:case Ǆ:case 31:case 32:case 33:case 34:case 35:case 36:case 37:case 38:case 39:case 40:
+case 41:case 42:case 43:case 45:case 46:case 47:case 54:case 58:case 59:case Ƌ:case 61:case 62:case 68:case 70:case 71:case
+72:case 73:case 74:case 75:case 78:case 79:case 83:case 84:case 85:case 86:case 87:case 90:case 96:case 98:case 99:case
+105:case 106:case 107:case 109:case 108:case 1:case 2:case 12:case 13:case 14:case 15:case 16:case 17:case 18:case 19:case
+20:case 22:case 23:case 44:case 49:case 50:case 51:case 52:case 53:case 55:case 56:case 57:case 63:case 64:case 69:case 77
+:case 80:case 81:case 82:case 89:case 91:case 92:case 93:case 94:case 95:case 97:case ǔ:return Ü;default:return ǖ;}}void
+ݾ(bool ނ=Ü){எ();ओ=ނ?ऒ:Ä;ݳ(0,ß?1:0);ݳ(3,Þ?1:0);ݵ(4,ð,ǖ);ݵ(5,ñ,Ü);ݵ(6,ò,Ü);ݳ(7,ă?1:0);ݳ(8,(int)Ă);ݵ(9,ē,ǖ);ݵ(Ǳ,Ĕ,Ü);ݴ(11,Ġ)
+;ݴ(21,ģ);ݶ(24,Å);ݳ(25,Ą?1:0);ݳ(26,Ĭ);ݳ(27,ą?1:0);ݵ(28,ĕ,ǖ);ݵ(29,Ė,ǖ);ݵ(Ǆ,ė,Ü);ݵ(31,Ę,Ü);ݳ(32,ć?1:0);ݳ(33,Ĉ?1:0);ݵ(34,Ě,ǖ)
+;ݵ(35,ě,Ü);ݵ(36,Ĝ,Ü);ݳ(37,ĵ);ݳ(38,Ć?1:0);ݳ(39,ƅ?1:0);ݳ(40,Ɗ);ݳ(41,ĭ);ݳ(42,ĉ?1:0);ݳ(43,Ċ?1:0);ݳ(45,Č?1:0);ݳ(46,č?1:0);ݳ(47
+,Ĳ);ݳ(54,Ď?1:0);ݳ(58,ď?1:0);ݳ(59,Đ?1:0);ݳ(Ƌ,đ?1:0);ݳ(61,Ē?1:0);ݳ(62,Ō);ݳ(68,(int)Ŝ);ݳ(70,Ş?1:0);ݳ(71,š);ݳ(72,Ţ);ݵ(73,Ŧ,ǖ)
+;ݵ(74,ŧ,Ü);ݵ(75,Ũ,Ü);ݳ(78,Ť);ݳ(79,(int)ŵ);ݳ(83,Ƈ);ݳ(84,Ɖ);ݳ(85,Ƃ?1:0);ݳ(86,ƃ?1:0);ݳ(87,Ƅ?1:0);ݳ(90,(int)ƫ);ݳ(96,Ǒ?1:0);ݳ(
+98,ƽ);ݳ(99,ƾ);ݳ(105,ʫ);ݳ(106,Ճ);ݷ(107,Ж);ݳ(108,Ԟ);ݷ(109,Ҫ);if(ނ)ݳ(1,à?1:0);if(ނ)ݳ(2,á?1:0);if(ނ)ݴ(12,ġ);if(ނ)ݴ(13,Ģ);if(ނ)
+ݴ(14,Ĥ);if(ނ)ݴ(15,ĥ);if(ނ)ݴ(16,Í);if(ނ)ݳ(17,Û?1:0);if(ނ)ݴ(18,L);if(ނ)ݴ(19,M);if(ނ)ݴ(20,N);if(ނ)ݴ(22,J);if(ނ)ݴ(23,K);if(ނ)
+ݳ(44,ċ?1:0);if(ނ)ݴ(49,Ǜ);if(ނ)ݴ(50,ǜ);if(ނ)ݵ(51,ȇ,ǖ);if(ނ)ݳ(52,Ǥ?1:0);if(ނ)ݳ(53,ǥ?1:0);if(ނ)ݵ(55,ĝ,ǖ);if(ނ)ݵ(56,Ğ,Ü);if(ނ
+)ݵ(57,ğ,Ü);if(ނ)ݳ(63,ō);if(ނ)ݳ(64,Ŏ);if(ނ)ݶ(69,ŝ);if(ނ)ݳ(77,ţ);if(ނ)ݵ(80,Ŷ,ǖ);if(ނ)ݵ(81,ŷ,Ü);if(ނ)ݵ(82,Ÿ,Ü);if(ނ)ݴ(89,R);
+if(ނ)ݳ(91,Ƹ);if(ނ)ݳ(92,ƹ);if(ނ)ݳ(93,ƺ);if(ނ)ݳ(94,ƻ);if(ނ)ݳ(95,ǐ?1:0);if(ނ)ݳ(97,Ƽ);if(ނ)ݵ(ǔ,ž,ǖ);}void ਯ(bool Ϋ=ǖ){if(!ݩ||(
+!Ϋ&&(ƿ==ݬ||ƿ==ݭ)))return;int ஏ=ݪ?ȴ(ݿ):ȴ(ݟ);if(!Ϋ&&(ݫ>=ஏ&&(ʔ!=Ȥ||Į!=0||р())))return;if(!Ϋ&&(ݫ>=ஏ&&!Ǘ()))return;ݭ=ƿ;int ɹ=ஏ
+;if(ݫ<ɹ){int Ā=ɷ(ɹ,ݫ+ݞ);while(ݫ<Ā){ހ(ݪ?ݫ:ݟ[ݫ]);ݫ++;}return;}if(ݮ==0){ݼ(ݤ,ݪ?Ȓ:Ȕ,ݱ);ݧ=ݤ.ToString();ݮ=ݪ?1:2;return;}if(ݮ==1)
+{ݼ(ݥ,Ȓ,ݱ);ݨ=ݥ.ToString();ݮ=2;return;}if(ݪ){if(ݯ==0){औ(ݧ,ݨ,Ä);ݰ=ݱ;for(int ɲ=0;ɲ<ȴ(ݠ);ɲ++){ޗ[ɲ]=ݢ[ݠ[ɲ]].ݜ;ޘ[ɲ]=Ü;}Ǯ=ǖ;Ȗ.
+Clear();ݯ=1;if(ܫ)return;}if(ܫ){var ކ=ޅ();if(ކ==Ȥ||Ȑ==Ȥ){ȧ(B(315));}else if(ݯ==1){Ȑ.CustomData=ݨ??Ä;ݯ=2;return;}else ކ.
+CustomData=ݧ;}}else{if(!क(ݧ)){ݎ();return;}Ǯ=Ü;}ݩ=ǖ;}void ހ(int ϖ){if(!ஊ(ϖ))return;ݝ ɀ=ݢ[ϖ];int ஐ=ݡ[ϖ];if(!ݪ&&ஐ>=0&&ޘ[ஐ]&&ɀ.ݜ==ޗ[ஐ]
+)return;var ݹ=ݪ?Ȓ:Ȕ;var ɚ=ݿ[ϖ];ݝ Ϛ=ݣ[ϖ];var ஒ=ݦ[ϖ]!=Ȥ&&Ϛ.ݙ==ɀ.ݙ&&(ɀ.ݙ==0||ɀ.ݙ==5?Ϛ.ݚ==ɀ.ݚ:ɀ.ݙ==1?Ϛ.ݛ==ɀ.ݛ:ɀ.ݙ==2||ɀ.ݙ==3?
+Ϛ.ݜ==ɀ.ݜ:string.Equals(Ϛ.ժ,ɀ.ժ,Ⱦ));if(!ஒ){ݦ[ϖ]=ɀ.ݙ==0?ɀ.ݚ.ToString(ҟ):ɀ.ݙ==1?ڂ(ɀ.ݛ):ɀ.ݙ==2?ٿ(ɀ.ݜ):ɀ.ݙ==3?ځ(ɀ.ݜ):ɀ.ݙ==4?ɀ.
+ժ??Ä:ɀ.ݚ!=0?ލ:"false";ݣ[ϖ]=ɀ;}MyIni ଋ=ݪ&&ݲ(ϖ)?ݥ:ݤ;ଋ.Set(ݹ,ɚ,ݦ[ϖ]);}void ष(){ݎ();ݏ(Ü);while(ݩ)ਯ(Ü);}void ଅ(){ݎ();ǰ=Ü;ݏ(ǖ);
+while(ݩ)ਯ(Ü);}void ଞ(MyIni ݸ){int ۼ;double ճ;Vector3D پ;long ஓ;int ஔ;var க=ǖ;ß=ގ(ݸ,ݿ[0],ß);à=ގ(ݸ,ݿ[1],à);á=ގ(ݸ,ݿ[2],á);Þ=ގ(ݸ,
+ݿ[3],Þ);ð=ங(ݸ,4,ð);ñ=ங(ݸ,5,ñ);ò=ங(ݸ,6,ò);ă=ގ(ݸ,ݿ[7],ă);if(int.TryParse(ތ(ݸ,ݿ[8],દ(((int)Ă))),out ۼ))Ă=(ü)ۼ;ē=ங(ݸ,9,ē);Ĕ=ங
+(ݸ,Ǳ,Ĕ);Ġ=ச(ݸ,11,Ġ);ġ=ஜ(ݸ,12,ġ,ά);Ģ=ஜ(ݸ,13,Ģ,ά);Ĥ=ஜ(ݸ,14,Ĥ,ά);ĥ=ஜ(ݸ,15,ĥ,ά);Í=ஞ(ݸ,16,Í,0,500);Û=ގ(ݸ,ݿ[17],Û);L=ச(ݸ,18,L);
+M=ச(ݸ,19,M);N=ச(ݸ,20,N);ģ=ச(ݸ,21,ģ);J=ஜ(ݸ,22,J,ά);K=ஞ(ݸ,23,K,1,ǔ);Å=ތ(ݸ,ݿ[24],Å);Ą=ގ(ݸ,ݿ[25],Ą);Ĭ=ட(ݸ,26,Ĭ);ą=ގ(ݸ,ݿ[27],ą
+);ĕ=ங(ݸ,28,ĕ);Ė=ங(ݸ,29,Ė);ė=ங(ݸ,Ǆ,ė);Ę=ங(ݸ,31,Ę);ć=ގ(ݸ,ݿ[32],ć);Ĉ=ގ(ݸ,ݿ[33],Ĉ);Ě=ங(ݸ,34,Ě);ě=ங(ݸ,35,ě);Ĝ=ங(ݸ,36,Ĝ);ĵ=ட(ݸ,
+37,ĵ);Ć=ގ(ݸ,ݿ[38],Ć);ƅ=ގ(ݸ,ݿ[39],ƅ);Ɗ=ட(ݸ,40,Ɗ);if(int.TryParse(ތ(ݸ,ݿ[41],ђ),out ۼ))ĭ=ʄ(0,ۼ);ĉ=ގ(ݸ,ݿ[42],ĉ);Ċ=ގ(ݸ,ݿ[43],Ċ)
+;ċ=ގ(ݸ,ݿ[44],ċ);Č=ގ(ݸ,ݿ[45],Č);č=ގ(ݸ,ݿ[46],č);Ĳ=ட(ݸ,47,Ĳ);Ǜ=ஜ(ݸ,49,Ǜ,0);ǜ=ஜ(ݸ,50,ǜ,0);ȇ=ங(ݸ,51,ȇ);Ǥ=ގ(ݸ,ݿ[52],Ǥ);ǥ=ގ(ݸ,ݿ[
+53],ǥ);Ď=ގ(ݸ,ݿ[54],Ď);ĝ=ங(ݸ,55,ĝ);Ğ=ங(ݸ,56,Ğ);ğ=ங(ݸ,57,ğ);ď=ގ(ݸ,ݿ[58],ď);Đ=ގ(ݸ,ݿ[59],Đ);đ=ގ(ݸ,ݿ[Ƌ],đ);Ē=ގ(ݸ,ݿ[61],Ē);if(
+int.TryParse(ތ(ݸ,ݿ[62],દ(Ō)),out ۼ))Ō=ʄ(0,ۼ);if(int.TryParse(ތ(ݸ,ݿ[63],દ(ō)),out ۼ))ō=ʄ(0,ۼ);if(int.TryParse(ތ(ݸ,ݿ[64],દ(Ŏ)
+),out ۼ))Ŏ=ʄ(0,ۼ);if(int.TryParse(ތ(ݸ,ݿ[68],દ(((int)Ŝ))),out ۼ)){if(ۼ<0||ۼ>(int)ś.Ś)ۼ=0;Ŝ=(ś)ۼ;}ŝ=ތ(ݸ,ݿ[69],ŝ);Ş=ގ(ݸ,ݿ[70
+],Ş);š=ட(ݸ,71,š);if(int.TryParse(ތ(ݸ,ݿ[72],દ(Ţ)),out ۼ))Ţ=ʄ(0,ۼ);Ŧ=ங(ݸ,73,Ŧ);ŧ=ங(ݸ,74,ŧ);Ũ=ங(ݸ,75,Ũ);if(int.TryParse(ތ(ݸ,
+ݿ[77],દ(ţ)),out ۼ))ţ=ʄ(0,ۼ);if(int.TryParse(ތ(ݸ,ݿ[78],ђ),out ۼ))Ť=ʄ(0,ۼ);if(int.TryParse(ތ(ݸ,ݿ[79],દ(((int)ŵ))),out ۼ)){
+if(ۼ==6||ۼ==11)ŵ=Ŵ.ű;else if(ۼ==Ǳ)ŵ=Ŵ.Ů;else if(ۼ==12){ŵ=Ŵ.ų;க=Ü;}else if(ۼ==0||ۼ==1||ۼ==2||ۼ==3||ۼ==4||ۼ==5||ۼ==7||ۼ==8||
+ۼ==9)ŵ=(Ŵ)ۼ;else ŵ=Ŵ.Ŀ;}Ŷ=ங(ݸ,80,Ŷ);ŷ=ங(ݸ,81,ŷ);Ÿ=ங(ݸ,82,Ÿ);if(int.TryParse(ތ(ݸ,ݿ[83],ђ),out ۼ))Ƈ=ʄ(0,ۼ);if(int.TryParse(
+ތ(ݸ,ݿ[84],ђ),out ۼ))Ɖ=ʄ(0,ۼ);Ƃ=க||ގ(ݸ,ݿ[85],Ƃ);ƃ=ގ(ݸ,ݿ[86],ƃ);Ƅ=ގ(ݸ,ݿ[87],Ƅ);if(փ(ތ(ݸ,ݿ[89],ތ(ݸ,B(316),ڃ(R))),out ճ))R=ճ;
+if(int.TryParse(ތ(ݸ,ݿ[90],દ(((int)ƫ))),out ۼ))ƫ=(ƪ)ۼ;Ƹ=ட(ݸ,91,Ƹ);ƹ=ட(ݸ,92,ƹ);ƺ=ட(ݸ,93,ƺ);ƻ=ட(ݸ,94,ƻ);ǐ=ގ(ݸ,ݿ[95],ǐ);Ǒ=ގ(ݸ,
+ݿ[96],Ǒ);if(int.TryParse(ތ(ݸ,ݿ[97],દ(Ƽ)),out ۼ))Ƽ=ʄ(0,ۼ);if(int.TryParse(ތ(ݸ,ݿ[98],ђ),out ۼ))ƽ=ʄ(0,ۼ);if(int.TryParse(ތ(ݸ
+,ݿ[99],ђ),out ۼ))ƾ=ʄ(0,ɷ(ǋ,ۼ));ž=ங(ݸ,ǔ,ž);long.TryParse(ތ(ݸ,ݿ[105],ђ),out ʫ);long.TryParse(ތ(ݸ,ݿ[106],ђ),out Ճ);Ж=ގ(ݸ,ݿ[
+107],ǖ);Ҫ=ގ(ݸ,ݿ[109],ǖ);if(!int.TryParse(ތ(ݸ,ݿ[108],ђ),out Ԟ)||Ԟ<0||Ԟ>2)Ԟ=0;}void ਸ਼(){if(Л())return;if(ŵ==Ŵ.Ŀ)return;if(ŵ==
+Ŵ.Ů||ŵ==Ŵ.Ű){Ɖ+=ʅ();int ண=ŵ==Ŵ.Ů?7200:Ľ;if(Ɖ>=ண){ԁ(ŵ==Ŵ.Ů?B(317):B(318));return;}}if(ŵ==Ŵ.Ŭ){if(!ʕ()&&!у())return;if(!ৰ()
+||ŷ.LengthSquared()<0.9)return;ҋ();if(ƫ!=ƪ.Ŀ||Ж){ŵ=Ŵ.ŭ;ǯ=Ü;}return;}if(ŵ==Ŵ.ŭ){if(ƫ!=ƪ.Ŀ||Ж)return;if(ʕ()||у())return;ð=Ŷ;
+ñ=ŷ;ò=Ÿ;Þ=Ü;ß=Ü;ģ=Ģ;ŵ=Ŵ.Ů;Ɖ=0;ǯ=Ü;ȧ(B(319));return;}if(ŵ==Ŵ.Ů){if(!κ())return;ß=ǖ;Þ=ǖ;ģ=0;ȯ();ŵ=Ŵ.ů;Ɖ=0;Ɔ=0;ǯ=Ü;ष();ج();Ҧ
+(Ҩ);ȧ(B(320));return;}if(ŵ==Ŵ.ů){ҩ();return;}if(ŵ==Ŵ.Ű){if(!झ)return;த();return;}if(ŵ==Ŵ.ű){if(ƫ!=ƪ.Ŀ||Ǒ)return;if(!ʕ()&&
+!у()){ң();return;}ŵ=Ŵ.Ų;ǯ=Ü;return;}if(ŵ==Ŵ.Ų){if(!ৰ())return;var ந=व.ঊ==ঔ&&व.ই==ঈ;if(ந){if(!ӟ())return;ҋ();if(!Ж)return;
+}ŵ=Ŵ.Ŀ;Ƃ=ǖ;Ɔ=0;ष();if(ந)return;ȧ(B(321));И();return;}if(ŵ==Ŵ.ų)ҧ(B(322));}void ਓ(){if(Л())return;if(Ŝ==ś.ŗ){if(ď)return;
+if(ʕ()||у()){ҏ();return;}ϣ();return;}if(Ŝ==ś.Ř){if(!ʕ()&&!у()){Ҋ();return;}if(ş||!ৰ())return;Ҍ();return;}if(Ŝ==ś.ř){if(ƫ!=
+ƪ.Ŀ||Ж)return;if(ʕ()||у()){Ҍ();return;}if(!Ҫ){ԁ(B(232));return;}Ŝ=ś.Ś;ţ=0;Ċ=Ü;ċ=ǖ;Ť=0;ǯ=Ü;ȧ(B(323));ҕ();return;}if(Ŝ==ś.Ś
+){if(!Ҫ){ԁ(B(232));return;}if(ƫ!=ƪ.Ŀ||Ǒ)return;if(ß&&Þ){if(!θ(ð,ñ,ò))return;ß=ǖ;Þ=ǖ;ģ=0;}ҕ();return;}}void த(){if(!झ)
+return;var ன=ञ;Ɔ=0;if(!ன){ŵ=Ŵ.Ŀ;Ƃ=Ü;ष();ȧ(B(324));И();return;}if(!ң())return;ŵ=Ŵ.ű;Ƃ=ǖ;ǯ=Ü;ȧ(B(325));}void क़(MyIni ݸ){var ப=Û;
+ġ=ம(ݸ,ୱ,ġ);Ģ=ம(ݸ,ஃ,Ģ);Ĥ=ம(ݸ,அ,Ĥ);ĥ=ம(ݸ,ஆ,ĥ);R=ம(ݸ,B(299),R);Í=ம(ݸ,B(251),Í);L=ம(ݸ,இ,L);M=ம(ݸ,ஈ,M);N=ம(ݸ,உ,N);J=ம(ݸ,B(254)
+,J);K=ம(ݸ,B(255),K);Ø=ம(ݸ,B(326),Ø);Ù=ம(ݸ,B(327),Ù);Ý=ਆ(ݸ,ய,B(328),Ý);Û=ਆ(ݸ,ய,B(252),Û);Ǧ=ਆ(ݸ,ய,B(329),Ǧ);ݐ(ਆ(ݸ,ய,B(330),
+ܫ));if(ப&&!Û)ӈ(ǖ);}void Ӣ(){}double ச(MyIni ݸ,int ϖ,double ދ){double ɀ;return փ(ތ(ݸ,ݿ[ϖ],ڃ(ދ)),out ɀ)?ɀ:ދ;}double ஜ(MyIni
+ݸ,int ϖ,double ދ,double ܗ){double ɀ;return փ(ތ(ݸ,ݿ[ϖ],ڃ(ދ)),out ɀ)?ʏ(ܗ,ɀ):ދ;}double ஞ(MyIni ݸ,int ϖ,double ދ,double ܗ,
+double ۓ){double ɀ;return փ(ތ(ݸ,ݿ[ϖ],ڃ(ދ)),out ɀ)?ʧ(ɀ,ܗ,ۓ):ދ;}Vector3D ங(MyIni ݸ,int ϖ,Vector3D ދ){Vector3D ɀ;return Ҟ(ތ(ݸ,ݿ[ϖ
+],ٿ(ދ)),out ɀ)?ɀ:ދ;}int ட(MyIni ݸ,int ϖ,int ދ){int ɀ;return int.TryParse(ތ(ݸ,ݿ[ϖ],દ(ދ)),out ɀ)?ɀ:ދ;}long য,ர,ற;bool ல;
+void Ӥ(){য=++ৡ;ர=ठ;ற=ड;ல=ǖ;ष();फ();}bool ӥ(){if(ர!=ठ||ற!=ड){Ӥ();return ǖ;}return ঢ়()&&য়-ऩ<=ৠ&&ல&&ǭ&&ǝ>=0&&ǝ<=ǔ&&ǟ>=0&&ǟ<=ǔ;}
+void ਈ(MyIni ݕ)=>ல=য!=0&&ऽ(ݕ,ৱ,B(166))==য&&ݕ.Get(ৱ,B(331)).ToInt64(Ĵ)==ர&&ݕ.Get(ৱ,ਏ).ToInt64(Ĵ)==ற&&އ(ݕ,ৱ,ঘ)==Å&&ਆ(ݕ,ৱ,B(332
+));class फ़{public string ॼ=Ä,ঊ=Ä,ঋ=Ä,ই=Ä,ধ=Ä;public bool উ(string ढ़,string ॾ,string य,bool ক){if(Ɇ(ढ़)||Ɇ(ॾ)||ढ़==ॼ)return
+ǖ;if(!य़(ढ़,ॼ))return ǖ;if(!ক&&ই!=Ä&&ই!=ள)return ǖ;ॼ=ढ़;ঊ=ॾ;ঋ=य??Ä;ই=ঈ;ধ=Ä;return Ü;}public bool ॻ(string ढ़,string Ɍ){if(ढ़!=
+ॼ||ই!=ঈ)return ǖ;ই=ழ;ধ=Ɍ??Ä;return Ü;}public bool श(string ढ़){if(ढ़!=ॼ||ই!=ழ)return ǖ;ই=ள;return Ü;}public string ஶ()=>
+"EMMA-OP-1\n"+வ(ॼ)+வ(ঊ)+வ(ঋ)+வ(ই)+வ(ধ);static string வ(string ɀ)=>દ(ȴ(ɀ))+ȷ+ɀ;public static bool य़(string ʹ,string Ϛ){int ɘ=ʹ==Ȥ?Ĵ:ʹ.
+LastIndexOf('/');long ஷ;if(ɘ<=0||!long.TryParse(ɛ(ʹ,ɘ+1),out ஷ)||ஷ<=0)return ǖ;if(Ɇ(Ϛ))return Ü;int ஸ=Ϛ.LastIndexOf('/');long ஹ;
+return ஸ==ɘ&&ə(ʹ,0,ɘ)==ə(Ϛ,0,ஸ)&&long.TryParse(ɛ(Ϛ,ஸ+1),out ஹ)&&ஷ>ஹ;}public bool আ(string ɀ){const string ௐ="EMMA-OP-1\n";if(ɀ
+==Ȥ||!Ƚ(ɀ,ௐ,Ⱦ))return ǖ;int Γ=ȴ(ௐ);string ढ़,ॾ,य,Ә,Ɍ;if(!ɢ(ɀ,ref Γ,out ढ़)||!ɢ(ɀ,ref Γ,out ॾ)||!ɢ(ɀ,ref Γ,out य)||!ɢ(ɀ,ref Γ
+,out Ә)||!ɢ(ɀ,ref Γ,out Ɍ)||Γ!=ȴ(ɀ))return ǖ;if(Ә!=Ä&&Ә!=ঈ&&Ә!=ழ&&Ә!=ள)return ǖ;if(Ә!=Ä&&(!य़(ढ़,Ä)||ȴ(ॾ)==0))return ǖ;if(Ә
+==Ä&&(ȴ(ढ़)!=0||ȴ(ॾ)!=0||ȴ(य)!=0||ȴ(Ɍ)!=0))return ǖ;ॼ=ढ़;ঊ=ॾ;ঋ=य;ই=Ә;ধ=Ɍ;return Ü;}static bool ɢ(string ɀ,ref int Γ,out
+string ݖ){ݖ=Ä;int Ā=ɀ.IndexOf(':',Γ),Ӻ;if(Ā<Γ||Ā-Γ>9||!int.TryParse(ə(ɀ,Γ,Ā-Γ),out Ӻ)||Ӻ<0||Ӻ>ȴ(ɀ)-Ā-1)return ǖ;ݖ=ə(ɀ,Ā+1,Ӻ);Γ
+=Ā+1+Ӻ;return Ü;}}string అ=Ä;bool ఆ;void எ(){MyIni ఇ=ȕ();ఈ(ఇ);ଧ(ఇ);అ=ఇ.ToString();}string ऑ(string ݕ){MyIni ଋ=ȕ(),ఇ=ȕ();
+if(!ଋ.TryParse(ݕ??Ä)||!ఇ.TryParse(అ))throw ɭ(B(333));var ఉ=ì<MyIniKey>();ଋ.GetKeys(ఉ);foreach(var ɚ in ఉ)if(ɚ.Section==ଡ||
+ɚ.Section==B(334)||ɚ.Section=="FleetBay"||ɚ.Section=="FleetRoute"||ɚ.Section==B(335)||Ƚ(ɚ.Section,B(336),Ⱦ)||ɚ.Section==
+"FleetBay0"||ɚ.Section=="FleetBay1"||ɚ.Section=="FleetBay2")ଋ.Delete(ɚ);ఉ.Clear();ఇ.GetKeys(ఉ);foreach(var ɚ in ఉ)ଋ.Set(ɚ,ఇ.Get(ɚ).
+ToString());return ଋ.ToString();}bool ଛ(MyIni ݑ){MyIni Ә=Ǯ&&Ȗ.ContainsKey(ଡ,ఊ)?Ȗ:ݑ;ఆ=ఋ(Ә);if(ఆ)ବ(Ә);return ఆ;}string ॡ=Ä;bool ॲ;
+void ਜ਼(string Ɋ)=>ॡ=Ɋ??Ä;void ਫ(){if(ȴ(ॡ)!=0)Echo(ॡ);}static class ਉ{public static bool ਊ(bool ఌ,bool ఎ,int ఏ,long ݺ,long ɱ,
+long ఐ,string ॿ,long ఒ,long ఓ,long ఔ,string క)=>ఌ&&ఎ&&ఏ>=0&&ఏ<=ৠ&&ɱ!=0&&ఐ>0&&ݺ==ఒ&&ɱ==ఓ&&ఐ==ఔ&&string.Equals(ॿ,క,Ⱦ);}void ଠ(
+MyIni ݸ){ଢ(ݸ,B(337),ʁ);ଢ(ݸ,B(338),ʂ);ݸ.Set(ଡ,B(339),ʃ);}void ନ(MyIni ݸ){ʁ=ପ(ݸ,B(337));ʂ=ପ(ݸ,B(338));ʃ=ऽ(ݸ,ଡ,B(339));}bool ऱ(
+string ɓ){var ݸ=ȕ();if(!ݸ.TryParse(ɓ))return ǖ;string ఘ=އ(ݸ,ఖ,గ),ɋ=އ(ݸ,ఖ,"carrier");var ɪ=ऽ(ݸ,ఖ,B(340));var Ʉ=ʐ==ख?ਚ==Ȥ?0:ʪ(ਚ)
+:ʪ(Me);if(ȴ(ఘ)==0||ȴ(ఘ)>116||ȴ(ɋ)==0||ɪ<=0||ऽ(ݸ,ఖ,"commander")!=Ʉ||ఘ.IndexOfAny(new[]{ɝ,ɑ,ɼ})>=0)return ǖ;if(ʁ==ఘ&&ʂ==ɋ&&
+ʃ==ɪ)return Ü;if(ʁ!=ఘ||ʂ!=ɋ)ક();ʁ=ఘ;ʂ=ɋ;ʃ=ɪ;ष();return Ü;}class ઈ{public readonly long জ;public long ঝ{get;set;}bool ఙ;
+public bool શ=>ఙ&&ঝ>0;public ઈ(long ઢ){জ=ઢ;}public bool ઓ(long ડ){ఙ=ǖ;if(ડ==ރ)return ǖ;ঝ=ડ;return Ü;}public bool ଇ(long ડ,long
+ઢ){if(ડ==0||ડ==ރ||ઢ!=জ)return ǖ;long ݺ=Math.Abs(ડ),Ϛ=Math.Abs(ঝ);if(ݺ<Ϛ||ݺ==Ϛ&&ঝ<0&&ડ>0)return ǖ;if(ঝ==ડ&&ఙ)return ǖ;ঝ=ડ;
+ఙ=Ü;return Ü;}public bool ૠ(){if(!શ)return ǖ;ঝ=-ঝ;return Ü;}}const string చ="EMMA-MODULE/0.9.00/1";IMyBroadcastListener ఛ
+;IMyProgrammableBlock ਚ;List<IMyProgrammableBlock>జ=ì<IMyProgrammableBlock>();int য়,ఝ=न;bool ఞ,ଜ,ଝ;string ੜ=B(341),ట=Ä;फ़
+व=new फ़();long ৡ;bool ঢ়()=>ఞ&&ਚ!=Ȥ&&!ਚ.Closed&&ਚ.Enabled&&ਚ.IsFunctional&&য়-ఝ<=ৠ;void ਤ(){ఛ=IGC.RegisterBroadcastListener
+(l.o(చ+ਟ+ʐ));if(ȴ(ట)==0)ట=ʪ(Me).ToString();ఠ();if(ଜ)ष();}void ఠ(){జ.Clear();ɮ.GetBlocksOfType(జ,ɯ=>ɰ(ɯ)==ɰ(Me)&&ɬ(ɯ)==घ);
+var ߘ=ȩ(జ)==1?జ[0]:null;if(ߘ!=ਚ){ਚ=ߘ;ఞ=ǖ;ఝ=न;}if(ߘ==Ȥ)ੜ=ȩ(జ)>1?B(342):"Missing "+घ;}void শ(string म,string य){if(ਚ==Ȥ||ਚ.
+Closed)return;IGC.SendBroadcastMessage(l.o(చ+ਟ+ग),new MyTuple<long,string,string>(ʪ(ਚ),म,य??Ä),TransmissionDistance.
+CurrentConstruct);}void ਬ(){য়++;if(য়%Ƌ==1)ఠ();int Ϝ=8;while(ఛ.HasPendingMessage&&Ϝ-->0){var Ѷ=ఛ.AcceptMessage();if(ਚ==Ȥ||Ѷ.Source!=ʪ(ਚ)
+||!(Ѷ.Data is MyTuple<long,string,string>))continue;var ݕ=(MyTuple<long,string,string>)Ѷ.Data;if(ݕ.Item1!=ʪ(Me))continue;
+if(ݕ.Item2==డ){ఞ=ݕ.Item3==చ;if(ఞ)ఝ=য়;else ੜ=B(343);}else if(ఞ){ఝ=য়;ঙ(ݕ.Item2,ݕ.Item3);}}if(য়%Ƌ==1){শ(డ,చ);if(ঢ়())फ();}if(ঢ়
+())ੜ=Ä;else if(ఞ)ੜ=B(344)+ग;}void ఈ(MyIni ݸ){ଢ(ݸ,ఊ,ʐ);ଢ(ݸ,ఢ,l.ȸ);ଢ(ݸ,ణ,చ);ଢ(ݸ,గ,ట);ݸ.Set(ଡ,త,ৡ);ଢ(ݸ,థ,व.ஶ());}bool ఋ(
+MyIni ݸ){ଝ=ଜ=ǖ;if(ପ(ݸ,ఊ)!=ʐ)return ǖ;ଜ=ݸ.Get(ଡ,ఢ).ToString(new ɉ().ȸ)!=l.ȸ;if(ଜ)return ǖ;var ద=ପ(ݸ,ణ);if(ద!=చ){ଝ=ద==B(345);if
+(ଝ){ట=ପ(ݸ,గ);ৡ=Math.Max(0,ऽ(ݸ,ଡ,త));}return ǖ;}ట=ପ(ݸ,గ);ৡ=ऽ(ݸ,ଡ,త);var ధ=new फ़();if(!ధ.আ(ପ(ݸ,థ)))return ǖ;व=ధ;return ȴ(ట)
+!=0&&ৡ>=0;}sealed class ఱ{public long న,ప=Ĵ;double ఫ;readonly long ઢ=DateTime.UtcNow.Ticks;bool ɴ;public void ਪ(long బ,
+double Ϛ){if(ప>=0){if(ɴ&&న++>=20&&Ϛ>=0&&!Ԁ(Ϛ))ఫ+=.005*Ϛ;var భ=Math.Max(0,బ-ప);if(భ>0)ఫ*=భ==1?.995:Math.Pow(.995,భ);}ప=బ;ɴ=Ü;}
+public void మ()=>ɴ=ǖ;public string ర(string య,long ढ़)=>B(346)+య+Ƀ+ढ़+Ƀ+ઢ+Ƀ+న+Ƀ+ఫ.ToString("R",ҟ);}ఱ ਨ=new ఱ();long ల=-60;string
+ళ=Ä;string দ(){if(ȴ(ళ)==0||ਨ.ప-ల>=Ƌ){ల=ਨ.ప;ళ=ਨ.ర(ʐ,ʪ(Me));}return ళ;}public void
+ Save
+(){ਨ.మ();ष();}const string వ="EMMA3_TIMER_LOG|1\n";const int శ=8192;readonly long ష=DateTime.UtcNow.Ticks;long స;List<
+IMyTimerBlock>హ=ì<IMyTimerBlock>();void ȧ(string Ɋ){if(ॲ)ਜ਼(Ɋ);if(!Ǧ)return;if(ȩ(Ȉ)>=Ǵ)Ȉ.RemoveAt(0);Ɋ=Ɋ??Ä;Ȉ.Add(ȴ(Ɋ)>2048?ə(Ɋ,0,2048
+)+"...":Ɋ);}void ȫ(){var ȹ="Script Log";var Ȼ=Ƚ(ʐ,"Miner",Ⱦ)?A(ȹ):S(ȹ);ɮ.GetBlocksOfType(హ,ކ=>ɰ(ކ)==ɰ(Me)&&ɬ(ކ)==Ȼ);if(ȩ(
+హ)!=1)return;var ఽ=హ[0];int ɹ=ʀ.ɽ(Ȉ,ǵ,4096);ǡ.Clear();for(int ɲ=0;ɲ<ɹ;ɲ++){ǡ.Append(ʪ(Me)).Append(':').Append(ష).Append(
+':').Append(స+ɲ+1).Append(ɝ);ʀ.ɿ(ǡ,Ȉ[ɲ]);ǡ.Append(ɑ);}var ౙ=ౘ(ఽ.CustomData,ǡ.ToString());if(ౙ==Ȥ||ɹ==0)return;ఽ.CustomData=
+ౙ;if(ఽ.CustomData!=ౙ)return;స+=ɹ;Ȉ.RemoveRange(0,ɹ);}string ౘ(string ౠ,string ଏ){if(Ɇ(ౠ))ౠ=వ;else if(!Ƚ(ౠ,వ,Ⱦ))return
+null;if(ȴ(ଏ)>శ-ȴ(వ))return null;int ౡ=ȴ(ౠ)+ȴ(ଏ)-శ;if(ౡ>0){int Ā=ౠ.IndexOf(ɑ,ౡ+ȴ(వ)-1);ౠ=వ+(Ā<0?Ä:ɛ(ౠ,Ā+1));}return ౠ+ଏ;}
+double ʌ,ʎ;long ʍ;static List<ߖ>ì<ߖ>()=>new List<ߖ>();static ArgumentException ɗ(string Ѷ)=>new ArgumentException(Ѷ);static
+Exception ɭ(string Ѷ)=>new Exception(Ѷ);static int ɷ(int ಅ,int ಆ)=>Math.Min(ಅ,ಆ);static int ʄ(int ಅ,int ಆ)=>Math.Max(ಅ,ಆ);static
+double ʏ(double ಅ,double ಆ)=>Math.Max(ಅ,ಆ);static double ͱ(double ಅ,double ಆ)=>Math.Min(ಅ,ಆ);static string ʑ(double ଚ,string ಅ
+=અ)=>ଚ.ToString(ಅ);static double ʧ(double ಅ,double ಆ,double ಇ)=>VRageMath.MathHelper.Clamp(ಅ,ಆ,ಇ);static double ζ(double
+ಅ)=>Math.Abs(ಅ);static bool ӿ(double ಅ)=>double.IsNaN(ಅ);static bool Ԁ(double ಅ)=>double.IsInfinity(ಅ);static string દ(
+int ଚ)=>ଚ.ToString();const object Ȥ=null;static string[]ξ(string ɀ)=>ɀ.Split(ɝ);static void চ(MyIni ݸ,string ɚ,long ɀ)=>ݸ.
+Set(ɥ,ɚ,ɀ);static void ট(MyIni ݸ,string ɚ,bool ɀ)=>ݸ.Set(ɥ,ɚ,ɀ);static void ড(MyIni ݸ,string ɚ,int ɀ)=>ݸ.Set(ɥ,ɚ,ɀ);static
+void থ(MyIni ݸ,string ɚ,string ɀ)=>ݸ.Set(ɥ,ɚ,ɀ);static void ଢ(MyIni ݸ,string ɚ,string ɀ)=>ݸ.Set(ଡ,ɚ,ɀ);static bool Ƚ(string
+ɀ,string ಈ,StringComparison ಉ=ɇ)=>ɀ.StartsWith(ಈ,ಉ);static string ɛ(string ɀ,int ಈ=8)=>ɀ.Substring(ಈ);static string ɒ(
+string ɀ)=>ɀ.Trim();static bool ɕ(string ɀ,string ಈ,StringComparison ಉ=ɇ)=>ɀ.Equals(ಈ,ಉ);static string ə(string ɀ,int ಈ,int ಉ)
+=>ɀ.Substring(ಈ,ಉ);static bool Ш(string ɀ,string ಈ)=>ɀ.StartsWith(ಈ);static string ɬ(Sandbox.ModAPI.Ingame.
+IMyTerminalBlock ԣ)=>ԣ.CustomName;static VRage.Game.ModAPI.Ingame.IMyCubeGrid ɰ(VRage.Game.ModAPI.Ingame.IMyCubeBlock ԣ)=>ԣ.CubeGrid;
+static long ʪ(VRage.Game.ModAPI.Ingame.IMyEntity ԣ)=>ԣ.EntityId;static int ȴ(string ɀ)=>ɀ.Length;static int ȴ(Array ɀ)=>ɀ.
+Length;static int ȩ<ߖ>(List<ߖ>ɀ)=>ɀ.Count;const double F=0.25,H=1.0,Æ=0.5,ʥ=0.001,Ͳ=0.05,Ί=0.2,Π=0.01,ά=0.1,в=.0001,બ=99.999;
+const int Ľ=600,Ĵ=-1,ũ=300,Ƌ=60,Ɛ=9999,ǁ=120,Ǆ=30,ǔ=100,Ǳ=10,न=-10000,ৠ=180;const char ɑ='\n',ɼ='\r',ɝ='|',բ=',';static
+string ѻ(ƪ ɀ){switch((int)ɀ){case 0:return"None";case 1:return B(347);case 2:return B(348);case 3:return B(349);case 4:return
+B(350);case 5:return B(351);case 6:return B(352);case 7:return B(353);case 8:return B(354);case 9:return B(355);default:
+return((int)ɀ).ToString();}}static string ѻ(ü ɀ){switch((int)ɀ){case 0:return ʚ;case 1:return"EnterLane";case 2:return B(356);
+case 3:return"Backout";default:return((int)ɀ).ToString();}}static readonly Vector3D ï=Vector3D.Zero;const
+MyShipConnectorStatus ʙ=MyShipConnectorStatus.Connected;const StringComparison ɇ=StringComparison.OrdinalIgnoreCase,Ⱦ=StringComparison.
+Ordinal;static System.Globalization.CultureInfo ҟ=System.Globalization.CultureInfo.InvariantCulture;static Vector3D ː(Vector3D
+ɀ)=>Vector3D.Normalize(ɀ);static double Ρ(Vector3D ಊ,Vector3D ϰ)=>Vector3D.Dot(ಊ,ϰ);static bool Ѕ(string ɀ)=>string.
+IsNullOrWhiteSpace(ɀ);static bool Ɇ(string ɀ)=>string.IsNullOrEmpty(ɀ);const long ރ=long.MinValue;static long ԓ=>DateTime.UtcNow.Ticks;
+IMyGridTerminalSystem ɮ=>GridTerminalSystem;static string ପ(MyIni ݸ,string ɚ,string ދ=Ä)=>އ(ݸ,ଡ,ɚ,ދ);static double ம(MyIni ݸ,string ɚ,double
+ދ=0)=>ਅ(ݸ,ய,ɚ,ދ);static string އ(MyIni ɀ,string ݹ,string ɚ,string ދ=Ä)=>ɀ.Get(ݹ,ɚ).ToString(ދ);static int ਇ(MyIni ɀ,
+string ݹ,string ɚ,int ދ=0)=>ɀ.Get(ݹ,ɚ).ToInt32(ދ);static bool ਆ(MyIni ɀ,string ݹ,string ɚ,bool ދ=ǖ)=>ɀ.Get(ݹ,ɚ).ToBoolean(ދ);
+static long ऽ(MyIni ɀ,string ݹ,string ɚ,long ދ=0)=>ɀ.Get(ݹ,ɚ).ToInt64(ދ);static double ਅ(MyIni ɀ,string ݹ,string ɚ,double ދ=0)
+=>ɀ.Get(ݹ,ɚ).ToDouble(ދ);static MyIni ȕ()=>new MyIni();const bool ǖ=false,Ü=true;const string ଡ="Module",ৱ="Supply",ݻ=
+"snapshotGeneration",ю="dock",а="reverse;",ї="undock",ঈ="accepted",ѕ="drillson",ʗ="Miner returning",Ѣ="minearea;",ম="deployRequest",ঘ=
+"mission",Ҩ="store_ready",ɥ="Pilot",ய="Settings",ӡ="disconnect",ळ="fleetGrant",ʖ="Miner docking",ভ="unloadRequest",ள=
+"acknowledged",ॽ="cancelled",ন="controlReply",ঢ="leaseCleared",র="pathComplete",గ="identity",ॴ="stop",ব="dockOther",Ƀ="|",ʉ="0.00",ڀ=
+"0.000000",ழ="finished",ও="hangar",ȓ="progress",ঐ="recall",త="sequence",ɟ="NameCarrier",ଦ="lastControl",ड़="Control",ఖ="Fleet",ख=
+"MinerPilot",ό="Nav;",ޕ="areaPlanUp",ੳ="cancelmine",е="hold;",ঌ="path",ॵ="reset",ɜ="MinerSlot",ɠ="NameMiner",ɖ="[EMMA]",Լ="docked",థ
+="operation",ল="pathIndex",ੲ="pathpause",Ԃ="phase ",প="status",ଥ="wasDocked",ђ="0",ह="Endpoint",ώ="GPS:",ɡ="Invalid ",ଣ=
+"lastStop",স="undocked",এ="Job",ਫ਼="pause",ତ="route",ё="start",ૡ=" epoch=",ॠ="command",Ԍ="connect",ग़="control",ణ="version",ȵ="-Mi "
+,ત="Deploy",W="Merger",ણ="Return",ஃ="SPEEDB",ୱ="SPEEDF",ঔ="park",অ="resume",ఊ="role",ॐ="source",ʒ="0.000",ȷ=":",அ="MINEH"
+,ஆ="MINEW",உ="TOFFF",இ="TOFFR",ஈ="TOFFU",డ="hello",ਏ="other",ȑ="state",Ⱥ=" ",અ="0.0",ӭ="% / ",ʚ="Idle",ॷ="hold",ఢ="pair",
+ލ="true",դ="1",Ѱ="\"",Щ="M|",Ѽ=".",ਟ="/",Ä="",ಋ="鱩挩岎詥猡嫌聥됀塌鹲덱愍鱡뎡塍詴匙䠐꘠茩塎鹬ꎑ䠐顰䇑卄ꢀ넁孍偩䐚壄补둉峍剄獊岎걯卉嬍꡵둑椌誇䍱壄芁鄂捍鉴ꎡ排皨䄂塎艣掩奊䑡ꌪ摅葬獡岑邌愁抐衤ꌩ寍鲃䒠昒傽䔩杊鲈茉塌ꡳ捉婎ꑵ萹咎颍댩巍Ꚃ危尌ꡰ厑䠏깰䎢嵍乧ꌢ䠓蚠\ua632䠍衦儁姍鑪鍪完ꚜ採怚驓䌚孍ꚹ掩壐犌葺明䫡䉩嬊恒䒒氄ꒋ猊旗계ꉉ啍苜琡灌䩥獹拔娠斲寔ꚰ霹竉䛟眱崊象匡奍ꩬ瑙敐䪇鑻毕虨䗱楍걯玩怎䉴뜢姐ꚝ瓺槎麾䝲洙惉隊䮐䈠蠁寊蹡按塔袵酱希䁭䎚憄戮荊抒諕ꝁ仛䰠咑厉깐錫嬍顯ꛉ崍鹰莁導껇떑䠓蒱䙫瓔錭뚳盥䑁戚唠艩蕙慌橤匲娢鼱䄁縎ꩱꎡ嵚䊂掚运Ꚅ摙挐岅瓢妒躠啙瀓䁥搫幘䋊噲甏蝋斣綞漥䥢谨꤄ꌌ郦鵆뇒僑惁䖹鈊걡匑夞衳䐱烍塭荺寍鹰뎩幍屴ꎲ巣䓓䛒崑誔钵枌纆捂嬔媩ꖴ溢땓뭚敗\uaacc皢祧뛇葳胢鄣愅䬣䘠珉慌뙥茨娐飿ꙹ恍屮䍽岧꽯䕙鮐ꂂ鑁成坞陪ꋑꊏ鑽攱泞垚怕䪩閎浍뒉돂齗峊䙚畍麅岳偟\ua6fa蟤网佦뒜炤鄨릹隨鎓ꓕ䠮醇貉ꗰ聣䎸资ꐠ놅偱䩣銑鵈衉뉡匍悊鈑尊桡捍嬎骅鐉暍聮捻尐ꂝ䔑茎뉲掑崒ꮂ䍱櫏䊁搟揓掌焂蒒暖꓂曷眩긲韔墱閥漫删瘛峙哎囒穓ꗀ蕓闞䋻韪羐団璄輡脐礀褫豉楜艥謾鬁顐蛠롕瘬憦綆념縺亟䮆렱놙偋䉟緙骈婐ꊅ咹棴뻡믋걡挚壒譅鐙蜌豦錱妎貒豁寲䩴澊颎镙䝒濅눩辳又噃䋹及䩓Ꟊ卾鼤䋾偊偔狹又恍鉡唈뉅龳褉羯抁及摇爩哊脡鈐夘詧Ꝺ壟钌贓凎硲땝凙䙥澾姹硲땝姙䙥摦奝畵摢擲ꜟ댢蘓芚厹幌ꓗ擁擲ꜟ띺於暁褹与눺八䠈艃懁繇䈭鄁婉ꩄ咡빍硛닮檑麙漻夝桵半斿暁褹篎懧댉걶ꑗ둁䠌奸獫栒\uaac9摴瘑墬獫孿漈蟲恿瘠條嬈肉腀䠶盌䕋旡炦鴻师鑰擒觱偣剷盌道䍉䠎鹤鿙륝ꠠ脆盙杛舔才造廈赅麁蕠孙銆铺儼桵半鸿肈뱐煌桤뎄旞鹍ꗑ女銕鳷敌繄磂뵐뢕䍰契怾굹䭈幍鈡匊橅畊从芏䍩牎멳涐擘餠鎂擩呤荳尕杍䎪冎傀帟憴䁆璊欠硵鐳詈暁렲䠹庋稢娈枀糺瀮驴箘欠瑥鐳戜顥\ua8da卐页䘡긎龔鎡뱐葲裥꺙鼚븒䧄罻䒺䠑餒錺虘벱涼ꔓꡯ吩岾腢Ꝩ富燃䑃蒄躬嘩랧䒑똒菙粳ꛏ撍鴁맡慡鳐绰嵼뼁됷뚑詳뎁礐ꨠ䢓杻湥鶻䮛欐꿺槐꓆딱娒끯錖뾌悅䄃䮪欐撊炐滏搟뿤鲆멪娑袣ꙑ䮍딐啰懱檓ꖛ蠻肕듸娑貒酅懛銗煊萢륷柢奱毕捂夬몓䩎挄窧柧奱뇕霒慍곋蓒ꆌ湳睓憣縭ꐬ䮶歹먒窨땹ꠘ奡ꭼ雡鹣碕萚냯枡䗊뽗竿䯌霫庚滒ꪨ뉡缑䮎煹仕莤녿朒蚷硣䜥庄Ꚉ䯊뚫崠䯼碗憺关긵腂孈欠鬮匳ꂳ䝳暺明ꞎ䵊邷鈠砍熌銂鱴䭌呺鷮讐躀壍긵腂孈睠끡伶ꩄ䖸鄅聧濛婺䠆辶謢瘍ꢻꮹꩅ櫉稒뛒ꯂ婻䠆炊铣簣泥된契贾듚漮胰䰈墛豥귡鍕ꨭ掁胇䀠頪䨐穣贷搌甄闊蘜轿䭒嵐誆碳\uab10逮ꄇ瘟䫭萬柌藗硄猒䫮ꕢ됌ꀮ帻朠똠ꄄ瘟䓭麒꧐肀놨䮱胰䌠脒뼎啵懱领녶\uab17縠絒窴湡糋掵뾿뵢聮聭ꎞ塙郙钹鏞鰲䗸朄纓絒窴湡糋掵榿ꌣ婔뜁嚺槳崂䪊꽄蒅攁壘穡ꅳ鷓邚莀䱼炕铯鼌边琩峘穩君䠪颈ꏉ渓땎攸掠䮽Ꙛ漖낞뙲ꁙ꣘厛踍鲀䑱煿摤䅲塄鴨囙黥ꏍ釀䠵磎矽덯騶鯞䶹維顲䨐䟗ꇚ鍕邏蔙犌屮匬䮅暞姪塠虷볎肔뺎ꓶ뤕됳䕈絴鲀誹簡蘠鹛莌晥䉬絴鲀誹濡놬栢怓湮䡥殞ꗤ凐ꠕ烵䡧莞邅댈똒誝ꅉ枅袮醗塒鴨咙旌姘ꓴ뤕됴䚸눐腑궰ꦅ珗嵒蜌葯厙嶐纚ꞎ犍䙬ꌺ榤䢗蛛䮞臨䟰筛䬅溺舤墓靳欐恦䅷痽甗ꢚ塉諮䚹䠺ꩥ䗥莽袚듹䮺巨듔智怮賁峺歉䪊뒗䚚䣗檎颃揉狤亶봕ꕒ唜䛂颍穤ꤌꘕ\ua7d4䩉냄潜飄袌ꢬ䚾䠺夏嗢莤颚䕲딳剳兵殤榘原痩䌗袜괕惗넇挡䲼菤埓讽拹룐룝冁붟衍뵼僋婏剩厈籄ꈪ复맢䆁仆嬠咁亨띚瑭晔꜎꒲䭐䬟붲惮褢谱奣륵藺亵肩滞絸ꕏ煰奶悩蘒塑爠捳聒ꩵ琭殑ꚇ䐩䰆뀻忂곣鉥撂挘聡ꛈ撍봁ꍫ峔碙茤筧迥昲詐枒磺啖䭵랪奌䮃䝥嬄誊ꎙ镅䶒瑺婍䛍褒䠖呬濚橖隇哑幼렮莫䠐恤啒貺ꪓ猋窷낹穲嬒Ꚋ䑺崒䙬暺묝帵袚ꆈ唝頯蓌朲摚慲鶿慰릹꜎譢揝鉫噩貺嚓鲒꿐鰮艰笧縠億둴仼뒺꒴顥뚻睶䐮瞉紒萠ꌩ慿䷿鲒䮣ꈮ鐇慎곋蓒ꆌ湳坓詉鲁乁ꀜ臢哸摕鯾搙滤獰霪巨硡Ꙝ漖䫼꼅懕詳뚹聢䉐鍍榛腾氃䠼䍩舜䯷䯴ꌺ芔褜駡륝뜢宂ꪓ硡Ꙝ漖郬瑓撈䎃䝡抝摃氚笈哨诒ꨝ飀浃笯ꮨ䳮瀵醝鯖ꨳꎵ봊惸몏埻敏抰璓塕䫮䕢䠚髄둱鰓钓됃虬貱ꐉ龔膕鍰嬎鱬띸딼괜瞱哢鉨뎁戔蓎ꍥ宑页ꍡ렅搠舝렷搠龥ꕌ艎盙돎䔺됁身桁植弾紡剂弦紡詒衏詆鑡狎끼琕睼䚃䅴榯䙤未奱臕捀虬Ꜻ䐝鍎砺搚냽嫢蒓暎붚欏僧䚾렲尉蜊頻뀌顂瑉ꕐ艎盙喎獁ꓢ뺈ꝝ镩計葩陉翿遅捌牌亜攱尡貂贑汎篣哣綫䋔많岎躈굙鑑搮觭欗ꅑ裭깕䩧䲪蝮虗坖痌鞙呶䠪徿甙婎弸䆕岄䪤䅂埚謅轑鑕筰轔깕䩧䲪蝮검由뀑籉鎝돕嵳翑矎鶜눧僉繋뉁弊鯭帽儠晥總袐䬏䚂轄벚敏嵑又ꐌ奎猩ꅲ渓廎搻ꟷ湦蓔崑臡瓰塒뉢摂ꟓ䓑댪藚墚厢峼鈻鑒눎䌉鎲詌낙맲漶䉗ꊑ褉橇伂焄边嬚뻍秃䢽奣餢雪睨彯竢艿鲁喡䮏迊莑櫫軏猩挰髪댳냍輹繸欢굒彡묆ꀳ爐症澢ꟲ客䢝茛뾣腡ꆈ欅ꤥ踹钗代됌ꁙ漙洙欝柙櫌暕擵掼戎陧ꐎ欅뭒闤峊撅䕤妯拪둣禔攓ꌝ峜뢕講ꞯ鴈餈宊릡褉寲詴䳱弡暿訡濏剐薖\uaa4f\ua4c9蓴炏偪䒼ꃿ髹䈈䳄鈺鑒눎냐뿂䯫确蛍ꪜ냃뒢暕幢䢓䠲䜟慶壹蚊蟹漍呃靪奧醪䍉鐷鰠硼ꤖ鬮硻ꤖ挽禗拒䲧ꎓ旔뙡꒖꤅挽뉯覠溦卂崒袼觮ꤗ蒂荫ꤗ塳䗦埚仝萛萏뱃茪萏꜎䆂仆\ua7d2긣ꁻ眹뒜头色䎹姹鹥ꛙ珙䜮鎷煌鉦闡嫢躦摂꺜鮥ꒉ孿誃挮砥螥摁孜誃謖恌譴䌎宄깥鱱릐醪䍉릷ꀠ汉埖皯祚峐罄畹諓ꢃ鱍挌岃댮禔ꈠ捳嬙躃듑紴窸嘻菹貅녷亗讎痁峼誗錖縑颅饲朝ꢼ꿽胐鰻噚嶐秉蓒寕諅襉䠜巾斞롽胏毄讳돡煱띌詮됹耔臼본奣뿽ꄃ奍躇蠂䠿羟茬뮳幐늹張秭潶秊桏舩뭏咞膕䠵蛭ꑁ귌롭䪂ꉊ䲇玚飌ꒃ纔넞斛螟卸猍槒壶䪑븡奣ꛟ暇炶ꗳ億蹰납卪怌뢆땍峅祼䢽慣ꓑ롁몒躀泗寍끢礅尝ꣷ罉壎雅䊄惟謽覙尢ꣷ莡瀻땉뎚惶睺吴蛽ꢁ茯營끅噱까詧爉峎穩鐛菭婥䌉哏둰鼗吢副絴翌夊鍉櫍毢늄艍達鎑睎ꙕ䌩恊忌錬草ꊙꝦ憒鹍藑곝癥䝦抝籖挤蕨啬ꈍ崌檁鿽偪ꡦ搉籈廴茬镭낱猧睳䡵划紞ꫝꐡ僺鍤睤奶衃䥍吚䛸色賫䣐就锈鶮䌫枚音䉯遒毫厤卒䊐佝悊麡䡁鉘懫向寔洈裱뫌ꑔ꞉琐旰ꊲ夣ꃐ䒗琘旰䯒밚ꪒꪆ箵恥늽憦欣舭鐸깗琴枤ꍐ厲奨鹍䗑匪穡䈣契奐錉蕛扴\ua7d2女ꋺ䘚ꝑ歬賭镭낱猧ꝳꝕ献纳ꦮ\ua4c9閺ꓺ龤ꛌꬆ嘇膩뗵頵굾弆掁걡愆笁嬞ꁡ玙閐夆疁簷窃瑃땞葈ꌥ箵穥瑃땞椳뎄崞닝蚚儭ꁥ蚉憓讞莩爛诋誱塲䲀铢恉詧깹未镙꺲未镙療她楖䌎憐犜䕕닙䉥鎑惍沜辟떓祖䐲頊飳䌉峎沃ꓥ偐꡴꼉藈噵몋뼉恳綒摌䌛哲綫瞱ꐌ哓ꙥ厙尓ꇎ壛벐鹇䒉䠼닄땎岶䛪뫧蘢嵿听恡偮䜇뢰䞪葻漫ꋐ迂鬌詄厁膚갠鯞䱹騲饖䭛譳鑣蜎䃠鯞䱹ꦭ婽渆䜄凚ꠕ䗛ꞯ䠠䏌腲댮璁䑒塛鴨琙ꎇ芅ꦁ漎뒿ꠘ鿡卷洏琓騮塩埓墂母症饢噑峹痚䫮拄斪ꍚ鴅뿽儃槗ꗝ藂仩卷䚇瑄撠䍃鏄鰲箠暮鲬翑槎闝扃胆鈻紂낻廵ꆍ纅噃荼岊軙䐉恊뗌剃夏赈抢癎䉧劂댐ꓺ꽌孤ꙡ犘煌ꔫ댾憌닄劆婨賝哚尽貂贑凎咦掄妐ꦢ繹抈ꃭ鎩鮖䀠頪橌衯䎩砷薀刷卢猍刲爢謇긁葈摓阢䯌区嗑櫥둹妬躐蟙堑뙐虗蝖ꃥꩄ咡빍鴬葱䠶盌厛䯻굒娉橓誟뉷槍齪뒺䠴鮜뉨儉塕눩묅鰸憠䯆砱潶啊桎鉉光驼ꞇ爐诋ꞁ蕐魊梭魩䁆咊锈䳰뢪棉咁孭計䉮뎡棉咁魭篢喃歭儾鳊ꞁ벐䦵氱䀯䀀"
+,ಌ="䌀䌇䌍䌘䌫䌹䍀䍇䍐䍛䍣䍲䍹䎉䎔䎡䎧䎲䏀䏈䏒䏛䏭䏶䐀䐌䐓䐗䐞䐥䐰䐺䐾䑅䑋䑑䑕䑙䑞䑣䑩䑮䑵䑸䒌䒗䒯䒶䓁䓘䓬䔀䔈䔋䔕䔛䔪䔺䕁䕆䕏䕜䕠䕩䕺䖅䖘䖭䖸䗌䗛䗦䗼䘏䘣䘶䙃䙐䙠䙮䚄䚐䚘䚝䚩䚻䛆䛎䛒䛥䛱䛽䜌䜕䜟䜪䜷䝃䝝䝯䝳䝾䞅䞋䞪䞿䟃䟉䟒䟛䟧䟴䟺䠂䠉䠘䠣䠽䡛䡪䢀䢕䢣䢯䢳䣂䣕䣤䣰䤋䤕䤸䤿䥆䥊䥍䥐䥓䥖䥙䥜䥹䦅䦌䦛䦠䦥䦫䦯䦲䦵䦺䦾䧅䧌䧘䧛䧠䧪䧮䧲䧺䨂䨆䨍䨔䨘䨠䨣䨮䨱䨵䨼䩇䩓䩗䩜䩤䩫䩮䩳䩾䪁䪙䪧䫈䫫䫼䬗䬜䬣䬩䬵䬹䭆䭑䭖䭞䭢䭧䭬䭲䮓䮚䮨䮭䮼䯈䯋䯐䯔䯚䯟䯢䯨䰁䰈䰎䰒䰘䰜䰬䰴䰻䱖䱨䱾䲂䲈䲔䲡䲩䲲䲾䳃䳈䳌䳒䳘䳜䳠䳤䳫䳷䳾䴀䴅䴌䴓䴗䴜䴟䴩䴳䴻䵈䵘䵞䵤䵨䵮䵷䶀䶈䶎䶕䶛䶢䶪䶭䶱䶸䷀䷉䷎䷔䷘䷜䷠䷤䷬䷲䷺丁丈下丏丒丙丞两丩中丰丳丸乂么乒乛乣乧乱乸乽予互井亘亣亭亵亻仃仆仌仧仰仸伆众伨伳伹佊佡佷侃侑侔侠侩侱侷俊俏俕俜俢俥俧俫俰俽倆倎倞倩倮倲倵倻偂偌偑偖做偝"
+;static string[]ಎ=new string[357];static int ಏ(int ɯ){ɯ*=9;int ɲ=ɯ/15;return((ಋ[ɲ]-16384|(ಋ[ɲ+1]-16384)<<15)>>(ɯ%15))&511
+;}static void ಐ(System.Text.StringBuilder ڄ,int ޑ){if(ޑ<128)ڄ.Append((char)ޑ);else{int ɯ=(ޑ-128)*2;ಐ(ڄ,ಏ(ɯ));ಐ(ڄ,ಏ(ɯ+1));
+}}static string B(int ۼ){if(ಎ[ۼ]!=null)return ಎ[ۼ];var ڄ=new System.Text.StringBuilder();for(int ɯ=ಌ[ۼ]-16384;ɯ<ಌ[ۼ+1]-
+16384;ɯ++)ಐ(ڄ,ಏ(ɯ));return ಎ[ۼ]=ڄ.ToString();}

@@ -24,6 +24,9 @@ namespace EMMA3.Client
         private string catalogSnapshot;
         private string catalogSelected;
         private ItemCatalog catalog;
+        private string catalogRecipes;
+        private string displayCatalog = "";
+        private readonly Dictionary<string, string> assemblerItems = new Dictionary<string, string>(StringComparer.Ordinal);
         private int nextUpdate;
         private int nextItem;
         public OreSelection NeededOres { get; private set; } = new OreSelection();
@@ -37,6 +40,7 @@ namespace EMMA3.Client
             public string Blueprint;
             public double SimulationTick;
             public bool Confirmed;
+            public double? MissingSince;
             public double Cycles;
             public ProductionRecipe Recipe;
         }
@@ -46,7 +50,8 @@ namespace EMMA3.Client
             string snapshot = bridge.Get("itemsCatalog");
             string selected = bridge.Get("enabledItems");
             string signature = selected + "\n" + bridge.Get("selectionMode") + bridge.Get("autonomousMining") + bridge.Get("allowMovement");
-            bool catalogChanged = catalog == null || snapshot != catalogSnapshot;
+            bool itemsMode = bridge.Get("selectionMode").Equals("Items", StringComparison.OrdinalIgnoreCase);
+            bool catalogChanged = itemsMode && (catalog == null || snapshot != catalogSnapshot);
             if (!force && !catalogChanged && signature == selectionSignature && frame < nextUpdate)
                 return;
             selectionSignature = signature;
@@ -55,18 +60,30 @@ namespace EMMA3.Client
             RefineryRequired.Clear();
             RefineryDeficit.Clear();
             Error = "";
-            if (catalogChanged)
+            if (!itemsMode)
+            {
+                bridge.Remove("assemblerItems");
+                Status = "Off; existing queued work is retained";
+                return;
+            }
+            RefreshRecipes(resources.CarrierBlocks);
+            if (catalogChanged || catalogRecipes != recipeSignature)
             {
                 catalogSnapshot = snapshot;
+                catalogRecipes = recipeSignature;
                 catalogSelected = null;
-                catalog = ItemCatalog.FromSnapshot(snapshot);
+                // Older LCDs used this specific error to represent an absent optional timer.
+                string shortlist = snapshot == "error:Missing EMM-A Ca Items timer." ? "1:" : snapshot;
+                catalog = ItemCatalog.FromSnapshot(shortlist).AvailableRecipes(assemblerItems);
+                displayCatalog = catalog.DisplaySnapshot();
             }
+            bridge.Set("assemblerItems", displayCatalog);
             if (selected != catalogSelected)
             {
                 catalogSelected = selected;
                 catalog.ApplySelection(selected);
             }
-            if (!bridge.Get("selectionMode").Equals("Items", StringComparison.OrdinalIgnoreCase) || !bridge.GetBool("autonomousMining"))
+            if (!bridge.GetBool("autonomousMining"))
             {
                 Status = "Off; existing queued work is retained";
                 return;
@@ -83,7 +100,6 @@ namespace EMMA3.Client
                 Status = "Select Y items on the carrier LCD";
                 return;
             }
-            RefreshRecipes(resources.CarrierBlocks);
             foreach (var pair in variants)
                 recipes[pair.Key] = AvailableVariant(pair.Key, true) ?? pair.Value[0];
             foreach (string item in sources.Keys.ToArray())
@@ -186,7 +202,13 @@ namespace EMMA3.Client
                 // Register before the request: single-player may acknowledge synchronously.
                 pending[machine.EntityId] = new Pending { Machine = machine, Blueprint = recipe.Id, SimulationTick = EmmaTiming.GameSimulationTime.Ticks, Cycles = cycles, Recipe = recipe };
                 machine.QueueChanged += OnQueueChanged;
-                machine.AddQueueItemRequest(blueprint, (MyFixedPoint)cycles);
+                try { machine.AddQueueItemRequest(blueprint, (MyFixedPoint)cycles); }
+                catch
+                {
+                    machine.QueueChanged -= OnQueueChanged;
+                    pending.Remove(machine.EntityId);
+                    throw;
+                }
                 foreach (var input in recipe.Inputs)
                     Deduct(physical, input.Key, input.Value * cycles);
                 added++;
@@ -286,11 +308,26 @@ namespace EMMA3.Client
                     : machine.UpgradeValues["Effectiveness"].ToString("R", CultureInfo.InvariantCulture));
                 signature.Append(';');
             }
-            if (signature.ToString() == recipeSignature)
+            foreach (var request in pending.Values.ToArray())
+            {
+                if (found.Contains(request.Machine))
+                {
+                    request.MissingSince = null;
+                    OnQueueChanged(request.Machine);
+                    continue;
+                }
+                double now = EmmaTiming.GameSimulationTime.Ticks;
+                if (!request.MissingSince.HasValue) request.MissingSince = now;
+                if (!request.Confirmed && now - request.MissingSince.Value < 1800) continue;
+                request.Machine.QueueChanged -= OnQueueChanged;
+                pending.Remove(request.Machine.EntityId);
+            }
+            if (signature.ToString() == recipeSignature && found.All(m => machines.TryGetValue(m.EntityId, out var old) && ReferenceEquals(old, m)))
                 return;
             recipeSignature = signature.ToString();
             recipes.Clear();
             variants.Clear();
+            assemblerItems.Clear();
             sources.Clear();
             machines.Clear();
             foreach (var machine in found)
@@ -308,6 +345,7 @@ namespace EMMA3.Client
                             continue;
                         string id = blueprint.Id.ToString();
                         var assembler = machine as MyAssembler;
+                        if (assembler != null && !machine.CanUseBlueprint(blueprint)) continue;
                         var recipe = new ProductionRecipe { Id = id, Machine = machine.EntityId, Refinery = assembler == null, Atomic = blueprint.Atomic };
                         double efficiency = assembler == null ? 1 : assembler.GetEfficiencyMultiplierForBlueprint(blueprint);
                         double yield = assembler == null ? ((MyRefineryDefinition)definition).MaterialEfficiency * machine.UpgradeValues["Effectiveness"] : 1;
@@ -324,6 +362,12 @@ namespace EMMA3.Client
                         {
                             variants[id] = choices = new List<ProductionRecipe>();
                             recipes[id] = recipe;
+                        }
+                        if (assembler != null && !assemblerItems.ContainsKey(id))
+                        {
+                            string label = blueprint.DisplayNameText;
+                            if (string.IsNullOrWhiteSpace(label)) label = blueprint.Id.SubtypeName;
+                            assemblerItems.Add(id, label.Replace('\r', ' ').Replace('\n', ' ').Trim());
                         }
                         if (!choices.Any(x => x.Machine == machine.EntityId))
                             choices.Add(recipe);
@@ -342,6 +386,7 @@ namespace EMMA3.Client
 
         private static bool IsProductionWriter(BlockContext context, List<IMyTerminalBlock> blocks)
         {
+            if (!context.IsCarrierOccupied) return false;
             long seat = context.OccupiedController?.EntityId ?? 0;
             if (seat == 0)
                 return false;

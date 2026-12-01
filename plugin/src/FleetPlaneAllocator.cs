@@ -13,6 +13,9 @@ namespace EMMA3.Client
     {
         internal sealed class Volume
         {
+            public int PlaneIndex = -1, Owner = -1;
+            public bool IsApproach;
+            public int BorderMask;
             public Vector3D Center;
             public Vector3D[] Axis;
             public double[] Half;
@@ -38,49 +41,70 @@ namespace EMMA3.Client
             for (int i = 0; i < lanes; i++)
             {
                 if (skipped.Contains(i)) continue;
-                double depth = plane.LaneDepths.Count == 0 ? plane.Depth : plane.LaneDepths[i];
-                if (!Finite(depth) || depth < 0) throw new ArgumentException("Mining depth must be finite and nonnegative.");
-                var ranges = new List<DepthInterval>();
-                if (plane.LaneDestructionRanges.Count > 0 && plane.LaneDestructionRanges[i] != null)
-                    foreach (DepthInterval interval in plane.LaneDestructionRanges[i])
-                    {
-                        if (!Finite(interval.Start) || !Finite(interval.End) || interval.End < interval.Start)
-                            throw new ArgumentException("Invalid destruction interval.");
-                        double start = Math.Max(0, interval.Start), end = Math.Min(depth, interval.End);
-                        if (end > start) ranges.Add(new DepthInterval(start, end));
-                    }
-                ranges.Sort((a, b) => a.Start.CompareTo(b.Start));
-                double destruction = 0, from = 0, to = 0;
-                foreach (DepthInterval interval in ranges)
-                {
-                    if (interval.Start > to) { destruction += to - from; from = interval.Start; to = interval.End; }
-                    else to = Math.Max(to, interval.End);
-                }
-                destruction += to - from;
-                total += depth - 0.5 * destruction;
+                total += LaneWeight(plane, i);
             }
             if (!Finite(total)) throw new ArgumentException("Plane work exceeds the supported range.");
             return total;
         }
-        public static FleetPlaneAllocation Assign(IList<MiningPlane> planes, int miners, double laneWidth, double laneHeight, double padding, Action cancellation = null)
+        internal static double LaneWeight(MiningPlane plane, int i)
         {
-            if (planes == null || miners < 1 || miners > 3 || !Finite(padding) || padding < 0) throw new ArgumentException("Invalid fleet assignment settings.");
+            double depth = plane.LaneDepths.Count == 0 ? plane.Depth : plane.LaneDepths[i];
+            if (!Finite(depth) || depth < 0) throw new ArgumentException("Mining depth must be finite and nonnegative.");
+            var ranges = new List<DepthInterval>();
+            if (plane.LaneDestructionRanges.Count > 0 && plane.LaneDestructionRanges[i] != null)
+                foreach (DepthInterval interval in plane.LaneDestructionRanges[i])
+                {
+                    if (!Finite(interval.Start) || !Finite(interval.End) || interval.End < interval.Start)
+                        throw new ArgumentException("Invalid destruction interval.");
+                    double start = Math.Max(0, interval.Start), end = Math.Min(depth, interval.End);
+                    if (end > start) ranges.Add(new DepthInterval(start, end));
+                }
+            ranges.Sort((a, b) => a.Start.CompareTo(b.Start));
+            double destruction = 0, from = 0, to = 0;
+            foreach (DepthInterval interval in ranges)
+            {
+                if (interval.Start > to) { destruction += to - from; from = interval.Start; to = interval.End; }
+                else to = Math.Max(to, interval.End);
+            }
+            destruction += to - from;
+            return depth - 0.5 * destruction;
+        }
+        public static FleetPlaneAllocation Assign(IList<MiningPlane> planes, int miners, double laneWidth, double laneHeight, double padding, Action cancellation = null, double? transitPadding = null, double? approachWidth = null)
+        {
+            if (planes == null || miners < 1 || miners > 4 || !Finite(padding) || padding < 0 || transitPadding.HasValue && (!Finite(transitPadding.Value) || transitPadding.Value < 0)) throw new ArgumentException("Invalid fleet assignment settings.");
+            double width = approachWidth ?? laneWidth;
+            if (!Positive(width)) throw new ArgumentException("Invalid Miner approach width.");
             int count = planes.Count;
             var result = new FleetPlaneAllocation { Owners = new int[count], Components = new int[count], Work = new double[miners] };
             var parent = new int[count]; var weights = new double[count]; var boxes = new Volume[count];
+            var transitBoxes = new Volume[count];
+            var approachBoxes = new Volume[count];
             for (int i = 0; i < count; i++)
             {
                 cancellation?.Invoke();
                 parent[i] = i; result.Owners[i] = result.Components[i] = -1;
                 weights[i] = Weight(planes[i], laneWidth, laneHeight);
-                if (weights[i] > 0) boxes[i] = Box(planes[i], padding, false);
+                if (weights[i] <= 0) continue;
+                boxes[i] = Box(planes[i], padding, false);
+                if (transitPadding.HasValue)
+                {
+                    transitBoxes[i] = Box(planes[i], transitPadding.Value);
+                    approachBoxes[i] = ApproachBox(planes[i], transitBoxes[i].Axis, width);
+                }
             }
             for (int i = 0; i < count; i++)
             {
                 cancellation?.Invoke();
                 if (boxes[i] == null) continue;
                 for (int j = 0; j < i; j++)
-                    if (boxes[j] != null && Intersects(boxes[i], boxes[j]))
+                    // Staging is settings-dependent (not necessarily the 50m
+                    // assignment margin). Approach and reverse withdrawal are
+                    // mandatory straight legs, so conflicting work is indivisible.
+                    if (boxes[j] != null && (Intersects(boxes[i], boxes[j])
+                        || transitPadding.HasValue && (IntersectsSegment(transitBoxes[j], planes[i].Staging, planes[i].Center)
+                        || IntersectsSegment(transitBoxes[i], planes[j].Staging, planes[j].Center)
+                        || IntersectsSegment(approachBoxes[j], planes[i].Staging, planes[i].Center)
+                        || IntersectsSegment(approachBoxes[i], planes[j].Staging, planes[j].Center))))
                     {
                         int a = Root(parent, i), b = Root(parent, j);
                         parent[Math.Max(a, b)] = Math.Min(a, b);
@@ -111,16 +135,42 @@ namespace EMMA3.Client
             while (parent[node] != node) { parent[node] = parent[parent[node]]; node = parent[node]; }
             return node;
         }
-        public static List<Volume> Reservations(IList<MiningPlane> planes, int[] owners, int miner, double padding)
+        public static List<Volume> Reservations(IList<MiningPlane> planes, int[] owners, int miner, double padding, double? approachWidth = null)
         {
+            if (approachWidth.HasValue && !Positive(approachWidth.Value)) throw new ArgumentException("Invalid Miner approach width.");
             var result = new List<Volume>();
-            for (int i = 0; i < planes.Count; i++) if (owners[i] >= 0 && owners[i] != miner) result.Add(Box(planes[i], padding));
+            for (int i = 0; i < planes.Count; i++) if (owners[i] >= 0 && owners[i] != miner)
+            {
+                var volume = Box(planes[i], padding); volume.PlaneIndex = i; volume.Owner = owners[i]; result.Add(volume);
+                if (approachWidth.HasValue)
+                {
+                    var approach = ApproachBox(planes[i], volume.Axis, approachWidth.Value);
+                    approach.PlaneIndex = i; approach.Owner = owners[i];
+                    result.Add(approach);
+                }
+            }
             return result;
+        }
+        private static Volume ApproachBox(MiningPlane plane, Vector3D[] axes, double width)
+        {
+            double staging = Vector3D.Dot(plane.Staging - plane.Center, axes[2]);
+            if (!Finite(staging)) throw new ArgumentException("Invalid mining staging point.");
+            return new Volume
+            {
+                IsApproach = true,
+                Center = plane.Center + axes[2] * (staging * 0.5),
+                Axis = axes,
+                Half = new[] { plane.Width * 0.5 + width, plane.Height * 0.5 + width, Math.Abs(staging) * 0.5 }
+            };
         }
         public static bool Clear(IList<Volume> volumes, Vector3D from, Vector3D to)
         {
             foreach (Volume volume in volumes)
-            {
+                if (IntersectsSegment(volume, from, to)) return false;
+            return true;
+        }
+        public static bool IntersectsSegment(Volume volume, Vector3D from, Vector3D to)
+        {
                 Vector3D delta = to - from, start = from - volume.Center;
                 double enter = 0, leave = 1;
                 for (int axis = 0; axis < 3; axis++)
@@ -135,9 +185,7 @@ namespace EMMA3.Client
                         if (enter > leave) break;
                     }
                 }
-                if (enter <= leave) return false;
-            }
-            return true;
+                return enter <= leave;
         }
         public static BoundingBoxD Bounds(Volume volume)
         {

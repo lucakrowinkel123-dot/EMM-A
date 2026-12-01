@@ -10,7 +10,7 @@ namespace EMMA3.Client
     internal sealed partial class Emma3Controller
     {
         private string CarrierInfoTimerName { get { return blocks.Names.Ca("Plugin Info"); } }
-        private string MinerInfoTimerName { get { return blocks.Names.Mi("Plugin Info"); } }
+        private string MinerInfoTimerName => MinerEndpointNames.Read(blocks.Names, blocks.MinerPb)?.Mi("Plugin Info");
         private IMyTimerBlock lastCarrierInfoTimer;
         private IMyTimerBlock lastMinerInfoTimer;
         private long minerInfoLookupOwner;
@@ -34,7 +34,8 @@ namespace EMMA3.Client
             if (miner == null || miner.EntityId == minerInfoLookupOwner)
                 return;
             minerInfoLookupOwner = miner.EntityId;
-            lastMinerInfoTimer = FindExactTimerOnGrid(miner, MinerInfoTimerName);
+            string name = MinerEndpointNames.Read(blocks.Names, miner)?.Mi("Plugin Info");
+            lastMinerInfoTimer = name == null ? null : FindExactTimerOnGrid(miner, name);
         }
 
         private IMyTimerBlock FindExactTimerOnGrid(IMyProgrammableBlock owner, string exactName)
@@ -62,15 +63,17 @@ namespace EMMA3.Client
 
         private string GetMinerPluginInfo(IMyProgrammableBlock miner)
         {
-            if (miner == null) return "";
+            var names = MinerEndpointNames.Read(blocks.Names, miner);
+            if (names == null) return "";
+            string name = names.Mi("Plugin Info");
             IMyTimerBlock timer;
-            if (minerInfoTimers.TryGetValue(miner.EntityId, out timer) && TimerBelongsTo(timer, miner, MinerInfoTimerName)) return timer.CustomData ?? "";
-            if (TimerBelongsTo(lastMinerInfoTimer, miner, MinerInfoTimerName))
+            if (minerInfoTimers.TryGetValue(miner.EntityId, out timer) && TimerBelongsTo(timer, miner, name)) return timer.CustomData ?? "";
+            if (TimerBelongsTo(lastMinerInfoTimer, miner, name))
                 return lastMinerInfoTimer.CustomData ?? "";
             int next;
             if (!minerInfoRetryFrames.TryGetValue(miner.EntityId, out next) || frame >= next)
             {
-                minerInfoRetryFrames[miner.EntityId] = frame + 60; timer = FindExactTimerOnGrid(miner, MinerInfoTimerName);
+                minerInfoRetryFrames[miner.EntityId] = frame + 60; timer = FindExactTimerOnGrid(miner, name);
                 if (timer != null) { minerInfoTimers[miner.EntityId] = timer; return timer.CustomData ?? ""; }
             }
             return miner?.DetailedInfo ?? "";

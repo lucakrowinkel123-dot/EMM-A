@@ -88,6 +88,7 @@ namespace EMMA3.Client
             get; private set;
         }
         public IMyProgrammableBlock CarrierLcdPb;
+        public IMyProgrammableBlock CarrierFleetPb { get; private set; }
         public IMyProgrammableBlock CarrierPilotPb { get; private set; }
         public IMyProgrammableBlock MinerPilotPb { get; private set; }
         public IMyTextPanel CarrierLcdMain
@@ -121,16 +122,49 @@ namespace EMMA3.Client
         {
             get; private set;
         }
+        public bool IsCarrierOccupied => OccupiedController != null && OccupiedController.CubeGrid == ControlledGrid;
 
-        public bool Refresh()
+        public static bool TryOccupiedCarrier(out long gridId, out string name)
+        {
+            gridId = 0;
+            name = "";
+            var controlled = MyAPIGateway.Session?.ControlledObject as IMyControllableEntity;
+            var seat = controlled?.Entity as IMyShipController;
+            var grid = seat?.CubeGrid as IMyCubeGrid;
+            if (grid == null || !TryReadCarrierName(grid, out name)) return false;
+            gridId = grid.EntityId;
+            return true;
+        }
+
+        internal static bool TryReadCarrierName(IMyCubeGrid grid, out string name)
+        {
+            name = "";
+            var terminal = MyAPIGateway.TerminalActionsHelper?.GetTerminalSystemForGrid(grid);
+            if (terminal == null) return false;
+            var local = new List<IMyTerminalBlock>();
+            terminal.GetBlocks(local);
+            IMyProgrammableBlock commander;
+            ShipNames names;
+            if (!TryFindCarrier(local, grid, out commander, out names)) return false;
+            name = names.Carrier;
+            return true;
+        }
+
+        public static bool CarrierGridAvailable(long gridId)
+        {
+            VRage.ModAPI.IMyEntity entity;
+            return MyAPIGateway.Entities.TryGetEntityById(gridId, out entity)
+                && entity is IMyCubeGrid && !entity.Closed && !entity.MarkedForClose;
+        }
+
+        public bool Refresh(long pinnedGrid, string pinnedName)
         {
             Clear();
             var controlled = MyAPIGateway.Session?.ControlledObject as IMyControllableEntity;
-            var occupiedBlock = controlled?.Entity as IMyCubeBlock;
             OccupiedController = controlled?.Entity as IMyShipController;
-            ControlledGrid = occupiedBlock?.CubeGrid;
-            if (ControlledGrid != null) oreScanner.Clear();
-            if (ControlledGrid == null || OccupiedController == null)
+            VRage.ModAPI.IMyEntity entity;
+            if (!MyAPIGateway.Entities.TryGetEntityById(pinnedGrid, out entity)
+                || entity.Closed || entity.MarkedForClose || (ControlledGrid = entity as IMyCubeGrid) == null)
             {
                 Problem = "sit in a Carrier cockpit";
                 return false;
@@ -145,20 +179,13 @@ namespace EMMA3.Client
 
             blocks.Clear();
             terminal.GetBlocks(blocks);
-            // Bootstrap from the occupied grid, before resolving any prefixed hardware.
-            foreach (var block in blocks)
-            {
-                var commander = block as IMyProgrammableBlock;
-                if (commander == null || block.CubeGrid != ControlledGrid
-                    || !block.CustomName.EndsWith(" Prog. Block (Commander)", StringComparison.Ordinal)) continue;
-                ShipNames candidate;
-                try { candidate = ShipNames.Read(block.CustomData, true); }
-                catch (ArgumentException) { continue; }
-                if (block.CustomName != candidate.Ca("Prog. Block (Commander)")) continue;
-                if (CarrierPb != null) { Problem = "duplicate Carrier Commanders"; return false; }
-                CarrierPb = commander; Names = candidate;
-            }
-            if (CarrierPb == null) { Problem = "missing Carrier Commander or invalid naming settings"; return false; }
+            IMyProgrammableBlock found;
+            ShipNames names;
+            if (!TryFindCarrier(blocks, ControlledGrid, out found, out names) || names.Carrier != pinnedName)
+            { Problem = "missing Carrier Commander or invalid naming settings"; return false; }
+            CarrierPb = found;
+            oreScanner.Bind((IMyTerminalBlock)CarrierPb, blocks);
+            Names = names;
             BridgeTimer = Find<IMyTimerBlock>(Names.Ca("Plugin Bridge"), ControlledGrid);
             FleetPathTimer = Find<IMyTimerBlock>(Names.Ca("Fleet Path"), ControlledGrid);
             BridgeDocument fleet = BridgeDocument.Parse(BridgeTimer?.CustomData);
@@ -167,7 +194,7 @@ namespace EMMA3.Client
                 string requested = fleet.Get("minerDimensions").Length == 0 && fleet.GetBool("minerDimensionsCapture", true)
                     ? fleet.Get("minerDimensionsCaptureIdentity") : "";
                 long requestedCommander = 0;
-                for (int i = 0; i < Math.Min(3, fleet.GetInt("fleetCount")); i++)
+                for (int i = 0; i < Math.Min(4, fleet.GetInt("fleetCount")); i++)
                     if (fleet.Get("fleetId" + i) == requested) long.TryParse(fleet.Get("fleetCommander" + i), out requestedCommander);
                 IMyProgrammableBlock fallback = null;
                 foreach (IMyProgrammableBlock member in FleetMiners(fleet))
@@ -177,24 +204,26 @@ namespace EMMA3.Client
                 }
                 if (MinerPb == null) MinerPb = fallback;
             }
-            else MinerPb = Find<IMyProgrammableBlock>(Names.Mi("Prog. Block (Commander)"));
-            if (MinerPb != null && !MatchesMiner(MinerPb)) { Problem = "Carrier/Miner naming mismatch"; return false; }
+            else MinerPb = FindMinerCommander(blocks, null);
+            var minerNames = MinerEndpointNames.Read(Names, MinerPb);
+            if (MinerPb != null && minerNames == null) { Problem = "Carrier/Miner naming mismatch"; return false; }
 
             CarrierRemote = Find<IMyShipController>(Names.Ca("Remote Control"), ControlledGrid);
-            MinerRemote = MinerPb == null ? null : Find<IMyRemoteControl>(Names.Mi("Remote Control"), MinerPb.CubeGrid);
+            MinerRemote = MinerPb == null ? null : Find<IMyRemoteControl>(minerNames.Mi("Remote Control"), MinerPb.CubeGrid);
             CarrierConnector = Find<IMyShipConnector>(Names.Ca("Connector (Hangar)"), ControlledGrid);
-            MinerConnector = MinerPb == null ? null : Find<IMyShipConnector>(Names.Mi("Connector"), MinerPb.CubeGrid);
+            MinerConnector = MinerPb == null ? null : Find<IMyShipConnector>(minerNames.Mi("Connector"), MinerPb.CubeGrid);
             BridgeTimer = Find<IMyTimerBlock>(Names.Ca("Plugin Bridge"), ControlledGrid);
             OreTimer = Find<IMyTimerBlock>(Names.Ca("Ores"), ControlledGrid);
             ResourcesTimer = Find<IMyTimerBlock>(Names.Ca("Resources"), ControlledGrid);
             CompletedAsteroidsTimer = Find<IMyTimerBlock>(Names.Ca("Asteroid IDs"), ControlledGrid);
-            MinerPathTimer = MinerPb == null ? null : Find<IMyTimerBlock>(Names.Mi("Path"), MinerPb.CubeGrid);
-            MinerStateTimer = MinerPb == null ? null : Find<IMyTimerBlock>(Names.Mi("INI Core"), MinerPb.CubeGrid);
+            MinerPathTimer = MinerPb == null ? null : Find<IMyTimerBlock>(minerNames.Mi("Path"), MinerPb.CubeGrid);
+            MinerStateTimer = MinerPb == null ? null : Find<IMyTimerBlock>(minerNames.Mi("INI Core"), MinerPb.CubeGrid);
             CarrierInfoTimer = Find<IMyTimerBlock>(Names.Ca("Plugin Info"), ControlledGrid);
-            MinerInfoTimer = MinerPb == null ? null : Find<IMyTimerBlock>(Names.Mi("Plugin Info"), MinerPb.CubeGrid);
+            MinerInfoTimer = MinerPb == null ? null : Find<IMyTimerBlock>(minerNames.Mi("Plugin Info"), MinerPb.CubeGrid);
             CarrierPilotPb = FindModulePilot(blocks,CarrierPb,Names.Ca("Prog. Block (Pilot)"));
             CarrierLcdPb = FindModulePilot(blocks,CarrierPb,Names.Ca("Prog. Block (LCD)"));
-            MinerPilotPb = FindModulePilot(blocks,MinerPb,Names.Mi("Prog. Block (Pilot)"));
+            CarrierFleetPb = FindModulePilot(blocks,CarrierPb,Names.Ca("Prog. Block (Fleet)"));
+            MinerPilotPb = MinerPb == null ? null : FindModulePilot(blocks,MinerPb,minerNames.Mi("Prog. Block (Pilot)"));
             CarrierLcdMain = Find<IMyTextPanel>(Names.Ca("LCD Main"), ControlledGrid);
             CarrierLcdReport = Find<IMyTextPanel>(Names.Ca("LCD Report"), ControlledGrid);
             CarrierLcdRuntime = Find<IMyTextPanel>(Names.Ca("LCD Runtime"), ControlledGrid);
@@ -205,8 +234,8 @@ namespace EMMA3.Client
             // Resolve hardware from this exact registered PB's current grid, including after a hangar ID rebind.
             if (fleet.GetInt("fleetCount") > 0 && MinerPb != null)
                 RestoreDetachedMiner(MinerPb);
-            IsCarrierPilot = CarrierRemote != null && CarrierRemote.CubeGrid != null && CarrierRemote.CubeGrid.EntityId == ControlledGrid.EntityId;
-            if (IsCarrierPilot) oreScanner.Bind((IMyTerminalBlock)CarrierPb, blocks);
+            IsCarrierPilot = CarrierRemote != null && CarrierRemote.CubeGrid == ControlledGrid
+                && (IsCarrierOccupied || fleet.GetBool("allowSeatExitDuringMining", true));
             if (!IsCarrierPilot)
                 Problem = "planning requires the Carrier cockpit";
             else if (BridgeTimer == null)
@@ -222,6 +251,29 @@ namespace EMMA3.Client
             return Problem.Length == 0;
         }
 
+        private static bool TryFindCarrier(List<IMyTerminalBlock> source, IMyCubeGrid grid,
+            out IMyProgrammableBlock commander, out ShipNames names)
+        {
+            commander = null;
+            names = null;
+            var player = MyAPIGateway.Session?.Player;
+            if (player == null) return false;
+            foreach (var block in source)
+            {
+                var candidate = block as IMyProgrammableBlock;
+                if (candidate == null || block.CubeGrid != grid || !block.HasPlayerAccess(player.IdentityId)
+                    || !block.CustomName.EndsWith(" Prog. Block (Commander)", StringComparison.Ordinal)) continue;
+                ShipNames parsed;
+                try { parsed = ShipNames.Read(block.CustomData, true); }
+                catch (ArgumentException) { continue; }
+                if (block.CustomName != parsed.Ca("Prog. Block (Commander)")) continue;
+                if (commander != null) return false;
+                commander = candidate;
+                names = parsed;
+            }
+            return commander != null;
+        }
+
         public string DockedMinerProblem()
         {
             if (MinerPathTimer == null)
@@ -235,7 +287,7 @@ namespace EMMA3.Client
         public List<IMyProgrammableBlock> FleetMiners(BridgeDocument fleet)
         {
             var result = new List<IMyProgrammableBlock>();
-            int count = Math.Min(3, Math.Max(0, fleet.GetInt("fleetCount")));
+            int count = Math.Min(4, Math.Max(0, fleet.GetInt("fleetCount")));
             for (int i = 0; i < count; i++)
             {
                 long id; VRage.ModAPI.IMyEntity entity;
@@ -258,8 +310,8 @@ namespace EMMA3.Client
         public bool RestoreDetachedMiner(IMyProgrammableBlock rememberedMinerPb)
         {
             var minerTerminal = rememberedMinerPb as IMyTerminalBlock;
-            if (minerTerminal == null || minerTerminal.Closed || minerTerminal.CubeGrid == null
-                || !MatchesMiner(rememberedMinerPb))
+            var minerNames = MinerEndpointNames.Read(Names, rememberedMinerPb);
+            if (minerTerminal == null || minerTerminal.Closed || minerTerminal.CubeGrid == null || minerNames == null)
                 return false;
             var terminal = MyAPIGateway.TerminalActionsHelper?.GetTerminalSystemForGrid(minerTerminal.CubeGrid);
             if (terminal == null)
@@ -267,12 +319,12 @@ namespace EMMA3.Client
             detachedMinerBlocks.Clear();
             terminal.GetBlocks(detachedMinerBlocks);
             MinerPb = rememberedMinerPb;
-            MinerPilotPb = FindModulePilot(detachedMinerBlocks,MinerPb,Names.Mi("Prog. Block (Pilot)"));
-            MinerRemote = FindIn<IMyRemoteControl>(detachedMinerBlocks, Names.Mi("Remote Control"), minerTerminal.CubeGrid);
-            MinerConnector = FindIn<IMyShipConnector>(detachedMinerBlocks, Names.Mi("Connector"), minerTerminal.CubeGrid);
-            MinerPathTimer = FindIn<IMyTimerBlock>(detachedMinerBlocks, Names.Mi("Path"), minerTerminal.CubeGrid);
-            MinerStateTimer = FindIn<IMyTimerBlock>(detachedMinerBlocks, Names.Mi("INI Core"), minerTerminal.CubeGrid);
-            MinerInfoTimer = FindIn<IMyTimerBlock>(detachedMinerBlocks, Names.Mi("Plugin Info"), minerTerminal.CubeGrid);
+            MinerPilotPb = FindModulePilot(detachedMinerBlocks,MinerPb,minerNames.Mi("Prog. Block (Pilot)"));
+            MinerRemote = FindIn<IMyRemoteControl>(detachedMinerBlocks, minerNames.Mi("Remote Control"), minerTerminal.CubeGrid);
+            MinerConnector = FindIn<IMyShipConnector>(detachedMinerBlocks, minerNames.Mi("Connector"), minerTerminal.CubeGrid);
+            MinerPathTimer = FindIn<IMyTimerBlock>(detachedMinerBlocks, minerNames.Mi("Path"), minerTerminal.CubeGrid);
+            MinerStateTimer = FindIn<IMyTimerBlock>(detachedMinerBlocks, minerNames.Mi("INI Core"), minerTerminal.CubeGrid);
+            MinerInfoTimer = FindIn<IMyTimerBlock>(detachedMinerBlocks, minerNames.Mi("Plugin Info"), minerTerminal.CubeGrid);
             MinerDrills.Clear();
             if (MinerRemote != null && MinerRemote.CubeGrid != null)
             {
@@ -313,12 +365,13 @@ namespace EMMA3.Client
                         continue;
                     detachedMinerBlocks.Clear();
                     terminal.GetBlocks(detachedMinerBlocks);
-                    IMyProgrammableBlock candidate = FindIn<IMyProgrammableBlock>(detachedMinerBlocks, Names.Mi("Prog. Block (Commander)"), grid);
+                    IMyProgrammableBlock candidate = FindMinerCommander(detachedMinerBlocks, grid);
+                    var minerNames = MinerEndpointNames.Read(Names, candidate);
                     var candidateTerminal = candidate as IMyTerminalBlock;
-                    if (candidateTerminal == null || !MatchesMiner(candidate) || candidateTerminal.Closed || !candidateTerminal.HasPlayerAccess(player.IdentityId)
-                        || FindIn<IMyRemoteControl>(detachedMinerBlocks, Names.Mi("Remote Control"), grid) == null
-                        || FindIn<IMyTimerBlock>(detachedMinerBlocks, Names.Mi("Path"), grid) == null
-                        || FindIn<IMyShipConnector>(detachedMinerBlocks, Names.Mi("Connector"), grid) == null)
+                    if (candidateTerminal == null || minerNames == null || candidateTerminal.Closed || !candidateTerminal.HasPlayerAccess(player.IdentityId)
+                        || FindIn<IMyRemoteControl>(detachedMinerBlocks, minerNames.Mi("Remote Control"), grid) == null
+                        || FindIn<IMyTimerBlock>(detachedMinerBlocks, minerNames.Mi("Path"), grid) == null
+                        || FindIn<IMyShipConnector>(detachedMinerBlocks, minerNames.Mi("Connector"), grid) == null)
                         continue;
                     if (!AcceptUniqueMiner(ref nearest, candidate)) return null;
                 }
@@ -333,48 +386,21 @@ namespace EMMA3.Client
 
         private readonly CarrierOreScanner oreScanner = new CarrierOreScanner();
 
-        private static long OccupiedGridId()
-        {
-            var controlled = MyAPIGateway.Session?.ControlledObject as IMyControllableEntity;
-            var occupied = controlled?.Entity as IMyCubeBlock;
-            return occupied?.CubeGrid?.EntityId ?? 0;
-        }
-
-        public bool ScannerAvailableForServices()
-        {
-            var player = MyAPIGateway.Session?.Player;
-            if (player == null) return false;
-            long grid = OccupiedGridId();
-            if (grid == 0) return oreScanner.HasWorkingDetector(player.IdentityId, grid);
-            BoundingSphereD sphere;
-            return oreScanner.TryGetSphere(player.IdentityId, grid, player.GetPosition(), out sphere);
-        }
-
         public bool TryGetScanSphere(out BoundingSphereD sphere)
         {
             sphere = default(BoundingSphereD);
             var player = MyAPIGateway.Session?.Player;
-            return IsCarrierPilot && player != null &&
-                oreScanner.TryGetSphere(player.IdentityId, OccupiedGridId(), player.GetPosition(), out sphere);
-        }
-
-        public bool CanScan(Sandbox.Game.Entities.MyVoxelBase voxel)
-        {
-            BoundingSphereD sphere;
-            return TryGetScanSphere(out sphere) && WithinScanSphere(voxel, sphere);
+            var controlled = MyAPIGateway.Session?.ControlledObject as IMyControllableEntity;
+            var seat = controlled?.Entity as IMyShipController;
+            return player != null && ControlledGrid != null && seat?.CubeGrid == ControlledGrid &&
+                oreScanner.TryGetSphere(player.IdentityId, seat.CubeGrid.EntityId, player.GetPosition(), out sphere);
         }
 
         public bool CanPublishMap(AsteroidMap map)
         {
-            BoundingSphereD current;
-            return map != null && TryGetScanSphere(out current) && WithinScanSphere(map.Voxel, current)
+            return map?.Voxel != null && !map.Voxel.Closed && !map.Voxel.MarkedForClose
+                && TryGetScanSphere(out var current)
                 && DetectorScanPolicy.CoversPrevious(map.ScanSphere, current, map.EntityBox);
-        }
-
-        public static bool WithinScanSphere(Sandbox.Game.Entities.MyVoxelBase voxel, BoundingSphereD sphere)
-        {
-            return voxel != null && !voxel.Closed && !voxel.MarkedForClose &&
-                DetectorScanPolicy.Overlaps(sphere.Center, sphere.Radius, voxel.PositionComp.WorldAABB);
         }
 
         public void GetCarrierBlocks(List<IMyTerminalBlock> result)
@@ -439,15 +465,20 @@ namespace EMMA3.Client
             return found;
         }
 
-        public bool MatchesMiner(IMyProgrammableBlock miner)
+        internal IMyProgrammableBlock FindMinerCommander(List<IMyTerminalBlock> source, IMyCubeGrid grid)
         {
-            if (miner == null || miner.CustomName != Names.Mi("Prog. Block (Commander)")) return false;
-            try { return ShipNames.Read(miner.CustomData, false).Pair == Names.Pair; }
-            catch (ArgumentException) { return false; }
+            IMyProgrammableBlock found = null;
+            foreach (var block in source)
+                if (block is IMyProgrammableBlock candidate && !block.Closed && (grid == null || block.CubeGrid == grid)
+                    && MatchesMiner(candidate) && !AcceptUniqueMiner(ref found, candidate)) return null;
+            return found;
         }
+
+        public bool MatchesMiner(IMyProgrammableBlock miner) => MinerEndpointNames.Read(Names, miner) != null;
 
         private void Clear()
         {
+            oreScanner.Clear();
             ControlledGrid = null;
             OccupiedController = null;
             CarrierRemote = null;
@@ -465,7 +496,7 @@ namespace EMMA3.Client
             MinerInfoTimer = null;
             CarrierPb = null;
             MinerPb = null;
-            CarrierPilotPb = null; CarrierLcdPb = null; MinerPilotPb = null;
+            CarrierPilotPb = null; CarrierLcdPb = null; CarrierFleetPb = null; MinerPilotPb = null;
             CarrierLcdMain = null;
             CarrierLcdReport = null;
             CarrierLcdRuntime = null;

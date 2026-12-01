@@ -40,6 +40,42 @@ namespace EMMA3.Client
                 ? snapshot.Substring(6) : "Recompile the Carrier PB to load EMM-A Ca Items." };
         }
 
+        public ItemCatalog AvailableRecipes(Dictionary<string, string> buildable)
+        {
+            if (Error.Length > 0) return this;
+            var result = new ItemCatalog();
+            if (Entries.Count > 0)
+            {
+                foreach (var item in Entries)
+                    if (buildable.ContainsKey(item.Blueprint))
+                        result.Entries.Add(new Entry { Name = item.Name, Blueprint = item.Blueprint });
+                if (result.Entries.Count == 0)
+                    result.Error = Entries.Count == 1 ? "No assembler recipe: " + Entries[0].Name : "No shortlist recipes available";
+            }
+            else
+            {
+                foreach (var pair in buildable)
+                    result.Entries.Add(new Entry { Name = pair.Value, Blueprint = pair.Key });
+                result.Entries.Sort((a, b) => {
+                    int order = StringComparer.OrdinalIgnoreCase.Compare(a.Name, b.Name);
+                    return order != 0 ? order : StringComparer.Ordinal.Compare(a.Blueprint,b.Blueprint);
+                });
+            }
+            return result;
+        }
+
+        public string DisplaySnapshot()
+        {
+            if (Error.Length > 0) return "error:" + Error;
+            var list = new System.Text.StringBuilder("1:");
+            foreach (var item in Entries)
+            {
+                list.Append(item.Name.Replace("%", "%25")).Append("%0A");
+                list.Append(item.Blueprint.Substring("MyObjectBuilder_BlueprintDefinition/".Length).Replace("%", "%25")).Append("%0A");
+            }
+            return list.ToString();
+        }
+
         public void ApplySelection(string enabledIds)
         {
             var enabled = new HashSet<string>((enabledIds ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries), StringComparer.Ordinal);

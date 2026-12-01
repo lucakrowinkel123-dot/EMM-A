@@ -54,28 +54,35 @@ namespace EMMA3.Client
             var terminal = MyAPIGateway.TerminalActionsHelper?.GetTerminalSystemForGrid(grid);
             if (terminal == null) return;
             candidates.Clear();
-            string commanderName = names.Mi("Prog. Block (Commander)"), timerName = names.Mi("Script Log");
             terminal.GetBlocksOfType(candidates, block => block.CubeGrid == grid
-                && (block is IMyProgrammableBlock && block.CustomName == commanderName || block is IMyTimerBlock && block.CustomName == timerName));
+                && (block is IMyProgrammableBlock && block.CustomName.EndsWith(" Prog. Block (Commander)", StringComparison.Ordinal)
+                    || block is IMyTimerBlock && block.CustomName.EndsWith(" Script Log", StringComparison.Ordinal)));
             IMyProgrammableBlock commander = null;
             IMyTimerBlock timer = null;
+            ShipNames actual = null;
             foreach (var block in candidates)
             {
-                if (block is IMyProgrammableBlock)
-                { if (commander != null) return; commander = (IMyProgrammableBlock)block; }
-                else
-                { if (timer != null) return; timer = (IMyTimerBlock)block; }
+                if (!(block is IMyProgrammableBlock candidate)) continue;
+                var candidateNames = MinerEndpointNames.Read(names, candidate);
+                if (candidateNames == null) continue;
+                if (commander != null) return;
+                commander = candidate;
+                actual = candidateNames;
+            }
+            if (actual == null) return;
+            string timerName = actual.Mi("Script Log");
+            foreach (var block in candidates)
+            {
+                if (!(block is IMyTimerBlock candidate) || block.CustomName != timerName) continue;
+                if (timer != null) return;
+                timer = candidate;
             }
             var commanderTerminal = commander as IMyTerminalBlock;
             var timerTerminal = timer as IMyTerminalBlock;
             if (commanderTerminal == null || timerTerminal == null || commanderTerminal.Closed || commanderTerminal.MarkedForClose
                 || timerTerminal.Closed || timerTerminal.MarkedForClose || !commanderTerminal.HasPlayerAccess(identity)
                 || !timerTerminal.HasPlayerAccess(identity)) return;
-            ShipNames actual;
-            try { actual = ShipNames.Read(commander.CustomData, false); }
-            catch (ArgumentException) { return; }
-            if (actual.Pair != names.Pair) return;
-            collector.DrainTimer(timer, "Miner [grid " + grid.EntityId + "]");
+            collector.DrainTimer(timer, (actual.Slot.Length == 0 ? "Miner" : actual.MinerPrefix) + " [grid " + grid.EntityId + "]");
         }
     }
 }

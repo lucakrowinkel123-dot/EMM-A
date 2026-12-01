@@ -9,6 +9,11 @@ namespace EMMA3.Client
 {
     internal static class PathCodec
     {
+        // Only lane-layout metadata carries dimensions; control markers do not.
+        internal static bool IsLaneMetadata(string line) => line.StartsWith("00;", StringComparison.OrdinalIgnoreCase)
+            && !line.Equals("00;leaseExit", StringComparison.OrdinalIgnoreCase)
+            && !line.StartsWith("00;routeMeters:", StringComparison.OrdinalIgnoreCase);
+
         public static string Build(
             Vector3D anchorPosition,
             Vector3D anchorForward,
@@ -38,7 +43,10 @@ namespace EMMA3.Client
                 else if (pose.Kind == "drills-on")
                     sb.AppendLine("drillson");
                 else if (pose.Kind == "reverse-waypoint")
+                {
+                    if (pose.LeaseExit) sb.AppendLine("00;leaseExit");
                     sb.AppendLine("reverse;" + FormatPose(pose.Position, anchorPosition, pose.Forward, pose.Up));
+                }
                 else
                     sb.AppendLine(FormatPose(pose.Position, anchorPosition, pose.Forward, pose.Up));
             }
@@ -231,7 +239,7 @@ namespace EMMA3.Client
                     continue;
                 if (line.StartsWith("00;", StringComparison.OrdinalIgnoreCase))
                 {
-                    if (pendingPlane != null && !line.StartsWith("00;routeMeters:", StringComparison.OrdinalIgnoreCase))
+                    if (pendingPlane != null && IsLaneMetadata(line))
                         TryReadLaneVisualization(line, pendingPlane);
                     continue;
                 }
@@ -284,6 +292,42 @@ namespace EMMA3.Client
 
             reason = "visualization path restored";
             return true;
+        }
+
+        // Lane indices follow the Pilot's row-major serpentine traversal. The entry
+        // route to a partial hole still starts at its original exterior staging pose.
+        internal static void AddRemainingPlane(MiningPlane plane, int lane, double drilled, double width, double height, List<MiningPlane> remaining)
+        {
+            int cols = Math.Max(1, (int)Math.Ceiling(plane.Width / width));
+            int rows = Math.Max(1, (int)Math.Ceiling(plane.Height / height));
+            int count = checked(rows * cols);
+            if (lane < 0 || lane >= count || drilled < 0 || double.IsNaN(drilled) || double.IsInfinity(drilled))
+                throw new InvalidOperationException("Invalid recovered mining lane.");
+            var skips = new HashSet<int>(plane.SkipLanes);
+            for (int i = 0; i < lane; i++) skips.Add(i);
+            if (drilled > 0)
+            {
+                double depth = plane.LaneDepths.Count == count ? plane.LaneDepths[lane] : plane.Depth;
+                if (skips.Contains(lane) || drilled > depth + .005)
+                    throw new InvalidOperationException("Drill progress conflicts with the original lane.");
+                if (drilled < depth)
+                {
+                    int row = lane / cols, col = lane % cols;
+                    if ((row & 1) != 0) col = cols - 1 - col;
+                    double x = cols == 1 ? plane.Width / 2 : width / 2 + col * (plane.Width - width) / (cols - 1);
+                    double y = rows == 1 ? plane.Height / 2 : height / 2 + row * (plane.Height - height) / (rows - 1);
+                    Vector3D entry = plane.CornerA + plane.Right * x - plane.Up * y;
+                    var tail = new MiningPlane { Center = entry + plane.Forward * drilled, Staging = entry + (plane.Staging - plane.Center),
+                        Width = Math.Min(width, plane.Width), Height = Math.Min(height, plane.Height), Depth = depth - drilled,
+                        Right = plane.Right, Up = plane.Up, Forward = plane.Forward };
+                    Vector3D half = (tail.Right * tail.Width - tail.Up * tail.Height) / 2;
+                    tail.CornerA = tail.Center - half; tail.CornerB = tail.Center + half;
+                    tail.Ores.UnionWith(plane.Ores); remaining.Add(tail);
+                }
+                skips.Add(lane);
+            }
+            plane.SkipLanes.Clear(); plane.SkipLanes.AddRange(skips);
+            if (skips.Count < count) remaining.Add(plane);
         }
 
         private static void TryReadLaneVisualization(string line, MiningPlane plane)

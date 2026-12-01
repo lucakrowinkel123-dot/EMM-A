@@ -74,8 +74,9 @@ namespace EMMA3.Client
         private static string DescribeFailure(AsteroidMap map, MissionPlan plan, Exception ex)
         {
             var sb = new StringBuilder();
-            sb.AppendLine("EMM-A 0.6.79 failed plan");
+            sb.AppendLine(Plugin.ProductName + " failed plan");
             sb.AppendLine(ex.ToString());
+            if (ex.Data.Contains("FleetRoute")) sb.AppendLine(ex.Data["FleetRoute"] as string);
             if (map != null)
             {
                 sb.AppendLine("Asteroid=" + map.EntityId);

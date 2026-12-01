@@ -5,10 +5,11 @@ namespace EMMA3.Client
 {
     internal static class FuelConnectionPolicy
     {
-        internal static bool IsCraftEndpoint(long gridId, string terminalName, ISet<long> craftGrids, string otherCraftTag)
+        internal static bool IsCraftEndpoint(long gridId, string terminalName, ISet<long> craftGrids, string otherCraftTag, string ownTag = null)
         {
             return craftGrids.Contains(gridId) && (terminalName == null
-                || terminalName.IndexOf(otherCraftTag, StringComparison.OrdinalIgnoreCase) < 0);
+                || terminalName.IndexOf(otherCraftTag, StringComparison.OrdinalIgnoreCase) < 0
+                || (ownTag != null && ShipNames.HasCraftTag(terminalName, ownTag, otherCraftTag)));
         }
 
         internal sealed class Thruster { public long Id; public string Name, Fuel; public bool RequiresConveyor, Initialized; }

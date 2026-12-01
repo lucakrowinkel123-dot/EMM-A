@@ -24,14 +24,13 @@ namespace EMMA3.Client
                 var entities = new List<MyEntity>();
                 MyGamePruningStructure.GetAllEntitiesInSphere(ref sphere, entities);
                 var seen = new HashSet<long>();
-                BoundingSphereD scanSphere;
-                if (entities != null && blocks.TryGetScanSphere(out scanSphere))
+                if (entities != null)
                     foreach (MyEntity entity in entities)
                     {
                         var voxel = entity as MyVoxelBase;
                         if (voxel == null || voxel is MyPlanet || voxel.Closed || voxel.MarkedForClose || !seen.Add(voxel.EntityId))
                             continue;
-                        if (BlockContext.WithinScanSphere(voxel, scanSphere)) backgroundCandidates.Add(voxel);
+                        backgroundCandidates.Add(voxel);
                     }
 
                 backgroundCandidates.Sort((a, b) => DistanceToBox(current, a.PositionComp.WorldAABB).CompareTo(DistanceToBox(current, b.PositionComp.WorldAABB)));
@@ -39,25 +38,23 @@ namespace EMMA3.Client
                 nextBackgroundRefresh = frame + 3600;
             }
 
+            if (!blocks.TryGetScanSphere(out var coverage)) return;
             while (backgroundIndex < backgroundCandidates.Count)
             {
                 MyVoxelBase voxel = backgroundCandidates[backgroundIndex++];
-                BoundingSphereD current;
-                if (!blocks.TryGetScanSphere(out current) || !BlockContext.WithinScanSphere(voxel, current))
+                if (voxel == null || voxel.Closed || voxel.MarkedForClose)
+                    continue;
+                if (!DetectorScanPolicy.Overlaps(coverage.Center, coverage.Radius, voxel.PositionComp.WorldAABB))
                     continue;
                 if (completed == null)
-                    completed = new CompletedAsteroids(userDataPath);
+                    completed = new CompletedAsteroids(userDataPath, carrierName == "EMM-A Ca");
                 long entityId = voxel.EntityId;
                 if (completed.Contains(entityId))
                     continue;
-                if (PreviouslyRejected(voxel, current))
-                    continue;
-                AsteroidMap cached;
-                if (cache.TryGetValue(entityId, out cached) && cached.Voxel == voxel &&
-                    DetectorScanPolicy.SameCoverage(cached.ScanSphere, current, cached.EntityBox))
-                    continue;
+                if (scanFootprints.TryGetValue(entityId, out var previous) &&
+                    DetectorScanPolicy.SameCoverage(previous, coverage, voxel.PositionComp.WorldAABB)) continue;
                 backgroundScanActive = true;
-                scanner.Begin(voxel, current);
+                scanner.Begin(voxel, coverage);
                 Emma3Log.Diagnostic("Background pre-scan started for asteroid " + entityId + ".");
                 return;
             }

@@ -10,8 +10,9 @@ namespace EMMA3.Client
     {
         private readonly OreVisitHistory ids = new OreVisitHistory();
         private bool timerInitialized;
-        public CompletedAsteroids(string userDataPath)
+        public CompletedAsteroids(string userDataPath, bool migrateLegacy)
         {
+            if (!migrateLegacy) return;
             // Read the former plugin-file storage once so an existing installation
             // can migrate its IDs into the Carrier timer. New changes are saved only
             // in the timer and this legacy file is never written again.
@@ -26,6 +27,7 @@ namespace EMMA3.Client
         }
 
         public bool Contains(long id) => ids.Contains(id);
+        public bool HasRecordedVisit(long id) => ids.HasRecordedVisit(id);
         public int Count => ids.Count;
 
         public void Add(long id, string ores = "")

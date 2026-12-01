@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net48</TargetFramework><OutputType>Exe</OutputType></PropertyGroup>
+  <Import Project="../../plugin/Directory.Build.props" />
+  <ItemGroup>
+    <Compile Include="../../plugin/src/DetectorScanPolicy.cs" />
+    <Compile Include="../../plugin/src/CarrierOreScanner.cs" />
+    <Reference Include="VRage.Math"><HintPath>$(SpaceEngineersBin64)/VRage.Math.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

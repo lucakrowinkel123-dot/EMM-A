@@ -8,6 +8,14 @@ namespace EMMA3.Client
 {
     internal sealed partial class Emma3Controller
     {
+        private static double MeasuredMinerWidth(Sandbox.ModAPI.Ingame.IMyRemoteControl remote)
+        {
+            var grid = remote.CubeGrid;
+            Vector3D size = (Vector3D)(grid.Max - grid.Min + Vector3I.One) * grid.GridSize;
+            Vector3D right = Vector3D.TransformNormal(remote.WorldMatrix.Right, MatrixD.Transpose(grid.WorldMatrix));
+            return Vector3D.Dot(Vector3D.Abs(right), size);
+        }
+
         // Called on the game thread while a registered reference miner is live.
         // A nonempty record is never replaced without an explicit user reset.
         private void CaptureRegisteredMinerDimensions(BridgeDocument bridge)
@@ -23,7 +31,7 @@ namespace EMMA3.Client
             if (blocks.MinerPb == null || blocks.MinerRemote == null || blocks.MinerConnector == null
                 || blocks.MinerRemote.CubeGrid == null || blocks.MinerDrills.Count == 0) return;
             string identity = "";
-            int count = Math.Min(3, Math.Max(0, bridge.GetInt("fleetCount")));
+            int count = Math.Min(4, Math.Max(0, bridge.GetInt("fleetCount")));
             for (int i = 0; i < count; i++)
             {
                 long commander;
@@ -48,7 +56,7 @@ namespace EMMA3.Client
             }
             try
             {
-                var dimensions = MinerDimensions.Capture(identity, blocks.MinerRemote.CubeGrid.WorldVolume.Radius, remote, blocks.MinerConnector.WorldMatrix, drills, settings.MinerTargetOffsetLocal);
+                var dimensions = MinerDimensions.Capture(identity, blocks.MinerRemote.CubeGrid.WorldVolume.Radius, remote, blocks.MinerConnector.WorldMatrix, drills, settings.MinerTargetOffsetLocal, MeasuredMinerWidth(blocks.MinerRemote));
                 bridge.Set("minerDimensions", dimensions.Serialize());
                 bridge.Set("minerDimensionsStatus", "ready");
                 bridge.Set("minerDimensionsCapture", 0);

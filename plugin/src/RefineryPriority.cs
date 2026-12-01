@@ -55,6 +55,11 @@ namespace EMMA3.Client
 
         private static bool TryAvailable(IDictionary<string, double> values, string ore, out string actual)
         {
+            if (string.Equals(OreSelection.Normalize(ore), "Ice", StringComparison.OrdinalIgnoreCase))
+            {
+                actual = "";
+                return false;
+            }
             double amount;
             if (values.TryGetValue(ore, out amount) && amount > Epsilon)
             {

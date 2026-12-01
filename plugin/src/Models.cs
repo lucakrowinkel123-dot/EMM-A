@@ -20,7 +20,10 @@ namespace EMMA3.Client
         public long EntityId;
         public BoundingBoxD EntityBox;
         public BoundingSphereD ScanSphere;
+        public bool IsWholeIce => ScanSphere.Radius > 0 && ScanSphere.Contains(EntityBox) == ContainmentType.Contains
+            && OreSamples.Count == 1 && OreSamples.ContainsKey("Ice");
         public BoundingBoxD OccupiedBox = BoundingBoxD.CreateInvalid();
+        public List<BoundingBoxD> DepartureSolidBounds;
         public readonly List<MaterialSample> Samples = new List<MaterialSample>();
         public readonly Dictionary<string, List<MaterialSample>> OreSamples = new Dictionary<string, List<MaterialSample>>(StringComparer.OrdinalIgnoreCase);
         public bool Complete;
@@ -88,6 +91,7 @@ namespace EMMA3.Client
 
     internal sealed class MiningPlane
     {
+        public int IceBorderMask;
         public Vector3D CornerA;
         public Vector3D CornerB;
         public Vector3D Forward;
@@ -123,6 +127,9 @@ namespace EMMA3.Client
 
     internal sealed class RoutePose
     {
+        public int RadialLeaseMask;
+        public MiningPlane RadialPlane;
+        public bool LeaseExit;
         public Vector3D Position;
         public Vector3D Forward;
         public Vector3D Up;
@@ -152,6 +159,10 @@ namespace EMMA3.Client
         public string MinerPathText;
         public string PathHash;
         public string ValidationMessage;
+        public IceSliceProposal SliceProposal;
+        public string SliceRejection;
+        public int[] FleetBorderMasks;
+        public double FleetBorderMargin;
     }
 
     internal sealed class PlannerSettings
@@ -191,14 +202,18 @@ namespace EMMA3.Client
     // dereferences a live block, grid, connector, or voxel entity.
     internal sealed class PlanningSnapshot
     {
+        public List<MiningPlane> RemainingPlanes;
         public int FleetCount = 1;
         public string[] FleetMembers;
         public double MinerRadius;
+        public double MinerWidth;
+        public double ApproachWidth => MinerWidth > 0 ? MinerWidth : Math.Max(0.1, 2 * MinerRadius);
         public bool CarrierOnly;
         public AsteroidMap Asteroid;
         public OreSelection OreSelection;
         public PlannerSettings Settings;
         public MatrixD CarrierRemoteWorld;
+        public double CarrierTurnRadius;
         public MatrixD MinerRemoteWorld;
         public bool HasCarrierConnector;
         public Vector3D CarrierConnectorForward;

@@ -2,11 +2,15 @@
   <PropertyGroup>
     <TargetFramework>net48</TargetFramework>
     <AssemblyName>EMMA3.Client</AssemblyName>
+    <Version>0.10.30</Version>
+    <InformationalVersion>0.10.30B</InformationalVersion>
     <RootNamespace>EMMA3.Client</RootNamespace>
     <OutputType>Library</OutputType>
     <PlatformTarget>x64</PlatformTarget>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="System.Runtime.Serialization" />
+    <Compile Include="..\scripts\src\Shared\FleetDockGeometry.cs" Link="FleetDockGeometry.cs" Condition="!Exists('src\FleetDockGeometry.cs')" />
     <Compile Remove="obj\**\*.cs" />
     <Compile Remove="bin\**\*.cs" />
     <None Include="PluginHub.xml">
