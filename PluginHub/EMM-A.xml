@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<PluginData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="GitHubPlugin">
+  <Id>7e2dcfc2-62ac-5d55-aa17-c5157c72b5d5</Id>
+  <RepoId>lucakrowinkel123-dot/EMM-A</RepoId>
+  <FriendlyName>EMM-A</FriendlyName>
+  <Author>EMM-A</Author>
+  <Tooltip>EMM-A 0.10.30B limits ore samples to the live detailed range of the active SDX2 asteroid scanner; one Miner per Carrier.</Tooltip>
+  <Description>https://github.com/lucakrowinkel123-dot/EMM-A/tree/v0.10.30B</Description>
+  <SourceDirectories>
+    <Directory>plugin/src</Directory>
+  </SourceDirectories>
+  <Commit>3636f03569739ad57552e53f76203881016aca31</Commit>
+</PluginData>
