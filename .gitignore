@@ -3,9 +3,3 @@ obj/
 .vs/
 *.user
 *.pdb
-__pycache__/
-scripts/generated/
-scripts/packed/
-scripts/pack/*/Program.cs
-scripts/pack/*/mdk*.ini
-tests/generated/

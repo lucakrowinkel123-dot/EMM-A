@@ -10,20 +10,9 @@ namespace EMMA3.Client
 {
     internal sealed class VisualizationSnapshotStore
     {
+        // Older editions could derive lane positions from ore beyond the detector's range.
         private const string Header = "EMMA3-B-SCOPED-VISUALIZATION-1";
-        private readonly string legacyPath;
-        private string path;
-
-        public void BindCarrier(long commanderId)
-        {
-            path = CarrierPath(commanderId);
-        }
-
-        private string CarrierPath(long commanderId)
-        {
-            string directory = Path.Combine(Path.GetDirectoryName(legacyPath), "carrier-" + commanderId.ToString(CultureInfo.InvariantCulture));
-            return Path.Combine(directory, Path.GetFileName(legacyPath));
-        }
+        private readonly string path;
         public VisualizationSnapshotStore(string userDataPath) : this(userDataPath, BuildIdentity())
         {
         }
@@ -32,7 +21,7 @@ namespace EMMA3.Client
         {
             string directory = Path.Combine(userDataPath, "Storage", "EMMA3");
             Directory.CreateDirectory(directory);
-            path = legacyPath = Path.Combine(directory, "current-visualization-" + Sanitize(identity) + ".txt");
+            path = Path.Combine(directory, "current-visualization-" + Sanitize(identity) + ".txt");
         }
 
         public void Save(MissionPlan plan)
@@ -54,32 +43,15 @@ namespace EMMA3.Client
 
             sb.AppendLine("path=" + Encode(plan.MinerPathText ?? ""));
             foreach(string fleetPath in plan.FleetPaths)sb.AppendLine("fleetPath="+PathCodec.Hash(fleetPath)+"|"+Encode(fleetPath));
-            Directory.CreateDirectory(Path.GetDirectoryName(path));
             File.WriteAllText(path, sb.ToString(), Encoding.UTF8);
         }
 
-        public bool TryLoad(string missionId, string pathHash, double travelClearance, out MissionPlan plan, out string reason, long savedCommander = 0)
+        public bool TryLoad(string missionId, string pathHash, double travelClearance, out MissionPlan plan, out string reason)
         {
             plan = null;
             reason = "no matching visualization snapshot";
             if (string.IsNullOrWhiteSpace(missionId) || string.IsNullOrWhiteSpace(pathHash))
                 return false;
-            if (TryLoadInDirectory(path, missionId, pathHash, travelClearance, out plan, out reason)) return true;
-            if (savedCommander > 0)
-            {
-                string previous = CarrierPath(savedCommander);
-                if (previous != path && TryLoadInDirectory(previous, missionId, pathHash, travelClearance, out plan, out reason))
-                    return true;
-            }
-            // Legacy world files have no owner. Import only an exact mission/hash match and leave them untouched.
-            return path != legacyPath && TryLoadInDirectory(legacyPath, missionId, pathHash, travelClearance, out plan, out reason);
-        }
-
-        private static bool TryLoadInDirectory(string path, string missionId, string pathHash, double travelClearance, out MissionPlan plan, out string reason)
-        {
-            plan = null;
-            reason = "no matching visualization snapshot";
-            if (!Directory.Exists(Path.GetDirectoryName(path))) return false;
             if (File.Exists(path) && TryRead(path, missionId, pathHash, travelClearance, out plan, out reason))
                 return true;
 
@@ -153,7 +125,7 @@ namespace EMMA3.Client
                     else if(key=="fleetPath")
                     {
                         int split=value.IndexOf('|');
-                        if(split<0||fleetPaths.Count>=4)throw new FormatException("Invalid fleet visualization manifest");
+                        if(split<0||fleetPaths.Count>=3)throw new FormatException("Invalid fleet visualization manifest");
                         string text=Decode(value.Substring(split+1));
                         if(!string.Equals(PathCodec.Hash(text),value.Substring(0,split),StringComparison.OrdinalIgnoreCase))throw new FormatException("Fleet visualization checksum differs");
                         fleetPaths.Add(text);

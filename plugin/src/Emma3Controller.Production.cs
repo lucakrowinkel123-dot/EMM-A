@@ -37,8 +37,9 @@ namespace EMMA3.Client
                         production.RefineryDeficit, resources.RawOres, order.Ordered);
                 else
                     selected = RefineryPriority.ChooseOreMode(order.Ordered, resources.RawOres);
-                status = refinerySorters.Update(resources.CarrierBlocks, selected, blocks.Names, pluginOreTransfer);
-                bridge.Set("refinerySorterCount", refinerySorters.Count);
+                status = pluginOreTransfer
+                    ? refinerySorters.Update(resources.CarrierBlocks, selected, blocks.Names)
+                    : "Refinery sorter control Off with plugin ore transfer";
             }
             catch (Exception ex)
             {

@@ -94,16 +94,6 @@ namespace EMMA3.Client
 
         private static MiningPlane FindPlane(AsteroidMap map, OreGroup group, PlannerSettings s, PlanningCancellation cancellation)
         {
-            // A clear rectangular drilling workspace does not prove a reachable
-            // staging point: nearby rock outside that rectangle can obstruct
-            // the transit envelope. Evaluate candidates with the same surface
-            // index and clearance used by route search, before choosing a winner.
-            var stagingRouter = new OrganicVoxelRouter(map.Samples, map.OccupiedBox,
-                s.TravelClearance, s.PollMeters, cancellation: cancellation,
-                maxExpandedNodes: 600000, endpointSearchRadiusCells: 4);
-            BoundingBoxD transitBounds = map.OccupiedBox;
-            transitBounds.Inflate(s.TravelClearance);
-            int inaccessibleStaging = 0;
             MiningPlane best = null;
             double bestCost = double.MaxValue;
             int directions = 0, projectedSurfaceFound = 0, blockedWorkspaces = 0;
@@ -166,18 +156,6 @@ namespace EMMA3.Client
                 double cost = totalDepth / Math.Max(1, group.Samples.Count);
                 if (cost >= bestCost)
                     continue;
-                // Prove an arrival from the fleet transit gate. The router
-                // tests the radial segment first, then tries a checked detour
-                // around overhangs. A stationary pose alone has no edge margin.
-                Vector3D gate = GeometrySafety.MoveOutsideBoxAlong(staging, outward, transitBounds, 5);
-                if (gate == staging)
-                    gate = staging + outward * OrganicVoxelRouter.SegmentSampleSpacing;
-                List<Vector3D> access;
-                if (!stagingRouter.SegmentClear(staging, staging) || !stagingRouter.TryFindRoute(gate, staging, out access))
-                {
-                    inaccessibleStaging++;
-                    continue;
-                }
                 bestCost = cost;
                 best = new MiningPlane
                 {
@@ -197,9 +175,6 @@ namespace EMMA3.Client
                 BuildLaneMetadata(best, group, s, cancellation);
             }
 
-            if (best == null && inaccessibleStaging > 0)
-                throw new InvalidOperationException("No transit-clear staging point for ore group "
-                    + string.Join(",", group.Ores) + "; work retained, route not published.");
             if (best == null)
                 Emma3Log.Diagnostic("Mining-plane rejection asteroid=" + map.EntityId
                     + " ores=" + string.Join(",", group.Ores)

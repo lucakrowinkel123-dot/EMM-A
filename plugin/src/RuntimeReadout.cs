@@ -14,11 +14,8 @@ namespace EMMA3.Client
             public double Average;
             public bool Progress;
         }
-        private readonly Row[] rows = new Row[12];
-        internal const int CarrierLcdRow = 8;
-        internal const int CarrierFleetRow = 11;
-        internal static int MinerCommanderRow(int slot) => 2 + slot * 2 + (slot >= 3 ? 1 : 0);
-        private static readonly string[] roles = { "CarrierCommander", "CarrierPilot", "MinerCommander", "MinerPilot", "CarrierLcd", "CarrierFleet" };
+        private readonly Row[] rows = new Row[9];
+        private static readonly string[] roles = { "CarrierCommander", "CarrierPilot", "MinerCommander", "MinerPilot", "CarrierLcd" };
         public void Bind(int role, long block)
         {
             if (rows[role] == null || rows[role].Block != block) rows[role] = new Row { Block = block };
@@ -39,7 +36,7 @@ namespace EMMA3.Client
                     || average < 0 || double.IsNaN(average) || double.IsInfinity(average)) continue;
                 Row row = null;
                 for (int i = 0; i < rows.Length; i++)
-                    if (rows[i] != null && rows[i].Block == block && roles[RoleIndex(i)] == fields[2]) { row = rows[i]; break; }
+                    if (rows[i] != null && rows[i].Block == block && roles[i == 8 ? 4 : i < 2 ? i : 2 + (i - 2) % 2] == fields[2]) { row = rows[i]; break; }
                 if (row == null) continue;
                 if (epoch < row.Epoch || epoch == row.Epoch && samples <= row.Samples) continue;
                 row.Progress = epoch == row.Epoch;
@@ -48,7 +45,7 @@ namespace EMMA3.Client
         }
         public string RenderFleet(string carrier, string[] miners, bool[] hangared, double second, Func<string, double> measure = null)
         {
-            if (miners == null || hangared == null || miners.Length < 1 || miners.Length > 4 || hangared.Length != miners.Length) throw new ArgumentException("Invalid runtime fleet.");
+            if (miners == null || hangared == null || miners.Length < 1 || miners.Length > 3 || hangared.Length != miners.Length) throw new ArgumentException("Invalid runtime fleet.");
             measure = measure ?? (value => value.Length);
             int count = 3 + miners.Length * 2;
             var labels = new string[count]; var widths = new double[count];
@@ -67,7 +64,7 @@ namespace EMMA3.Client
             {
                 bool stored = i >= 3 && hangared[(i - 3) / 2];
                 if (stored && (i - 3) % 2 == 1) { text.Append("   ").AppendLine(labels[i]); lines++; continue; }
-                Row row = rows[i < 2 ? i : i == 2 ? CarrierLcdRow : MinerCommanderRow((i - 3) / 2) + (i - 3) % 2];
+                Row row = rows[i < 2 ? i : i == 2 ? 8 : i - 1];
                 AppendLabel(text, labels[i], widths[i], widest, space);
                 string unavailable = stored ? "Hangared" : row == null || row.Block == 0 ? "Not loaded"
                     : row.Samples < 0 ? "Waiting" : second - row.Changed > 5 && (row.Progress || miners.Length == 1) ? "Stale"
@@ -84,27 +81,6 @@ namespace EMMA3.Client
         public string Render(string carrier, string miner, double second, Func<string, double> measure = null, bool minerHangared = false)
         {
             return RenderFleet(carrier, new[] { miner }, new[] { minerHangared }, second, measure);
-        }
-        internal string SpriteValue(int index, bool stored, bool broken, double second, out double average)
-        {
-            average = 0;
-            if (stored) return "Stored";
-            if (broken) return "Broken";
-            Row row = rows[index];
-            if (row == null || row.Block == 0 || !row.Progress || row.Samples <= 20 || second - row.Changed > 5)
-                return "Missing";
-            average = row.Average;
-            var value = new StringBuilder(12);
-            AppendAverage(value, average);
-            return value.ToString();
-        }
-        private static int RoleIndex(int row)
-        {
-            if (row < 2) return row;
-            if (row == CarrierLcdRow) return 4;
-            if (row == CarrierFleetRow) return 5;
-            int first = row < CarrierLcdRow ? 2 : 9;
-            return 2 + (row - first) % 2;
         }
         private static void AppendLabel(StringBuilder text, string label, double width, double widest, double space)
         {

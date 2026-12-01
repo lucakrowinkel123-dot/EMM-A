@@ -17,39 +17,16 @@ namespace EMMA3.Client
         private sealed class FeatureReceipt { public long Session; public string Value; public int NextFrame; }
         private readonly List<Sandbox.ModAPI.Ingame.IMyTerminalBlock> scriptLogTimers = new List<Sandbox.ModAPI.Ingame.IMyTerminalBlock>();
         private readonly LoadedMinerScriptLogs loadedMinerScriptLogs = new LoadedMinerScriptLogs();
-        private readonly HangarTimerLog hangarTimerLog = new HangarTimerLog();
-        internal void StopHangarLogging() { hangarTimerLog.Detach(); }
         private void DrainGridScriptLog(IMyProgrammableBlock owner, string name, string label)
         {
-            var carrierOrMiner = owner as Sandbox.ModAPI.IMyTerminalBlock;
-            var grid = carrierOrMiner?.CubeGrid;
-            bool carrierLog = label == "Carrier";
-            if (grid == null || carrierOrMiner.Closed || carrierOrMiner.MarkedForClose)
-            {
-                if (carrierLog) StopHangarLogging();
-                return;
-            }
+            var grid = (owner as Sandbox.ModAPI.IMyTerminalBlock)?.CubeGrid;
+            if (grid == null || owner.Closed) return;
             var terminal = Sandbox.ModAPI.MyAPIGateway.TerminalActionsHelper?.GetTerminalSystemForGrid(grid);
-            if (terminal == null)
-            {
-                if (carrierLog) StopHangarLogging();
-                return;
-            }
-            string managerName = carrierLog ? blocks.Names.Ca("HangarManager") : null;
+            if (terminal == null) return;
             scriptLogTimers.Clear();
             terminal.GetBlocksOfType(scriptLogTimers, block => block is SpaceEngineers.Game.ModAPI.Ingame.IMyTimerBlock
-                && block.CubeGrid == owner.CubeGrid && !block.Closed
-                && (block.CustomName == name || (carrierLog && block.CustomName == managerName)));
-            Sandbox.ModAPI.Ingame.IMyTerminalBlock log = null, manager = null;
-            int logs = 0, managers = 0;
-            foreach (var block in scriptLogTimers)
-            {
-                if (block.CustomName == name) { log = block; logs++; }
-                else { manager = block; managers++; }
-            }
-            if (carrierLog) hangarTimerLog.Bind(carrierOrMiner,
-                managers == 1 ? manager as Sandbox.ModAPI.IMyTerminalBlock : null, managerName);
-            if (logs == 1) scriptLogs.DrainTimer(log, label);
+                && block.CubeGrid == owner.CubeGrid && block.CustomName == name);
+            if (scriptLogTimers.Count == 1) scriptLogs.DrainTimer(scriptLogTimers[0], label);
         }
 
         private void DrainFleetLogs()
@@ -80,12 +57,10 @@ namespace EMMA3.Client
             scriptLogs.DrainMember(blocks.CarrierPb??lastCarrierPb,"Carrier",true);
             scriptLogs.DrainMember(blocks.CarrierPilotPb??lastCarrierPilotPb,"Carrier",true);
             BridgeDocument fleet=BridgeDocument.Parse(blocks.BridgeTimer?.CustomData);
-            int count=Math.Min(4,Math.Max(0,fleet.GetInt("fleetCount")));
+            int count=Math.Min(3,Math.Max(0,fleet.GetInt("fleetCount")));
             if(count==0)
             {
-                var owner = blocks.MinerPb ?? lastMinerPb;
-                var names = MinerEndpointNames.Read(blocks.Names, owner);
-                if (names != null) DrainGridScriptLog(owner, names.Mi("Script Log"), "Miner");
+                DrainGridScriptLog(blocks.MinerPb ?? lastMinerPb, blocks.Names.Mi("Script Log"), "Miner");
                 scriptLogs.DrainMember(blocks.MinerPb??lastMinerPb,"Miner",true);
                 scriptLogs.DrainMember(blocks.MinerPilotPb??lastMinerPilotPb,"Miner",true);
                 return;
@@ -97,12 +72,7 @@ namespace EMMA3.Client
                 {
                     var owner = entity as IMyProgrammableBlock;
                     string label = fleet.Get("fleetLabel"+i,"Miner "+(char)('A'+i));
-                    if (role == 0)
-                    {
-                        var names = MinerEndpointNames.Read(blocks.Names, owner);
-                        if (names == null) continue;
-                        DrainGridScriptLog(owner, names.Mi("Script Log"), label);
-                    }
+                    if (role == 0) DrainGridScriptLog(owner, blocks.Names.Mi("Script Log"), label);
                     scriptLogs.DrainMember(owner,label,true);
                 }
             }

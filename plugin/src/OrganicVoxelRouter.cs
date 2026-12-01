@@ -6,7 +6,6 @@ namespace EMMA3.Client
 {
     internal sealed class OrganicVoxelRouter
     {
-        internal const double SegmentSampleSpacing = 6.0;
         private readonly IList<MaterialSample> samples;
         private readonly BoundingBoxD occupied;
         private readonly double clearance;
@@ -317,9 +316,7 @@ namespace EMMA3.Client
 
                 Vector3D entry = corner - inDirection * trim;
                 Vector3D exit = corner + outDirection * trim;
-                // Coarsen only the rounded corner. Keep its trim boundaries and
-                // recheck every longer chord against the original clearance.
-                int steps = Math.Max(2, (int)Math.Ceiling((trim * 2) / 16.0));
+                int steps = Math.Max(3, (int)Math.Ceiling((trim * 2) / 8.0));
                 var curve = new List<Vector3D>
                 {
                     entry
@@ -363,19 +360,15 @@ namespace EMMA3.Client
 
         internal bool SegmentClear(Vector3D a, Vector3D b)
         {
-            return FleetPlaneAllocator.Clear(Reservations, a, b) && VoxelSegmentClear(a, b);
-        }
-
-        internal bool VoxelSegmentClear(Vector3D a, Vector3D b)
-        {
+            if (!FleetPlaneAllocator.Clear(Reservations, a, b)) return false;
             double length = Vector3D.Distance(a, b);
-            int steps = Math.Max(1, (int)Math.Ceiling(length / SegmentSampleSpacing));
+            int steps = Math.Max(1, (int)Math.Ceiling(length / 6.0));
             double sampleGuard = length / steps * 0.5;
             for (int i = 0; i <= steps; i++)
             {
                 if ((i & 63) == 0)
                     cancellation.ThrowIfCancellationRequested();
-                if (!VoxelPointClear(Vector3D.Lerp(a, b, i / (double)steps), clearance + sampleGuard))
+                if (!PointClear(Vector3D.Lerp(a, b, i / (double)steps), clearance + sampleGuard))
                     return false;
             }
 
@@ -394,11 +387,7 @@ namespace EMMA3.Client
 
         private bool PointClear(Vector3D point, double radius)
         {
-            return FleetPlaneAllocator.Clear(Reservations, point, point) && VoxelPointClear(point, radius);
-        }
-
-        private bool VoxelPointClear(Vector3D point, double radius)
-        {
+            if (!FleetPlaneAllocator.Clear(Reservations, point, point)) return false;
             if (samples.Count == 0)
                 return true;
             int minX = (int)Math.Floor((point.X - radius) / bucketSize), maxX = (int)Math.Floor((point.X + radius) / bucketSize);

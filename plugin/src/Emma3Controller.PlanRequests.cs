@@ -26,7 +26,7 @@ namespace EMMA3.Client
             { bridge.Set("state", "error"); bridge.Set("message", "Conflicting intent for an accepted planning sequence"); request.Stamp(bridge); return; }
             try
             {
-                if (PlannerReplies.Replay(request, bridge, replayOnly))
+                if (PlannerReplies.Replay(request, bridge))
                 {
                     if (bridge.Get("state") == "ready" || bridge.Get("state") == "ready_dryrun")
                     {
@@ -34,7 +34,7 @@ namespace EMMA3.Client
                         // Carrier transit is fully contained in this reply. Its reused bridge
                         // may still describe the completed mining fleet, whose routes are not
                         // dependencies of the carrier-only result (and may use pre-remap IDs).
-                        if (request.Kind != "carrier" && count > 0 && !LoadCommittedFleetPublication(bridge, count))
+                        if (request.Kind != "carrier" && count > 0 && !LoadFleetPublication(bridge.Get("fleetAssignmentMission"), count))
                             throw new InvalidDataException("Committed planning reply has no matching fleet-route artifacts");
                     }
                     if (bridge.Get("state") == "ready" || bridge.Get("state") == "ready_dryrun" || bridge.Get("state") == "error"
@@ -57,12 +57,6 @@ namespace EMMA3.Client
         {
             if (bridge.GetInt("request") != handledRequest || !CurrentPlanningRequest(bridge)) return;
             string state = bridge.Get("state");
-            if (!planningActive && planningJob == null && bridge.Get("command") == "plan"
-                && (state == "requested" || state == "scanning" || state == "planning"))
-            {
-                HandlePlanningRequest(bridge, true);
-                return;
-            }
             if (acceptedPlanRequest == null && state == "ready_dryrun" && settings.AllowMovement && bridge.Get("planIntent").Length > 0)
             { HandlePlanningRequest(bridge, true); return; }
             if (state == "waiting_ore" && !bridge.GetBool("autonomousMining"))

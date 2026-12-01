@@ -49,16 +49,15 @@ namespace EMMA3.Client
         static readonly HashSet<string> Fields = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             "state", "message", "planningExhausted", "planResultRequest", "planResultIntent", "planResultType", "planResultTarget",
-            "missionId", "planType", "asteroidEntityId", "asteroidBoxMin", "asteroidBoxMax", "pathHash", "pathRecords", "planeCount", "visualizationSnapshotOwner",
-            "fleetAssignmentMission", "fleetOwners", "fleetAssignmentCount", "fleetPublishOrder", "asteroidOres", "missionMinedOres", "missionPurpose", "carrierRouteCount"
+            "missionId", "planType", "asteroidEntityId", "asteroidBoxMin", "asteroidBoxMax", "pathHash", "pathRecords", "planeCount",
+            "fleetAssignmentMission", "fleetOwners", "fleetAssignmentCount", "fleetPublishOrder", "missionMinedOres", "missionPurpose", "carrierRouteCount"
         };
         public PlannerResponseJournal(string directory) { this.directory = Path.GetFullPath(directory); }
         static bool Numbered(string key, string prefix)
         {
             int index; return key.StartsWith(prefix, StringComparison.Ordinal) && int.TryParse(key.Substring(prefix.Length), out index) && index >= 0;
         }
-        static bool Owns(string key) { return Fields.Contains(key) || key == "fleetBorderMap" || key.StartsWith("iceSlice", StringComparison.Ordinal)
-            || Numbered(key, "fleetPathHash") || Numbered(key, "carrierRoute") || Numbered(key, "fleetAssignment") || Numbered(key, "fleetWorkMeters"); }
+        static bool Owns(string key) { return Fields.Contains(key) || Numbered(key, "carrierRoute") || Numbered(key, "fleetAssignment") || Numbered(key, "fleetWorkMeters"); }
         static bool Terminal(BridgeDocument value) { string state = value.Get("state"); return state == "ready" || state == "ready_dryrun" || state == "error"; }
         static string Digest(byte[] bytes)
         { using (var hash = SHA256.Create()) return BitConverter.ToString(hash.ComputeHash(bytes)).Replace("-", ""); }
@@ -178,31 +177,16 @@ namespace EMMA3.Client
             if (Digest(bytes) != lines[1]) throw new InvalidDataException("Planning reply checksum mismatch");
             return BridgeDocument.Parse(Encoding.UTF8.GetString(bytes));
         }
-        public bool Replay(PlanRequestIdentity request, BridgeDocument bridge, bool terminalOnly = false)
+        public bool Replay(PlanRequestIdentity request, BridgeDocument bridge)
         {
             if (request == null || request.Intent.Length == 0 || !request.Matches(bridge)) return false;
             BridgeDocument response = cachedIntent == request.Intent ? cachedResponse : Read(request);
-            if (response == null || terminalOnly && !Terminal(response)) return false;
+            if (response == null) return false;
             if (!request.MatchesResult(response)) throw new InvalidDataException("Conflicting planning intent");
             bool newMission = response.Get("missionId").Length > 0 && response.Get("missionId") != bridge.Get("missionId");
             bool newFleet = response.Get("fleetAssignmentMission").Length > 0 && response.Get("fleetAssignmentMission") != bridge.Get("fleetAssignmentMission");
-
-            if (request.Kind != "carrier" && Terminal(response) && response.Get("state") != "error")
-            {
-                int count = response.GetInt("fleetAssignmentCount");
-                if (count < 0 || count > 1 || bridge.GetInt("fleetCount") > 1
-                    || count == 1 && (string.IsNullOrEmpty(bridge.Get("fleetId0")) || response.Get("fleetAssignment0") != bridge.Get("fleetId0")))
-                    throw new InvalidDataException("Stored plan does not match the public single-Miner roster.");
-                for (int i = 0; i < count; i++)
-                    if (response.Get("fleetPathHash" + i).Length == 0)
-                        throw new InvalidDataException("Committed fleet reply predates route fingerprint recovery. Request a fresh plan.");
-                if (response.Get("iceSliceState") == "active" && response.Get("fleetBorderMap").Length == 0)
-                    throw new InvalidDataException("Committed Ice plan lacks its border manifest.");
-                bridge.Remove("fleetBorderMap"); bridge.RemovePrefix("iceSlice"); bridge.RemovePrefix("fleetPathHash");
-            }
             if (newMission) bridge.Remove("carrierRouteCompletedMission");
             if (newFleet) { bridge.Set("fleetPathAck", -1); bridge.Set("fleetPublishSlot", -1); }
-            if (newMission) bridge.Remove("visualizationSnapshotOwner");
             foreach (var pair in response.Entries) if (Owns(pair.Key)) bridge.Set(pair.Key, pair.Value);
             if (bridge.Get("state") == "ready" || bridge.Get("state") == "ready_dryrun")
                 bridge.Set("state", bridge.GetBool("allowMovement", true) ? "ready" : "ready_dryrun");

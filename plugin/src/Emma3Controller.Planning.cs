@@ -13,29 +13,16 @@ namespace EMMA3.Client
     internal sealed partial class Emma3Controller
     {
         private readonly HashSet<long> failedRoutesThisPass = new HashSet<long>();
-        private bool priorityOrePass;
-
-        private void BeginOrePrioritySearch()
-        {
-            // A menu edit takes effect on the next search. Explicit targets and
-            // lost-work recovery keep the asteroid already assigned to the fleet.
-            priorityOrePass = requestedAsteroidEntityId == 0 && lostWorkTarget == 0 && planningSelection.Priorities.Count > 0;
-        }
-
-        private bool QualifiesCurrentPass(AsteroidMap map, OreSelection selection)
-        {
-            return Qualifies(map, selection) && (!priorityOrePass || selection.PriorityMatches(map.OreSamples.Keys));
-        }
 
         private string ReadPlanningFleet(BridgeDocument bridge, out string[] members)
         {
             members = null;
             int registered = bridge.GetInt("fleetCount");
             if (registered == 0) return null;
-            if (registered != 1) return "Invalid fleet roster count: " + registered + " (public build supports one Miner).";
+            if (registered != 1) return Plugin.ProductName + " requires one registered Miner.";
             if (blocks.FleetPathTimer == null)
                 return "Need one timer named " + blocks.Names.Ca("Fleet Path") + " on the Carrier grid.";
-            int count = 1;
+            const int count = 1;
             members = new string[count];
             for (int i = 0; i < count; i++)
             {
@@ -45,7 +32,6 @@ namespace EMMA3.Client
             return null;
         }
 
-        private long lostWorkTarget;
         private void BeginPlanning(BridgeDocument bridge)
         {
             if (acceptedPlanRequest == null || !acceptedPlanRequest.Matches(bridge)) acceptedPlanRequest = new PlanRequestIdentity(bridge);
@@ -54,20 +40,11 @@ namespace EMMA3.Client
             planningDimensions = null;
             if (!long.TryParse(bridge.Get("requestedAsteroidEntityId"), NumberStyles.Integer, CultureInfo.InvariantCulture, out requestedAsteroidEntityId))
                 requestedAsteroidEntityId = 0;
-            lostWorkTarget = !planningCarrierOnly && bridge.Get("lossMission").Length > 0 ? requestedAsteroidEntityId : 0;
-            if (!planningCarrierOnly && requestedAsteroidEntityId > 0 && bridge.GetInt("homeMiningRescan") == bridge.GetInt("request"))
-            {
-                cache.Remove(requestedAsteroidEntityId);
-                scannedAsteroids.Remove(requestedAsteroidEntityId);
-                scanFootprints.Remove(requestedAsteroidEntityId);
-                // A background sample taken before the station trip cannot satisfy this request.
-                if (scanner.Active) { discardScanResult = true; scanner.Cancel(); }
-            }
             long.TryParse(bridge.Get("resetSkipAsteroid"), out resetSkippedAsteroid);
             restartPlanningAfterCockpitLoss = false;
             CancelDeparturePreparation();
             CancelPlanningJob("new autonomous mining request");
-            if (scanner.Active) backgroundScanActive = true; // The running scan belongs to the preceding search.
+            PromoteMatchingBackgroundScan();
 
             cockpitSuspended = false;
             planningActive = false;
@@ -132,11 +109,10 @@ namespace EMMA3.Client
                     nextProductionPlanCheck = frame + 300;
                 }
                 else
-                    Fail(bridge, "no ores are set to P or Y in EMM-A Ca Ores", true);
+                    Fail(bridge, "no ores are set to Y in EMM-A Ca Ores", true);
                 return;
             }
             planningSelection = ores;
-            BeginOrePrioritySearch();
 
             activePlan = null;
             planningActive = true;
@@ -144,9 +120,7 @@ namespace EMMA3.Client
             planningFailures = 0;
             failedRoutesThisPass.Clear();
             lastPlanningFailure = "";
-            reservedCandidates = 0;
             BuildCandidateList();
-            if (requestedAsteroidEntityId != 0 && candidates.Exists(v => v.EntityId == requestedAsteroidEntityId)) PromoteMatchingBackgroundScan();
             PrepareDeparture(bridge);
             bridge.Set("state", "scanning");
             bridge.Set("message", "scanning nearest streamed asteroids");
@@ -158,32 +132,21 @@ namespace EMMA3.Client
         private void ContinuePlanning()
         {
             if (departurePreparation != null && !departurePreparation.Complete) return;
-            if (!blocks.TryGetScanSphere(out var coverage))
-            {
-                planningActive = false;
-                nextOreSearchFrame = frame + 60;
-                UpdateStatus("waiting_ore", "Enable the SDX2 asteroid scanner on this carrier and occupy its cockpit.");
-                return;
-            }
             OreSelection ores = planningSelection;
             while (candidateIndex < candidates.Count)
             {
                 MyVoxelBase voxel = candidates[candidateIndex++];
                 if (voxel == null || voxel.Closed || voxel.MarkedForClose || completed.Contains(voxel.EntityId))
                     continue;
-                if (!MatchesRequestedAsteroid(voxel.EntityId))
+                BoundingSphereD current;
+                if (!blocks.TryGetScanSphere(out current) || !BlockContext.WithinScanSphere(voxel, current) || !MatchesRequestedAsteroid(voxel.EntityId))
                     continue;
-                if (!DetectorScanPolicy.Overlaps(coverage.Center, coverage.Radius, voxel.PositionComp.WorldAABB))
-                    continue;
-                if (planningCarrierOnly && requestedAsteroidEntityId == 0
-                    && !DestinationAvailable(DestinationFingerprint(voxel.PositionComp.WorldAABB)))
-                { reservedCandidates++; continue; }
-                if (failedRoutesThisPass.Contains(voxel.EntityId)) continue;
+                if (PreviouslyRejected(voxel, current) || failedRoutesThisPass.Contains(voxel.EntityId)) continue;
                 AsteroidMap map;
-                if (cache.TryGetValue(voxel.EntityId, out map) && map.Voxel == voxel && map.Complete
-                    && DetectorScanPolicy.SameCoverage(map.ScanSphere, coverage, map.EntityBox))
+                if (cache.TryGetValue(voxel.EntityId, out map) && map.Complete && map.Voxel == voxel &&
+                    DetectorScanPolicy.SameCoverage(map.ScanSphere, current, map.EntityBox))
                 {
-                    if (map.EntityId == lostWorkTarget || QualifiesCurrentPass(map, completed.Remaining(map.EntityId, ores)))
+                    if (Qualifies(map, completed.Remaining(map.EntityId, ores)))
                     {
                         BuildAndPublish(map);
                         return;
@@ -193,31 +156,11 @@ namespace EMMA3.Client
                 }
 
                 backgroundScanActive = false;
-                scanner.Begin(voxel, coverage);
+                scanner.Begin(voxel, current);
                 UpdateStatus("scanning", "Map " + voxel.EntityId + " " + candidateIndex + "/" + candidates.Count + ": 0.0%");
                 return;
             }
 
-            // The first pass scans in distance order but admits only P matches.
-            // Reuse those maps for ordinary Y fallback once all P options have
-            // been considered, including any routes that failed validation.
-            if (priorityOrePass)
-            {
-                priorityOrePass = false;
-                candidateIndex = 0;
-                reservedCandidates = 0;
-                ContinuePlanning();
-                return;
-            }
-
-            if (planningCarrierOnly && requestedAsteroidEntityId == 0 && reservedCandidates > 0
-                && matchingCandidates == 0 && planningFailures == 0)
-            {
-                planningActive = false;
-                nextOreSearchFrame = frame + 300;
-                UpdateStatus("waiting_ore", "Waiting for an unclaimed asteroid");
-                return;
-            }
             // Untargeted carrier searches may see a different set of streamed asteroids every pass.
             // Only the visit ledger establishes that a target was actually mined.
             if (planningCarrierOnly && requestedAsteroidEntityId == 0 && matchingCandidates == 0 && planningFailures == 0
@@ -227,7 +170,8 @@ namespace EMMA3.Client
             {
                 planningActive = false;
                 nextOreSearchFrame = frame + 3600;
-                UpdateStatus("waiting_ore", "Waiting for " + DescribeTargetOres(ores) + " in range (" + candidates.Count + " loaded)");
+                UpdateStatus("waiting_ore", candidates.Count == 0 ? "No asteroid box within active ore scanner range."
+                    : "Waiting for " + DescribeTargetOres(ores) + " in range (" + candidates.Count + " loaded)");
                 return;
             }
 
@@ -249,6 +193,41 @@ namespace EMMA3.Client
                 if (map.Complete && blocks.CanPublishMap(map) && Qualifies(map, completed.Remaining(map.EntityId, ores)))
                     return true;
             return false;
+        }
+
+        private bool PreviouslyRejected(MyVoxelBase voxel, BoundingSphereD current)
+        {
+            BoundingSphereD rejected;
+            return rejectedCandidates.TryGetValue(voxel.EntityId, out rejected)
+                && DetectorScanPolicy.SameCoverage(rejected, current, voxel.PositionComp.WorldAABB);
+        }
+
+        private void HandleScanFailure(AsteroidMap map, Exception ex)
+        {
+            Exception root = ex.GetBaseException();
+            string asteroid = map == null ? "unknown asteroid" : "asteroid " + map.EntityId;
+            string reason = asteroid + " scan failed: " + root.GetType().Name + ": " + root.Message;
+            if (map != null)
+            {
+                rejectedCandidates[map.EntityId] = map.ScanSphere;
+                cache.Remove(map.EntityId);
+            }
+
+            discardScanResult = false;
+            scanner.ClearCurrent();
+            backgroundScanActive = false;
+            planningFailures++;
+            lastPlanningFailure = reason;
+            Emma3Log.Error(reason);
+            if (planningActive)
+            {
+                UpdateStatus("scanning", "Skip " + asteroid + ": " + root.GetType().Name + ": " + root.Message);
+                ContinuePlanning();
+            }
+            else
+            {
+                nextBackgroundRefresh = frame + 600;
+            }
         }
 
         private void AddDetectedOresToTimer(AsteroidMap map)
@@ -283,9 +262,6 @@ namespace EMMA3.Client
                     Map = map,
                     Snapshot = CapturePlanningSnapshot(map, members)
                 };
-                var bridge = BridgeDocument.Parse(blocks.BridgeTimer.CustomData);
-                if (!planningCarrierOnly && bridge.Get("lossMission").Length > 0)
-                    RestoreLostWork(bridge, job.Snapshot);
                 planningJob = job;
                 UpdateStatus("planning", "Planning route");
                 Emma3Log.Info("Background route planning started for asteroid " + map.EntityId + ".");
@@ -328,9 +304,6 @@ namespace EMMA3.Client
                     minerRemoteWorld,
                     blocks.MinerConnector.WorldMatrix,
                     blocks.CarrierConnector.WorldMatrix);
-            double carrierTurnRadius = CaptureCarrierTurnRadius();
-            if (double.IsNaN(carrierTurnRadius) || double.IsInfinity(carrierTurnRadius) || carrierTurnRadius <= 0)
-                throw new InvalidOperationException("Carrier clearance envelope unavailable");
             var snapshot = new PlanningSnapshot
             {
                 CarrierOnly = planningCarrierOnly,
@@ -338,7 +311,6 @@ namespace EMMA3.Client
                 OreSelection = completed.Remaining(map.EntityId, planningSelection),
                 Settings = settings.Clone(),
                 CarrierRemoteWorld = blocks.CarrierRemote.WorldMatrix,
-                CarrierTurnRadius = carrierTurnRadius,
                 MinerRemoteWorld = minerRemoteWorld,
                 HasCarrierConnector = blocks.CarrierConnector != null,
                 CarrierConnectorForward = blocks.CarrierConnector == null ? Vector3D.Zero : blocks.CarrierConnector.WorldMatrix.Forward,
@@ -351,7 +323,6 @@ namespace EMMA3.Client
                 snapshot.FleetMembers = members;
             }
             snapshot.MinerRadius = planningCarrierOnly ? 0 : planningDimensions != null ? planningDimensions.Radius : blocks.MinerRemote.CubeGrid.WorldVolume.Radius;
-            snapshot.MinerWidth = planningCarrierOnly ? 0 : planningDimensions != null ? planningDimensions.Width : MeasuredMinerWidth(blocks.MinerRemote);
             if (planningDimensions != null) snapshot.MinerDrills.AddRange(planningDimensions.Drills);
             for (int i = 0; !planningCarrierOnly && planningDimensions == null && i < blocks.MinerDrills.Count; i++)
             {
@@ -374,11 +345,16 @@ namespace EMMA3.Client
             }
 
             LogDrillFootprints(snapshot);
-            for (int i = 0; i < candidates.Count; i++)
+            for (int i = 0; i < obstacleVoxels.Count; i++)
             {
-                MyVoxelBase voxel = candidates[i];
+                MyVoxelBase voxel = obstacleVoxels[i];
                 if (voxel != null && voxel.EntityId != map.EntityId)
-                    AddDepartureObstacle(voxel, snapshot);
+                {
+                    AsteroidMap departure;
+                    if (departurePreparation != null && departurePreparation.Maps.TryGetValue(voxel.EntityId, out departure))
+                        snapshot.DepartureMaps.Add(departure);
+                    else snapshot.OtherVoxelBoxes.Add(voxel.PositionComp.WorldAABB);
+                }
             }
 
             return snapshot;
@@ -430,15 +406,14 @@ namespace EMMA3.Client
             PlanningJob job = planningJob;
             if (job == null)
                 return;
-            if (!blocks.CanPublishMap(job.Map))
-            {
-                CancelPlanningJob("Ore coverage changed during planning");
-                candidateIndex = 0;
-                ContinuePlanning();
-                return;
-            }
             if (!job.Finished)
             {
+                if (!blocks.CanPublishMap(job.Map))
+                {
+                    CancelPlanningJob("ore scanner coverage changed");
+                    BuildCandidateList();
+                    return;
+                }
                 if (frame % 30 == 0)
                     UpdateStatus("planning", job.Progress.Message);
                 return;
@@ -447,34 +422,18 @@ namespace EMMA3.Client
             BridgeDocument currentRequest = BridgeDocument.Parse(blocks.BridgeTimer.CustomData);
             if (job.Request != null && (!job.Request.Matches(currentRequest) || !CurrentPlanningRequest(currentRequest))) return;
 
+            planningJob = null;
             if (job.Cancellation.IsCancellationRequested)
-            {
-                planningJob = null;
                 return;
-            }
+            if (!blocks.CanPublishMap(job.Map)) { BuildCandidateList(); ContinuePlanning(); return; }
             if (job.Error != null)
             {
-                planningJob = null;
                 HandlePlanningFailure(job.Map, job.Error);
                 return;
             }
 
-            var bridge = currentRequest;
-            if (planningCarrierOnly && settings.AllowMovement)
-            {
-                DestinationReservation reservation = ReserveDestination(bridge, job.Map);
-                if (reservation == DestinationReservation.Conflict)
-                {
-                    planningJob = null;
-                    activePlan = null;
-                    matchingCandidates--; reservedCandidates++;
-                    if (bridge.Dirty) blocks.BridgeTimer.CustomData = bridge.Serialize();
-                    ContinuePlanning();
-                    return;
-                }
-            }
-            planningJob = null;
             activePlan = job.Plan;
+            BridgeDocument bridge = BridgeDocument.Parse(blocks.BridgeTimer.CustomData);
             try
             {
                 int records = 0;
@@ -493,10 +452,9 @@ namespace EMMA3.Client
                         throw new InvalidOperationException("Miner path read-back failed: " + confirm);
                 }
                 PublishPlan(bridge, activePlan, records);
-                bridge.Remove("visualizationSnapshotOwner");
-                if (!planningCarrierOnly)
-                    SaveVisualizationSnapshot(activePlan, bridge);
                 RememberPlanningResponse(bridge);
+                if (!planningCarrierOnly)
+                    SaveVisualizationSnapshot(activePlan);
                 planningActive = false;
                 Emma3Log.Plan(activePlan.MissionId, planningCarrierOnly
                     ? "Published Carrier-only transit plan while Miner remains stored. Movement=" + settings.AllowMovement
@@ -513,24 +471,6 @@ namespace EMMA3.Client
             }
 
             blocks.BridgeTimer.CustomData = bridge.Serialize();
-        }
-
-        private static string DestinationFingerprint(BoundingBoxD bounds)
-        {
-            return BridgeDocument.FormatCarrierRoutePosition(bounds.Min) + "/" + BridgeDocument.FormatCarrierRoutePosition(bounds.Max);
-        }
-
-        private DestinationReservation ReserveDestination(BridgeDocument bridge, AsteroidMap asteroid)
-        {
-            string claim = DestinationFingerprint(asteroid.EntityBox);
-            if (!destinationClaims.Publish(carrierName, claim)) return DestinationReservation.Conflict;
-            if (bridge.Get("destinationClaim") != claim)
-            {
-                ReleaseDestination(bridge);
-                bridge.Set("destinationClaim", claim);
-            }
-            bridge.Set("destinationEntityId", asteroid.EntityId);
-            return DestinationReservation.Granted;
         }
 
         private void HandlePlanningFailure(AsteroidMap map, Exception ex)

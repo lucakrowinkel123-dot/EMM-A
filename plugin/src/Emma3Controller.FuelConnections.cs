@@ -58,9 +58,8 @@ namespace EMMA3.Client
             var pb = MyAPIGateway.Entities.TryGetEntityById(commander, out entity) ? entity as Sandbox.ModAPI.Ingame.IMyProgrammableBlock : null;
             var miner = IsAccessibleMinerPb(pb) ? pb as IMyTerminalBlock : null;
             string warning = ""; bool unknown = false, disconnected = false;
-            var names = MinerEndpointNames.Read(blocks.Names, pb);
-            CheckCraftFuelConnections(miner == null || names == null ? null : miner.CubeGrid as IMyCubeGrid,
-                "Miner", names?.Mi("") ?? "", blocks.Names.Ca(""), ref warning, ref unknown, ref disconnected);
+            CheckCraftFuelConnections(miner == null ? null : miner.CubeGrid as IMyCubeGrid,
+                "Miner", blocks.Names.Mi(""), blocks.Names.Ca(""), ref warning, ref unknown, ref disconnected);
             bridge.Set("fResult", request + "|" + (disconnected ? "blocked" : unknown ? "waiting" : "ready"));
             bridge.Set("fWarning", warning);
         }
@@ -75,11 +74,8 @@ namespace EMMA3.Client
             // A stored Miner has no live endpoints. Carrier-only transit is checked
             // now; the full Miner plan checks it after physical deployment.
             if (includeMiner)
-            {
-                var names = MinerEndpointNames.Read(blocks.Names, blocks.MinerPb);
-                CheckCraftFuelConnections(names == null ? null : blocks.MinerPb.CubeGrid as IMyCubeGrid,
-                    "Miner", names?.Mi("") ?? "", blocks.Names.Ca(""), ref warning, ref unknown, ref disconnected);
-            }
+                CheckCraftFuelConnections(blocks.MinerPb == null ? null : blocks.MinerPb.CubeGrid as IMyCubeGrid,
+                    "Miner", blocks.Names.Mi(""), blocks.Names.Ca(""), ref warning, ref unknown, ref disconnected);
             bridge.Set("fuelConnectionStatus", disconnected ? "blocked" : unknown ? "unknown" : "ready");
             bridge.Set("fuelConnectionWarning", warning);
             return warning.Length == 0;
@@ -115,14 +111,14 @@ namespace EMMA3.Client
                 foreach (var block in candidates)
                 {
                     if (block.Closed || block.CubeGrid == null
-                        || !FuelConnectionPolicy.IsCraftEndpoint(block.CubeGrid.EntityId, block.CustomName, allowedGrids, otherTag, ownTag)) continue;
+                        || !FuelConnectionPolicy.IsCraftEndpoint(block.CubeGrid.EntityId, block.CustomName, allowedGrids, otherTag)) continue;
                     var endpointBlock = block as IMyConveyorEndpointBlock;
                     var endpoint = endpointBlock == null ? null : endpointBlock.ConveyorEndpoint;
                     if (endpoint != null) endpoints[block.EntityId] = endpoint;
                     var thrustBlock = block as MyThrust;
                     // Match the script's exact controlled set, including disabled engines.
                     if (thrustBlock != null && block.CubeGrid.EntityId == root.EntityId
-                        && ShipNames.HasCraftTag(block.CustomName, ownTag, otherTag))
+                        && block.CustomName.IndexOf(ownTag, StringComparison.OrdinalIgnoreCase) >= 0)
                     {
                         bool initialized = thrustBlock.FuelDefinition != null;
                         bool requiresConveyor = initialized && MyResourceDistributorComponent.IsConveyorConnectionRequiredTotal(thrustBlock.FuelDefinition.Id);
@@ -151,7 +147,7 @@ namespace EMMA3.Client
                     if (endpoint == null || endpoint.CubeBlock == null || endpoint.CubeBlock.CubeGrid == null) return false;
                     var terminalBlock = endpoint.CubeBlock as IMyTerminalBlock;
                     return FuelConnectionPolicy.IsCraftEndpoint(endpoint.CubeBlock.CubeGrid.EntityId,
-                        terminalBlock == null ? null : terminalBlock.CustomName, allowedGrids, otherTag, ownTag);
+                        terminalBlock == null ? null : terminalBlock.CustomName, allowedGrids, otherTag);
                 };
                 var reachableCache = new Dictionary<long, HashSet<long>>();
                 Func<long, long, bool> reachable = (from, to) => {
@@ -165,7 +161,6 @@ namespace EMMA3.Client
                     }
                     return found.Contains(to);
                 };
-                if (thrusters.Count == 0) throw new InvalidOperationException("no controlled thrusters visible");
                 var result = FuelConnectionPolicy.Check(thrusters, sources, powered, reachable);
                 foreach (var thrust in result.Disconnected)
                     Emma3Log.Warn("Fuel connection: " + craft + " thruster '" + thrust.Name + "' (" + thrust.Id + ") has no craft-owned conveyor source for " + thrust.Fuel + ".");

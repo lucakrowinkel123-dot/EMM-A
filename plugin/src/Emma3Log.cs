@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Security.Cryptography;
 using System.Text;
 
 namespace EMMA3.Client
@@ -16,21 +15,18 @@ namespace EMMA3.Client
         private static string path;
         private static long maxBytes;
         private static int fileCount;
-        private static string product;
         private static volatile bool enabled = true;
         public static void SetEnabled(bool value) => enabled = value;
 
-        public static void Initialize(string userDataPath, long maximumBytes, int retainedFiles,
-            string instance, string world, string productName = "EMM-A")
+        public static void Initialize(string userDataPath, long maximumBytes, int retainedFiles)
         {
             lock (Gate)
             {
                 if (string.IsNullOrWhiteSpace(userDataPath) || !Path.IsPathRooted(userDataPath))
                     throw new ArgumentException("Expected the Space Engineers user data directory.", nameof(userDataPath));
-                string target = Path.Combine(userDataPath, "Storage", "EMMA3", "Logs", PathPart(instance), PathPart(world));
+                string target = Path.Combine(userDataPath, "Storage", "EMMA3");
                 Directory.CreateDirectory(target);
                 directory = target;
-                product = productName;
                 path = Path.Combine(directory, "EMM-A 3 Plugin.log");
                 maxBytes = Math.Max(1024 * 1024, maximumBytes);
                 fileCount = Math.Max(1, retainedFiles);
@@ -78,7 +74,7 @@ namespace EMMA3.Client
             }
         }
 
-        public static void Script(string craft, string message, long grid = 0, long block = 0, string name = "")
+        public static void Script(string craft, string message)
         {
             if (!enabled) return;
             lock (Gate)
@@ -92,36 +88,12 @@ namespace EMMA3.Client
                     string target = Path.Combine(directory, "EMM-A 3 " + safeCraft + ".log");
                     RotateIfNeeded(target);
                     File.AppendAllText(target, Line("SCRIPT", message), Utf8);
-                    if (grid != 0 && block != 0)
-                    {
-                        string folder = Path.Combine(directory, grid.ToString(System.Globalization.CultureInfo.InvariantCulture));
-                        Directory.CreateDirectory(folder);
-                        string source = string.IsNullOrWhiteSpace(name) ? "Programmable Block" : name;
-                        target = Path.Combine(folder, "Block " + block.ToString(System.Globalization.CultureInfo.InvariantCulture)
-                            + " - " + PathPart(source) + ".log");
-                        RotateIfNeeded(target);
-                        if (!File.Exists(target))
-                            File.AppendAllText(target, Line("INFO", product + " | " + craft + " | Grid " + grid + " | Block " + block + " | " + source), Utf8);
-                        File.AppendAllText(target, Line("SCRIPT", message), Utf8);
-                    }
                 }
                 catch (Exception ex)
                 {
                     Error("Script log write failed for " + craft + ": " + ex.Message);
                 }
             }
-        }
-
-        private static string PathPart(string raw)
-        {
-            string value = string.IsNullOrWhiteSpace(raw) ? "Unknown" : raw;
-            var safe = new StringBuilder();
-            foreach (char c in value)
-                safe.Append(char.IsLetterOrDigit(c) || c == ' ' || c == '-' || c == '_' ? c : '_');
-            string result = safe.ToString().Trim();
-            if (result == value && value.Length <= 38) return result;
-            using (var hash = SHA256.Create())
-                return result.Substring(0, Math.Min(result.Length, 25)) + "-" + BitConverter.ToString(hash.ComputeHash(Utf8.GetBytes(value)), 0, 5).Replace("-", "");
         }
 
         public static string ExportFailure(string missionId, string content)

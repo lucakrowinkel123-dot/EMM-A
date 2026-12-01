@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../plugin/src/Plugin.cs" />
+    <Compile Include="../../plugin/src/Emma3Log.cs" />
+    <Compile Include="../../plugin/src/Emma3Controller.ScanCompletion.cs" />
+    <Compile Include="../../plugin/src/Emma3Controller.Survey.cs" />
+  </ItemGroup>
+</Project>

@@ -9,7 +9,6 @@ namespace EMMA3.Client
     {
         private static void BuildMinerRoute(
             MissionPlan plan,
-            int miner,
             PlannerSettings s,
             OrganicVoxelRouter organicRouter,
             ref OrganicVoxelRouter relaxedOrganicRouter,
@@ -29,31 +28,13 @@ namespace EMMA3.Client
             {
                 MiningPlane plane = plan.Planes[i];
                 Vector3D planeOutward = SafeNormalize(plane.Staging - plane.Center, -plane.Forward);
-                // End lateral travel outside the entire footprint. Only the leg along
-                // the plane normal may enter the assigned work or its leased border.
-                int lease = plane.IceBorderMask;
-                double distance = lease == 0 ? 0 : plan.FleetBorderMargin + 5;
-                foreach (var volume in organicRouter.Reservations)
-                {
-                    if (!AllowsMiningEntry(volume, miner, plane, lease)) continue;
-                    double reach = Vector3D.Dot(volume.Center - plane.Staging, planeOutward);
-                    for (int axis = 0; axis < 3; axis++)
-                        reach += volume.Half[axis] * Math.Abs(Vector3D.Dot(volume.Axis[axis], planeOutward));
-                    if (reach < -0.001) continue;
-                    var outside = plane.Staging + planeOutward * (reach + 5);
-                    if (FleetPlaneAllocator.IntersectsSegment(volume, plane.Staging, outside))
-                        distance = Math.Max(distance, reach + 5);
-                }
-                Vector3D gate = plane.Staging + planeOutward * distance;
-                if (distance > 0 && !organicRouter.VoxelSegmentClear(gate, plane.Staging))
-                    throw new InvalidOperationException("Mining approach obstructed outside staging.");
                 progress.Set("Routing leg " + (i + 1) + "/" + totalLegs);
                 var legTimer = Stopwatch.StartNew();
                 AddVoxelAwareTransit(
                     plan.MinerRoute,
                     current,
                     currentOutward,
-                    gate,
+                    plane.Staging,
                     planeOutward,
                     f,
                     u,
@@ -65,7 +46,6 @@ namespace EMMA3.Client
                     cancellation,
                     plan.MissionId);
                 Emma3Log.Plan(plan.MissionId, "Timing route leg " + (i + 1) + "/" + totalLegs + "=" + legTimer.Elapsed.TotalMilliseconds.ToString("0") + "ms");
-                int radialStart = plan.MinerRoute.Count;
                 // Hold the exact plane orientation at staging before enabling the
                 // drills and entering the validated radial mining corridor.
                 plan.MinerRoute.Add(new RoutePose { Position = plane.Staging, Forward = plane.Forward, Up = plane.Up, Kind = "waypoint" });
@@ -80,13 +60,8 @@ namespace EMMA3.Client
                 // Miner around. Reverse waypoints retain the plane orientation,
                 // so the drills/nose continue to face the vein while translating
                 // backward until the ordinary safe route resumes at staging.
-                plan.MinerRoute.Add(new RoutePose { Position = gate, Forward = plane.Forward, Up = plane.Up, Kind = "reverse-waypoint", LeaseExit = lease != 0 });
-                for (int k = radialStart; k < plan.MinerRoute.Count; k++)
-                {
-                    plan.MinerRoute[k].RadialPlane = plane;
-                    plan.MinerRoute[k].RadialLeaseMask = lease;
-                }
-                current = gate;
+                plan.MinerRoute.Add(new RoutePose { Position = plane.Staging, Forward = plane.Forward, Up = plane.Up, Kind = "reverse-waypoint" });
+                current = plane.Staging;
                 currentOutward = planeOutward;
             }
 
@@ -191,13 +166,6 @@ namespace EMMA3.Client
             // Proven v0.1.34 box route retained as a fail-closed fallback.
             Vector3D fromGate = GeometrySafety.MoveOutsideBoxAlong(from, fromOutward, fallbackAvoid, 5);
             Vector3D toGate = GeometrySafety.MoveOutsideBoxAlong(to, toOutward, fallbackAvoid, 5);
-            if (organicRouter.Reservations.Count != 0)
-            {
-                List<Vector3D> fleetDetour = FleetTransitPath(from, to, fromGate, toGate,
-                    fallbackAvoid, organicRouter.Reservations, cancellation, organicRouter);
-                AddFleetTransitPoints(route, from, fleetDetour, forward, up, settings, fallbackAvoid);
-                return;
-            }
             if (Vector3D.DistanceSquared(from, fromGate) > 0.01)
                 AddSpaced(route, from, fromGate, forward, up, settings.NearPathSpacing, null);
             var obstacles = new List<BoundingBoxD> { fallbackAvoid };
@@ -207,17 +175,6 @@ namespace EMMA3.Client
             foreach (Vector3D point in detour) { AddSpaced(route, cursor, point, forward, up, settings.OpenPathSpacing, null); cursor = point; }
             if (Vector3D.DistanceSquared(toGate, to) > 0.01)
                 AddSpaced(route, toGate, to, forward, up, settings.NearPathSpacing, null);
-        }
-
-        private static void AddFleetTransitPoints(List<RoutePose> route, Vector3D from, IList<Vector3D> detour,
-            Vector3D forward, Vector3D up, PlannerSettings settings, BoundingBoxD avoid)
-        {
-            Vector3D previous = from;
-            foreach (Vector3D point in detour)
-            {
-                double spacing = GeometrySafety.SegmentIntersectsBox(previous, point, avoid) ? settings.NearPathSpacing : settings.OpenPathSpacing;
-                AddSpaced(route, previous, point, forward, up, spacing, null); previous = point;
-            }
         }
 
         private static void AddSpaced(

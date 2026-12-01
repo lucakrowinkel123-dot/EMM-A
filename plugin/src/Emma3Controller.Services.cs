@@ -18,6 +18,7 @@ using IMyShipConnector = Sandbox.ModAPI.Ingame.IMyShipConnector;
 using IMyConveyorSorter = Sandbox.ModAPI.Ingame.IMyConveyorSorter;
 using IMyInventory = VRage.Game.ModAPI.Ingame.IMyInventory;
 using MyInventoryItem = VRage.Game.ModAPI.Ingame.MyInventoryItem;
+using ChargeMode = Sandbox.ModAPI.Ingame.ChargeMode;
 using MyShipConnectorStatus = Sandbox.ModAPI.Ingame.MyShipConnectorStatus;
 
 namespace EMMA3.Client
@@ -79,11 +80,8 @@ namespace EMMA3.Client
             public long CarrierConnector;
             public long MinerConnector;
             public string Mission = "";
-            public SpaceEngineers.Game.ModAPI.Ingame.IMyTimerBlock JournalTimer;
-            public string ReportPrefix { get { return "PluginUnloadReport|" + Session + "|" + Mission + "|"; } }
             public IMyProgrammableBlock MinerPb;
             public readonly List<long> SourceBlockIds = new List<long>();
-            public readonly List<KeyValuePair<long,int>> SourceSlots = new List<KeyValuePair<long,int>>();
             public readonly List<IMyInventory> Sources = new List<IMyInventory>();
             public readonly List<IMyTerminalBlock> Targets = new List<IMyTerminalBlock>();
             public readonly Dictionary<string, double> Delivered = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
@@ -93,7 +91,6 @@ namespace EMMA3.Client
             public int SourceIndex;
             public int TargetIndex;
             public int TargetAttempts;
-            public double VerifyDeadline;
             public bool MovedThisPass;
             public MyInventoryItem? Item;
             public MyInventoryItem? Before;
@@ -233,11 +230,10 @@ namespace EMMA3.Client
                 FinishPowerService(false, "power block does not belong to the Miner grid");
                 return;
             }
-            // Older Miner scripts can still include batteries in service requests.
-            if (block is IMyBatteryBlock) return;
             bool flight = job.Goal == 2;
             IMyThrust thruster = block as IMyThrust;
             IMyGyro gyro = block as IMyGyro;
+            IMyBatteryBlock battery = block as IMyBatteryBlock;
             IMyGasTank tank = block as IMyGasTank;
             if (thruster != null)
             {
@@ -254,6 +250,11 @@ namespace EMMA3.Client
                     gyro.GyroOverride = false;
                 }
                 if (gyro.Enabled != flight) gyro.Enabled = flight;
+            }
+            else if (battery != null)
+            {
+                ChargeMode mode = flight ? ChargeMode.Auto : ChargeMode.Recharge;
+                if (battery.ChargeMode != mode) battery.ChargeMode = mode;
             }
             else if (tank != null)
             {
@@ -329,34 +330,6 @@ namespace EMMA3.Client
             if (job.Stage == UnloadStage.Delay)
             {
                 if (job.Frames < 120) return;
-                if (job.Mission.Length > 0)
-                {
-                    if (blocks.BridgeTimer == null) { FinishUnloadService(false, "delivery journal unavailable"); return; }
-                    job.JournalTimer = blocks.BridgeTimer;
-                    var journal = BridgeDocument.Parse(job.JournalTimer.CustomData);
-                    if (journal.GetInt("unloadJournalVersion") != 1)
-                    {
-                        FinishUnloadService(false, "using the Carrier transfer worker for this Commander version");
-                        return;
-                    }
-                    if (journal.Get("unloadIntent").Length != 0)
-                    {
-                        FinishUnloadService(false, "recovering the previously submitted transfer on the Carrier");
-                        return;
-                    }
-                    string previous = journal.Get("unloadDelivery");
-                    if (previous.StartsWith(job.ReportPrefix, StringComparison.Ordinal))
-                    {
-                        foreach (var row in previous.Substring(job.ReportPrefix.Length).Split(';'))
-                        {
-                            int split = row.IndexOf('=');
-                            double total;
-                            if (split > 0 && double.TryParse(row.Substring(split + 1), NumberStyles.Float, CultureInfo.InvariantCulture, out total))
-                                job.Delivered[row.Substring(0, split)] = total;
-                        }
-                    }
-                    else if (previous != journal.Get("unloadDeliveryAck")) return;
-                }
                 if (!ValidateUnloadDock(job)) { FinishUnloadService(false, "dock connection is no longer valid"); return; }
                 BuildUnloadTargets(job);
                 if (job.Targets.Count == 0) { FinishUnloadService(false, "no accessible Carrier cargo targets"); return; }
@@ -375,21 +348,16 @@ namespace EMMA3.Client
                 if (!MyAPIGateway.Entities.TryGetEntityById(job.SourceBlockIds[job.ResolveIndex++], out entity))
                 { FinishUnloadService(false, "a Miner cargo source is not available"); return; }
                 IMyTerminalBlock block = entity as IMyTerminalBlock;
-                var names = MinerEndpointNames.Read(blocks.Names, job.MinerPb);
-                if (names == null || block == null || block.Closed || !block.HasInventory || block.CubeGrid.EntityId != GetConnectorGrid(job.MinerConnector)
-                    || block.CustomName.IndexOf(names.Mi(""), StringComparison.OrdinalIgnoreCase) < 0
+                if (block == null || block.Closed || !block.HasInventory || block.CubeGrid.EntityId != GetConnectorGrid(job.MinerConnector)
+                    || block.CustomName.IndexOf(blocks.Names.Mi(""), StringComparison.OrdinalIgnoreCase) < 0
                     || block is IMyConveyorSorter
-                    || block is IMyShipConnector && block.CustomName.IndexOf(names.Mi("Ejector"), StringComparison.OrdinalIgnoreCase) >= 0
+                    || block is IMyShipConnector && block.CustomName.IndexOf(blocks.Names.Mi("Ejector"), StringComparison.OrdinalIgnoreCase) >= 0
                     || !block.HasPlayerAccess(MyAPIGateway.Session.Player.IdentityId))
                 { FinishUnloadService(false, "a Miner cargo source failed validation"); return; }
                 for (int i = 0; i < block.InventoryCount; i++)
                 {
                     IMyInventory inventory = block.GetInventory(i);
-                    if (inventory != null)
-                    {
-                        job.SourceSlots.Add(new KeyValuePair<long,int>(block.EntityId, i));
-                        job.Sources.Add(inventory);
-                    }
+                    if (inventory != null) job.Sources.Add(inventory);
                 }
                 return;
             }
@@ -422,20 +390,6 @@ namespace EMMA3.Client
                 if (destination != null && destination != source)
                 {
                     job.Before = before;
-                    job.VerifyDeadline = job.Frames + 120;
-                    if (job.Mission.Length != 0 && before.Value.Type.TypeId.EndsWith("_Ore", StringComparison.Ordinal))
-                    {
-                        string ore = before.Value.Type.SubtypeId;
-                        double credited;
-                        job.Delivered.TryGetValue(ore, out credited);
-                        var slot = job.SourceSlots[job.SourceIndex];
-                        var journal = BridgeDocument.Parse(job.JournalTimer.CustomData);
-                        // Durable before submitting. The native fallback can measure the same item
-                        // if this client disappears before its next inventory observation.
-                        journal.Set("unloadIntent", slot.Key + "|" + slot.Value + "|" + before.Value.ItemId + "|"
-                            + Number((double)before.Value.Amount) + "|" + Number(credited) + "|" + BuildUnloadReport(job, ore) + ore + "=");
-                        job.JournalTimer.CustomData = journal.Serialize();
-                    }
                     destination.TransferItemFrom(source, before.Value);
                     job.Stage = UnloadStage.Verify;
                     return;
@@ -449,14 +403,6 @@ namespace EMMA3.Client
                 MyInventoryItem before = job.Before.Value;
                 MyInventoryItem? after = source.GetItemByID(before.ItemId);
                 double moved = (double)before.Amount - (after.HasValue ? (double)after.Value.Amount : 0);
-                if (moved <= 0 && job.JournalTimer != null && before.Type.TypeId.EndsWith("_Ore", StringComparison.Ordinal))
-                {
-                    if (job.Frames < job.VerifyDeadline) return;
-                    // A client may still be waiting for replicated inventory changes. Let
-                    // the authoritative Carrier reconcile the recorded item before retrying.
-                    FinishUnloadService(false, "waiting for server inventory verification");
-                    return;
-                }
                 job.Before = null;
                 if (moved > 0)
                 {
@@ -465,13 +411,6 @@ namespace EMMA3.Client
                         double total;
                         job.Delivered.TryGetValue(before.Type.SubtypeId, out total);
                         job.Delivered[before.Type.SubtypeId] = total + moved;
-                        if (job.Mission.Length > 0)
-                        {
-                            var journal = BridgeDocument.Parse(job.JournalTimer.CustomData);
-                            journal.Remove("unloadIntent");
-                            journal.Set("unloadDelivery", BuildUnloadReport(job));
-                            job.JournalTimer.CustomData = journal.Serialize();
-                        }
                     }
                     job.MovedThisPass = true;
                     job.Stage = UnloadStage.Read;
@@ -482,12 +421,9 @@ namespace EMMA3.Client
             }
             if (job.Stage == UnloadStage.Report)
             {
-                if (job.Mission.Length > 0 && job.Delivered.Count > 0)
-                {
-                    string receipt = BuildUnloadReport(job);
-                    var journal = BridgeDocument.Parse(job.JournalTimer.CustomData);
-                    if (journal.Get("unloadDeliveryAck") != receipt) return;
-                }
+                IMyProgrammableBlock carrier = blocks.CarrierPb ?? lastCarrierPb;
+                if (carrier == null || !carrier.TryRun(BuildUnloadReport(job)))
+                { FinishUnloadService(false, "Carrier report acknowledgement is unavailable"); return; }
                 FinishUnloadService(true, "all Miner inventories unloaded");
                 return;
             }
@@ -568,18 +504,16 @@ namespace EMMA3.Client
                 job.Stage = UnloadStage.Transfer;
         }
 
-        private string BuildUnloadReport(UnloadServiceJob job, string omit = null)
+        private string BuildUnloadReport(UnloadServiceJob job)
         {
-            var sb = new StringBuilder(job.ReportPrefix);
+            var sb = new StringBuilder("PluginUnloadReport|").Append(job.Session).Append('|').Append(job.Mission).Append('|');
             bool first = true;
             foreach (KeyValuePair<string, double> pair in job.Delivered)
             {
-                if (pair.Key == omit) continue;
                 if (!first) sb.Append(';');
                 first = false;
                 sb.Append(pair.Key).Append('=').Append(pair.Value.ToString("R", CultureInfo.InvariantCulture));
             }
-            if (omit != null && !first) sb.Append(';');
             return sb.ToString();
         }
 
@@ -641,8 +575,6 @@ namespace EMMA3.Client
                 remoteCargoIdsValid = ParseIds(cargoIds, remoteCargoIds, 128);
                 remoteCargoIdText = cargoIds;
             }
-            bool fuelValid = remoteTankIdsValid || tankIds == "";
-            bool cargoValid = remoteCargoIdsValid || cargoIds == "";
             List<long> ids = remoteTankIds;
             double water = 0, tankCapacity = 0;
             int tankCount = 0;
@@ -652,10 +584,7 @@ namespace EMMA3.Client
                 {
                     IMyEntity entity;
                     IMyGasTank tank = MyAPIGateway.Entities.TryGetEntityById(ids[i], out entity) ? entity as IMyGasTank : null;
-                    if (tank == null || tank.Closed || !tank.HasPlayerAccess(MyAPIGateway.Session.Player.IdentityId)) { fuelValid = false; continue; }
-                    var tankDefinition = MyDefinitionManager.Static.GetCubeBlockDefinition(tank.BlockDefinition) as MyGasTankDefinition;
-                    if (tankDefinition == null) { fuelValid = false; continue; }
-                    if (!string.Equals(tankDefinition.StoredGasId.SubtypeName, "Hydrogen", StringComparison.OrdinalIgnoreCase)) continue;
+                    if (tank == null || tank.Closed || !tank.HasPlayerAccess(MyAPIGateway.Session.Player.IdentityId)) continue;
                     double capacity = Math.Max(0, tank.Capacity);
                     water += tank.FilledRatio * capacity;
                     tankCapacity += capacity;
@@ -672,11 +601,11 @@ namespace EMMA3.Client
                 {
                     IMyEntity entity;
                     IMyTerminalBlock block = MyAPIGateway.Entities.TryGetEntityById(ids[i], out entity) ? entity as IMyTerminalBlock : null;
-                    if (block == null || block.Closed || !block.HasInventory || block.InventoryCount == 0 || !block.HasPlayerAccess(MyAPIGateway.Session.Player.IdentityId)) { cargoValid = false; continue; }
+                    if (block == null || block.Closed || !block.HasInventory || !block.HasPlayerAccess(MyAPIGateway.Session.Player.IdentityId)) continue;
                     for (int invIndex = 0; invIndex < block.InventoryCount; invIndex++)
                     {
                         IMyInventory inventory = block.GetInventory(invIndex);
-                        if (inventory == null) { cargoValid = false; continue; }
+                        if (inventory == null) continue;
                         current += (double)inventory.CurrentVolume;
                         maximum += (double)inventory.MaxVolume;
                         items.Clear();
@@ -695,8 +624,8 @@ namespace EMMA3.Client
             double cargoPercent = maximum <= 0 ? 0 : MathHelper.Clamp(current / maximum * 100, 0, 100);
             double stonePercent = maximum <= 0 ? 0 : MathHelper.Clamp(stoneVolume / maximum * 100, 0, 100);
             double waterPercent = tankCapacity <= 0 ? 0 : water / tankCapacity * 100;
-            miner.TryRun((fuelValid && cargoValid ? "PluginRemoteStatus|" : "PluginPartialStatus|") + Number(cargoPercent) + "|" + Number(stonePercent) + "|"
-                + (ore ? "1" : "0") + "|" + Number(waterPercent) + "|" + tankCount + "|" + (cargoValid ? (fuelValid ? "B" : "C") : (fuelValid ? "F" : "0")));
+            miner.TryRun("PluginRemoteStatus|" + Number(cargoPercent) + "|" + Number(stonePercent) + "|"
+                + (ore ? "1" : "0") + "|" + Number(waterPercent) + "|" + tankCount + "|1");
         }
 
         private bool Published(IMyProgrammableBlock pb, string marker)

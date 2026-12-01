@@ -2,12 +2,12 @@
 <PluginData xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="GitHubPlugin">
   <Id>local/emma3</Id>
   <GroupId>local/emma3</GroupId>
-  <FriendlyName>EMM-A 0.10.30B</FriendlyName>
+  <FriendlyName>EMM-A 0.9.49B</FriendlyName>
   <Author>EMM-A</Author>
-  <Commit>v0.10.30B</Commit>
+  <Commit>v0.9.49B</Commit>
   <SourceDirectories>
     <Directory>src</Directory>
   </SourceDirectories>
-  <Tooltip>EMM-A 0.10.30B uses the active SDX2 asteroid scanner's detailed range for ore samples.</Tooltip>
-  <Description>https://github.com/lucakrowinkel123-dot/EMM-A/tree/v0.10.30B/scripts/0.10.30B</Description>
+  <Tooltip>EMM-A 0.9.49B limits ore sampling to the detailed range of the carrier's active SDX2 ore scanner.</Tooltip>
+  <Description>https://github.com/lucakrowinkel123-dot/EMM-A/tree/v0.9.46B/scripts/0.9.46B</Description>
 </PluginData>

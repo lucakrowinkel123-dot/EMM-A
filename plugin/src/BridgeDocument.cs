@@ -111,11 +111,6 @@ namespace EMMA3.Client
                     Dirty = true;
         }
 
-        internal void MergeFrom(BridgeDocument current)
-        {
-            foreach (var item in current.Entries) Set(item.Key, item.Value);
-        }
-
         public string Serialize()
         {
             var emitted = new HashSet<string>(StringComparer.OrdinalIgnoreCase);

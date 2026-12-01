@@ -205,20 +205,10 @@ namespace EMMA3.Client
 
         public void Begin(MyVoxelBase voxel, BoundingSphereD sphere)
         {
-            if (!DetectorScanPolicy.IsFinite(sphere.Center) || !DetectorScanPolicy.ValidRange(sphere.Radius))
-                throw new ArgumentOutOfRangeException(nameof(sphere), "A live scanner sphere is required.");
-            BeginCore(voxel, sphere, false);
-        }
-
-        public void BeginGeometry(MyVoxelBase voxel)
-        {
-            BeginCore(voxel, default(BoundingSphereD), true);
-        }
-
-        private void BeginCore(MyVoxelBase voxel, BoundingSphereD sphere, bool geometryOnly)
-        {
             if (started)
                 throw new InvalidOperationException("A voxel scan is already active.");
+            if (!DetectorScanPolicy.IsFinite(sphere.Center) || !DetectorScanPolicy.ValidRange(sphere.Radius))
+                throw new ArgumentOutOfRangeException(nameof(sphere), "A live scanner sphere is required.");
             map = new AsteroidMap
             {
                 Voxel = voxel,
@@ -256,7 +246,7 @@ namespace EMMA3.Client
                 + ".");
             MatrixD voxelWorld = voxel.PositionComp.WorldMatrixRef;
             Vector3D storageHalf = voxel.SizeInMetresHalf;
-            MyAPIGateway.Parallel.StartBackground(() => ScanInternal(voxel, min, max, sphere, voxelWorld, storageHalf, geometryOnly));
+            MyAPIGateway.Parallel.StartBackground(() => ScanInternal(voxel, min, max, sphere, voxelWorld, storageHalf));
         }
 
         // Completion is consumed on the game thread so the controller never reads
@@ -284,7 +274,7 @@ namespace EMMA3.Client
                 map = null;
         }
 
-        private void ScanInternal(MyVoxelBase voxel, Vector3I min, Vector3I max, BoundingSphereD sphere, MatrixD voxelWorld, Vector3D storageHalf, bool geometryOnly)
+        private void ScanInternal(MyVoxelBase voxel, Vector3I min, Vector3I max, BoundingSphereD sphere, MatrixD voxelWorld, Vector3D storageHalf)
         {
             try
             {
@@ -325,7 +315,7 @@ namespace EMMA3.Client
                     Vector3D worldPosition = coarse.WorldCenter(cell);
                     map.IncludeOccupied(worldPosition);
                     bool isSurface = IsSurface(content, size, plane, index, x, y, z);
-                    MaterialSample sample = geometryOnly ? null : coarse.ReadSample(cell, worldPosition, isSurface);
+                    MaterialSample sample = coarse.ReadSample(cell, worldPosition, isSurface);
                     if (sample != null && sample.IsMineableOre)
                     {
                         map.AddOre(sample);
@@ -405,26 +395,9 @@ namespace EMMA3.Client
 
                 phase = "finalizing map";
                 if (map.Samples.Count == 0)
-                {
-                    if (!geometryOnly || occupied != 0)
-                        throw new InvalidOperationException("Asteroid scan found no occupied surface samples.");
-                    phase = "checking native departure content";
-                    var tile = new MyStorageData();
-                    map.DepartureSolidBounds = DepartureVoxelBounds.Read(voxel.StorageMin, voxel.StorageMax,
-                        storageHalf, voxelWorld, IsoLevel, (first, last) =>
-                        {
-                            tile.Resize(first, last);
-                            voxel.Storage.ReadRange(tile, MyStorageDataTypeFlags.Content, 0, first, last);
-                            return tile[MyStorageDataTypeEnum.Content];
-                        }, () => cancelRequested);
-                    Emma3Log.Diagnostic("Native departure scan asteroid=" + map.EntityId
-                        + " remaining solid regions=" + map.DepartureSolidBounds.Count);
-                }
-                else
-                {
-                    map.OccupiedBox.Inflate(SampleMeters * 0.5);
-                    map.HighestOccupiedY += SampleMeters * 0.5;
-                }
+                    throw new InvalidOperationException("Asteroid scan found no occupied surface samples.");
+                map.OccupiedBox.Inflate(SampleMeters * 0.5);
+                map.HighestOccupiedY += SampleMeters * 0.5;
                 map.TestedSamples = coarseTested + fineTested;
                 map.SkippedEmptySamples = (coarseTested - occupied) + (fineTested - fineOccupied);
                 map.NonEmptyChunks = 1 + regions.Count;

@@ -18,9 +18,6 @@ namespace EMMA3.Client
         private readonly Dictionary<string, double> itemVolumes = new Dictionary<string, double>(StringComparer.Ordinal);
         public double IceLiters { get; private set; }
         public double WaterPercent { get; private set; }
-        public double HaulCargoCapacity { get; private set; }
-        public double HaulCargoVolume { get; private set; }
-        public double HaulCargoMass { get; private set; }
         private readonly List<MyInventoryItem> items = new List<MyInventoryItem>();
         public void Publish(BlockContext context, bool collectProduction = false)
         {
@@ -29,12 +26,10 @@ namespace EMMA3.Client
             RawOres.Clear();
             Stock.Clear();
             IceLiters = 0;
-            HaulCargoCapacity = HaulCargoVolume = HaulCargoMass = 0;
             double cargoCurrent = 0;
             double cargoCapacity = 0;
             double hydrogen = 0;
             double hydrogenCapacity = 0;
-            string haulPrefix = context.Names.Ca("Cargo Container");
             for (int blockIndex = 0; blockIndex < CarrierBlocks.Count; blockIndex++)
             {
                 IMyTerminalBlock block = CarrierBlocks[blockIndex];
@@ -48,9 +43,7 @@ namespace EMMA3.Client
                     hydrogenCapacity += tank.Capacity;
                 }
 
-                bool namedCargo = block.CustomName.IndexOf(haulPrefix, StringComparison.OrdinalIgnoreCase) >= 0;
-                bool haulCargo = block is IMyCargoContainer && (block.CustomName == haulPrefix
-                    || block.CustomName.StartsWith(haulPrefix + " ", StringComparison.Ordinal));
+                bool namedCargo = block.CustomName.IndexOf(context.Names.Ca("Cargo Container"), StringComparison.OrdinalIgnoreCase) >= 0;
                 bool productionStock = collectProduction && (block is IMyCargoContainer || block is IMyProductionBlock);
                 bool iceStorage = collectProduction && (productionStock || block is IMyGasGenerator);
                 if (!block.IsFunctional || !block.HasInventory || (!namedCargo && !iceStorage)
@@ -66,12 +59,6 @@ namespace EMMA3.Client
                     {
                         cargoCurrent += (double)inventory.CurrentVolume;
                         cargoCapacity += (double)inventory.MaxVolume;
-                    }
-                    if (haulCargo)
-                    {
-                        HaulCargoVolume += (double)inventory.CurrentVolume;
-                        HaulCargoCapacity += (double)inventory.MaxVolume;
-                        HaulCargoMass += (double)inventory.CurrentMass;
                     }
                     items.Clear();
                     inventory.GetItems(items);

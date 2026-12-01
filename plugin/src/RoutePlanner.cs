@@ -26,31 +26,26 @@ namespace EMMA3.Client
             };
             var totalTimer = Stopwatch.StartNew();
             var stageTimer = Stopwatch.StartNew();
-            if (snapshot.RemainingPlanes != null)
-                plan.Planes.AddRange(snapshot.RemainingPlanes);
-            else
+            progress.Set("Grouping ore veins");
+            List<OreGroup> groups = BuildGroups(map, snapshot.OreSelection, settings, cancellation);
+            LogTiming(plan.MissionId, "Grouping ore veins", stageTimer, "groups=" + groups.Count);
+            if (groups.Count == 0)
+                throw new InvalidOperationException("asteroid contains no mineable ore groups");
+            stageTimer.Restart();
+            int groupIndex = 0;
+            foreach (OreGroup group in groups)
             {
-                progress.Set("Grouping ore veins");
-                List<OreGroup> groups = BuildGroups(map, snapshot.OreSelection, settings, cancellation);
-                LogTiming(plan.MissionId, "Grouping ore veins", stageTimer, "groups=" + groups.Count);
-                if (groups.Count == 0)
-                    throw new InvalidOperationException("asteroid contains no mineable ore groups");
-                stageTimer.Restart();
-                int groupIndex = 0;
-                foreach (OreGroup group in groups)
-                {
-                    groupIndex++;
-                    progress.Set("Creating mining planes " + groupIndex + "/" + groups.Count);
-                    cancellation.ThrowIfCancellationRequested();
-                    MiningPlane plane = FindPlane(map, group, settings, cancellation);
-                    if (plane != null)
-                        plan.Planes.Add(plane);
-                    else
-                        Emma3Log.Plan(plan.MissionId, "Skipped ore group because no clear plane/workspace was found: " + string.Join(",", group.Ores));
-                }
-
-                LogTiming(plan.MissionId, "Creating mining planes", stageTimer, "accepted=" + plan.Planes.Count + " groups=" + groups.Count);
+                groupIndex++;
+                progress.Set("Creating mining planes " + groupIndex + "/" + groups.Count);
+                cancellation.ThrowIfCancellationRequested();
+                MiningPlane plane = FindPlane(map, group, settings, cancellation);
+                if (plane != null)
+                    plan.Planes.Add(plane);
+                else
+                    Emma3Log.Plan(plan.MissionId, "Skipped ore group because no clear plane/workspace was found: " + string.Join(",", group.Ores));
             }
+
+            LogTiming(plan.MissionId, "Creating mining planes", stageTimer, "accepted=" + plan.Planes.Count + " groups=" + groups.Count);
             if (plan.Planes.Count == 0)
                 throw new InvalidOperationException("no ore group has a safe mining plane");
             progress.Set("Planning Carrier and dock poses");

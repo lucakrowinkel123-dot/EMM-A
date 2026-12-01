@@ -23,7 +23,6 @@ namespace EMMA3.Client
             settings.AllowSeatExitDuringMining = bridge.GetBool("allowSeatExitDuringMining", true);
             settings.ScriptLogging = bridge.Get("scriptLogging").Length == 0 || bridge.GetBool("scriptLogging");
             Emma3Log.SetEnabled(settings.ScriptLogging);
-            if (!settings.ScriptLogging) StopHangarLogging();
             BridgeDocument miner = BridgeDocument.ReadMinerPlannerSettings(blocks.MinerPb?.CustomData, blocks.MinerStateTimer?.CustomData);
             settings.MineHeight = Clamp(bridge.GetDouble("minerLaneHeight", miner.GetDouble("MINEH", 12.5)), 0.1, 500);
             settings.MineWidth = Clamp(bridge.GetDouble("minerLaneWidth", miner.GetDouble("MINEW", 17.5)), 0.1, 500);
@@ -82,12 +81,12 @@ namespace EMMA3.Client
             else
             {
                 double parkingHeight = bridge.GetDouble("parkingHeight", 150);
-                if (!bridge.GetBool("parkingHeight300MigrationDone"))
+                if (bridge.Get("parkingHeight300MigrationDone").Length == 0)
                 {
                     parkingHeight = Math.Min(5000, parkingHeight + 150);
                     bridge.Set("parkingHeight300MigrationDone", 1);
                 }
-                if (!bridge.GetBool("parkingHeight400MigrationDone"))
+                if (bridge.Get("parkingHeight400MigrationDone").Length == 0)
                 {
                     parkingHeight = Math.Min(5000, parkingHeight + 100);
                     bridge.Set("parkingHeight400MigrationDone", 1);

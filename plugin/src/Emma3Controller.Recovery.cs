@@ -186,8 +186,6 @@ namespace EMMA3.Client
 
         public void Dispose()
         {
-            CancelFieldRequest();
-            StopHangarLogging();
             runtimeReadout.Clear();
             production.Dispose();
             scanner.Cancel();
@@ -200,8 +198,6 @@ namespace EMMA3.Client
 
         public void Detach()
         {
-            CancelFieldRequest();
-            StopHangarLogging();
             runtimeReadout.Clear();
             production.Dispose();
             scanner.Cancel();

@@ -44,17 +44,7 @@ namespace EMMA3.Client
                 if (separator < 1) continue;
                 string id = line.Substring(0, separator);
                 if (!records.Add(id) || receipt.Records.Contains(id)) continue;
-                int entityEnd = id.IndexOf(':');
-                long entityId = 0;
-                if (entityEnd > 0) long.TryParse(id.Substring(0, entityEnd), out entityId);
-                var grid = timer.CubeGrid;
-                string name = "";
-                VRage.ModAPI.IMyEntity entity;
-                if (entityId != 0 && Sandbox.ModAPI.MyAPIGateway.Entities != null
-                    && Sandbox.ModAPI.MyAPIGateway.Entities.TryGetEntityById(entityId, out entity)
-                    && entity is IMyProgrammableBlock block && block.CubeGrid == grid)
-                    name = block.CustomName;
-                Emma3Log.Script(label, Unescape(line.Substring(separator + 1)), grid?.EntityId ?? 0, entityId, name);
+                Emma3Log.Script(label, Unescape(line.Substring(separator + 1)));
             }
             receipt.Records = records;
             receipt.Snapshot = snapshot;
@@ -117,18 +107,26 @@ namespace EMMA3.Client
         private static int DrainOne(IMyProgrammableBlock block, string craft, bool enabled)
         {
             string original = block.CustomData ?? "";
-            int begin = FindMarkerLine(original, Begin, 0);
+            int begin = original.IndexOf(Begin, StringComparison.Ordinal);
             if (begin < 0)
                 return 0;
             int contentStart = begin + Begin.Length;
-            int end = FindMarkerLine(original, End, contentStart);
+            int end = original.IndexOf(End, contentStart, StringComparison.Ordinal);
             if (end < 0)
             {
-                // A truncated legacy buffer may have user configuration appended
-                // after it. Its boundary is unknowable: collection must never
-                // remove that configuration or guess an artificial end marker.
-                // DrainSafely reports this once per PB until collection recovers.
-                throw new InvalidOperationException("Unclosed legacy script-log envelope; CustomData retained unchanged. Repair the log markers before legacy collection can resume.");
+                // Space Engineers truncates oversized CustomData.  A high-volume
+                // script buffer can therefore retain the begin marker while losing
+                // its end marker.  Remove the damaged tail so the script can create
+                // a fresh, valid envelope on its next tick.
+                int damagedStart = begin;
+                while (damagedStart > 0 && (original[damagedStart - 1] == '\r' || original[damagedStart - 1] == '\n'))
+                    damagedStart--;
+                string repaired = original.Substring(0, damagedStart);
+                block.CustomData = repaired;
+                if (string.Equals(block.CustomData ?? "", original, StringComparison.Ordinal))
+                    throw new InvalidOperationException("Space Engineers rejected removal of a truncated log envelope");
+                Emma3Log.Warn("Recovered a truncated script-log envelope from " + craft + " PB '" + block.CustomName + "'.");
+                return 0;
             }
 
             int drained = 0;
@@ -137,44 +135,28 @@ namespace EMMA3.Client
             {
                 string payload = original.Substring(contentStart, end - contentStart);
                 string[] lines = payload.Replace("\r", "").Split('\n');
-                foreach (string line in lines)
-                    if (!string.IsNullOrWhiteSpace(line) && !line.StartsWith("L|", StringComparison.Ordinal))
-                        throw new InvalidOperationException("Ambiguous legacy script-log envelope; CustomData retained unchanged because it contains non-log text.");
                 for (int i = 0; i < lines.Length; i++)
                 {
                     string line = lines[i];
                     if (!line.StartsWith("L|", StringComparison.Ordinal))
                         continue;
                     string message = Unescape(line.Substring(2));
-                    Emma3Log.Script(craft, message, block.CubeGrid?.EntityId ?? 0, block.EntityId, block.CustomName);
+                    Emma3Log.Script(craft, message);
                     drained++;
                 }
             }
 
             int removeEnd = end + End.Length;
-            // The preceding newline belongs to the preceding user/config line.
-            // Removing it would join that value to the next section header.
-            // Consume only the END marker's own line ending, not later blanks.
-            if (removeEnd < original.Length && original[removeEnd] == '\r') removeEnd++;
-            if (removeEnd < original.Length && original[removeEnd] == '\n') removeEnd++;
-            string cleaned = original.Remove(begin, removeEnd - begin);
+            while (removeEnd < original.Length && (original[removeEnd] == '\r' || original[removeEnd] == '\n'))
+                removeEnd++;
+            int removeStart = begin;
+            while (removeStart > 0 && (original[removeStart - 1] == '\r' || original[removeStart - 1] == '\n'))
+                removeStart--;
+            string cleaned = original.Remove(removeStart, removeEnd - removeStart);
             block.CustomData = cleaned;
             if (string.Equals(block.CustomData ?? "", original, StringComparison.Ordinal))
                 throw new InvalidOperationException("Space Engineers rejected removal of the collected log envelope");
             return drained;
-        }
-
-        private static int FindMarkerLine(string text, string marker, int start)
-        {
-            int at = start;
-            while ((at = text.IndexOf(marker, at, StringComparison.Ordinal)) >= 0)
-            {
-                int after = at + marker.Length;
-                if ((at == 0 || text[at - 1] == '\n' || text[at - 1] == '\r')
-                    && (after == text.Length || text[after] == '\n' || text[after] == '\r')) return at;
-                at = after;
-            }
-            return -1;
         }
 
         private static string Unescape(string value)

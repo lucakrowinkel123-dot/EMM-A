@@ -18,12 +18,6 @@ namespace EMMA3.Client
         private DeparturePreparation departurePreparation;
         private bool restartPlanningAfterCockpitLoss;
 
-        private double CaptureCarrierTurnRadius()
-        {
-            return GeometrySafety.CarrierTurnRadius(blocks.ControlledGrid.WorldVolume,
-                blocks.CarrierRemote.GetPosition(), blocks.CarrierRemote.CenterOfMass);
-        }
-
         private void CancelDeparturePreparation()
         {
             if (departurePreparation != null) departurePreparation.Scanner.Cancel();
@@ -36,29 +30,17 @@ namespace EMMA3.Client
             Vector3D start = blocks.CarrierRemote.GetPosition();
             long previous;
             long.TryParse(bridge.Get("completedEntityId"), out previous);
-            double clearance = Math.Max(50, CaptureCarrierTurnRadius()) + Math.Max(0, settings.TravelClearance);
             // Candidate enumeration includes completed entities; ore eligibility
             // is applied later. Exit safety must never depend on ore selection.
-            foreach (MyVoxelBase voxel in candidates)
+            foreach (MyVoxelBase voxel in obstacleVoxels)
             {
                 BoundingBoxD guard = voxel.PositionComp.WorldAABB;
-                guard.Inflate(clearance);
+                guard.Inflate(Math.Max(50, settings.TravelClearance));
                 if (voxel.EntityId == previous || guard.Contains(start) != ContainmentType.Disjoint)
                     job.Queue.Add(voxel);
             }
             job.Complete = job.Queue.Count == 0;
             departurePreparation = job;
-        }
-
-        private void AddDepartureObstacle(MyVoxelBase voxel, PlanningSnapshot snapshot)
-        {
-            AsteroidMap departure;
-            if (departurePreparation == null || !departurePreparation.Maps.TryGetValue(voxel.EntityId, out departure))
-                snapshot.OtherVoxelBoxes.Add(voxel.PositionComp.WorldAABB);
-            else if (departure.DepartureSolidBounds != null)
-                snapshot.OtherVoxelBoxes.AddRange(departure.DepartureSolidBounds);
-            else
-                snapshot.DepartureMaps.Add(departure);
         }
 
         private void StepDeparturePreparation()
@@ -69,16 +51,15 @@ namespace EMMA3.Client
             {
                 if (job.Scanner.Active)
                 {
+                    if (!blocks.CanScan(job.Scanner.Current?.Voxel)) job.Scanner.Cancel();
                     job.Scanner.Step();
                     if (job.Scanner.Active) return;
                     AsteroidMap map = job.Scanner.Current;
-                    if (map == null || !map.Complete) throw new InvalidOperationException("scan incomplete");
-                    job.Maps.Add(map.EntityId, map);
-                    // Departure surveys contain obstacle geometry only. Reinspect material
-                    // through the current scanner before this asteroid can be mined.
-                    cache.Remove(map.EntityId);
-                    scanOrder.Remove(map.EntityId);
-                    scanFootprints.Remove(map.EntityId);
+                    if (map != null && map.Complete && blocks.CanPublishMap(map))
+                    {
+                        job.Maps.Add(map.EntityId, map);
+                        RecordCompletedScan(map);
+                    }
                     job.Scanner.ClearCurrent();
                 }
                 if (job.Index == job.Queue.Count)
@@ -89,7 +70,13 @@ namespace EMMA3.Client
                 MyVoxelBase voxel = job.Queue[job.Index++];
                 if (voxel == null || voxel.Closed || voxel.MarkedForClose)
                     throw new InvalidOperationException("asteroid disappeared");
-                job.Scanner.BeginGeometry(voxel);
+                BoundingSphereD current;
+                if (!blocks.TryGetScanSphere(out current) || !BlockContext.WithinScanSphere(voxel, current))
+                {
+                    // Keep unscanned obstacles as solid AABBs in the planning snapshot.
+                    return;
+                }
+                job.Scanner.Begin(voxel, current);
                 UpdateStatus("scanning", "checking fresh departure voxels " + job.Index + "/" + job.Queue.Count);
             }
             catch (Exception ex)
